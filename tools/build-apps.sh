@@ -1,5 +1,6 @@
 #!/bin/bash
 # build-apps.sh VERSION : makes "Dawn to Dominion.exe" and "Dawn to Dominion.apk" in ./out
+# On a machine that cannot run the bundled 32-bit makensis (such as ARM), set ELECTRON_BUILDER_NSIS_DIR to a copy of it whose linux/makensis calls the system makensis.
 # Run release.py with the same version first. Needs Node, a JDK, aapt, dalvik-exchange, zipalign, apksigner and Android platform 23.
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd); V=$1; U=$(cat "$R/tools/update-url.txt"); PUB=$(cat "$R/tools/public-key.txt"); JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
