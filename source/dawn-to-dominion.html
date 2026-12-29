@@ -316,11 +316,14 @@ function caveman(k,s,age_){
 const CS=80,CW=Math.ceil(W/CS),CH=Math.ceil(H/CS),seen=new Uint8Array(CW*CH),vis=new Set(),cell=p=>Math.floor(p.y/CS)*CW+Math.floor(p.x/CS);
 const puff=document.createElement('canvas');puff.width=puff.height=64;{const a=puff.getContext('2d'),r=a.createRadialGradient(32,32,8,32,32,32);r.addColorStop(0,'#eef2f6');r.addColorStop(.65,'#dde4ecee');r.addColorStop(1,'#dde4ec00');a.fillStyle=r;a.fillRect(0,0,64,64)}
 function reveal(){vis.clear();for(const e of E)if(e.s===0){const r=e.k==='scout'?9:e.k==='tc'||e.k==='tower'?7:4,cx=e.x/CS|0,cy=e.y/CS|0;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r&&cx+x>=0&&cx+x<CW&&cy+y>=0&&cy+y<CH){const i=(cy+y)*CW+cx+x;vis.add(i);seen[i]=1}}}
+const vF=new T.Vector3();
 function fog(){
+  const lens=VH/2/Math.tan(cam.fov*Math.PI/360),near0=190*Z;
   const fx=VW/800*Math.max(1,VH/620),fy=Math.max(1,VH/560);
   const x0=Math.max(0,(F.x-700*Z*fx)/CS|0),y0=Math.max(0,(F.y-600*Z*fy)/CS|0);
   for(let y=y0;y<Math.min(CH,y0+1200*Z*fy/CS+2);y++)for(let x=x0;x<Math.min(CW,x0+1400*Z*fx/CS+2);x++){const i=y*CW+x;if(vis.has(i))continue;
-    const p={x:x*CS+40,y:y*CS+40},q=scr(p,30),w=Math.abs(scr({x:p.x+CS,y:p.y},30).x-q.x);if(q.x<-w||q.x>VW+w||q.y<-w||q.y>VH+w)continue;
+    const p={x:x*CS+40,y:y*CS+40},deep=vF.set(p.x,30+hgt(p),p.y).applyMatrix4(cam.matrixWorldInverse).z*-1;if(deep<near0)continue; // beside or behind the camera: it would be stretched over the whole screen
+    const q=scr(p,30),w=CS*lens/deep;if(q.x<-w||q.x>VW+w||q.y<-w||q.y>VH+w)continue;
     g.globalAlpha=seen[i]?.2:1;g.drawImage(puff,q.x-w,q.y-w*.8,w*2,w*1.6)}
   g.globalAlpha=1;
 }
@@ -1049,7 +1052,7 @@ function model(e){
 }
 const ghost=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshBasicMaterial({transparent:true,opacity:.55}));scene.add(ghost);
 const models=new Map(),v3=new T.Vector3(),ray=new T.Raycaster(),ground=new T.Plane(new T.Vector3(0,1,0),0);
-const scr=(e,h=0)=>{v3.set(e.x,h+hgt(e),e.y).project(cam);return{x:(v3.x+1)*VW/2,y:(1-v3.y)*VH/2}};
+const scr=(e,h=0)=>{v3.set(e.x,h+hgt(e),e.y).project(cam);if(v3.z>1||v3.z<-1)return{x:-9999,y:-9999};return{x:(v3.x+1)*VW/2,y:(1-v3.y)*VH/2}};
 const pos=ev=>{const r=cv.getBoundingClientRect(),sx=(ev.clientX-r.left)*VW/r.width,sy=(ev.clientY-r.top)*VH/r.height;
   ray.setFromCamera({x:sx/VW*2-1,y:1-sy/VH*2},cam);const o=ray.ray.origin,d=ray.ray.direction,at=h=>{const t=(h-o.y)/d.y;return{x:o.x+d.x*t,y:o.z+d.z*t}},f=at(0);
   let hi=130,lo=-1;for(let i=0;i<14;i++){const m=(hi+lo)/2;if(hgt(at(m))<m)hi=m;else lo=m}const p=at(hi); // where the pointer meets the ground
