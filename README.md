@@ -1,5 +1,7 @@
 # Dawn to Dominion
 
+*A Rivers Gaming game*
+
 A real-time strategy game that runs from the Stone Age to the Modern Age. Gather, build, advance through five ages and take the enemy town hall.
 
 ## Download
