@@ -1,0 +1,11 @@
+# never upload the signing key
+*.jks
+*.keystore
+*.p12
+*.pem
+*.idsig
+out/
+node_modules
+dist/
+apps/windows/game.html
+apps/android/assets/
