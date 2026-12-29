@@ -42,7 +42,7 @@ button.no,#side button.no,#shop button.no{background:linear-gradient(#a2392c,#5e
 #tactics .lt{margin:6px 2px;font:12px/1.35 system-ui,sans-serif}#tactics .lt b{display:block;color:#ffd978;font-size:13px}#tactics h4 span{float:right;text-transform:none;color:#cfe8b8}#tactics h4 .neg{color:#ff9b86}#tactics .row span{flex:1;text-align:center;line-height:1.15}#tactics .row small{opacity:.75}#tactics .row button:disabled{opacity:.35}#tactics .two{margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
 body.intro #view{position:fixed;inset:0;width:100vw;max-width:none;border-radius:0;z-index:5;margin:0;border:0}body.intro #gl,body.intro #c{width:100%;height:100%;object-fit:cover}body.intro #res,body.intro #army,body.intro #side,body.intro #train,body.intro #gear,body.intro #open{display:none}
 #start{background:linear-gradient(90deg,#0d0905e0,#0d0905b8 15%,#0d090570 30%,#0d090530 44%,#0d090510 56%,#0d090500 68%)}#start>div{margin:auto auto auto 4vw;width:min(86vw,320px);box-shadow:none}#scene{color:#ffe6a8;letter-spacing:2px;min-height:1.4em}
-#gear{position:fixed;top:8px;right:8px;z-index:8}#open{position:fixed;right:0;top:45%;z-index:8;border-radius:24px 0 0 24px;padding:14px 16px}body:has(#side[hidden]) #open{display:none}
+#gear{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:8}#open{position:fixed;right:env(safe-area-inset-right,0px);top:45%;z-index:8;border-radius:24px 0 0 24px;padding:14px 16px}body:has(#side[hidden]) #open{display:none}
 #store{top:0;bottom:0;right:0;left:auto;transform:none;width:min(360px,92vw);max-height:none;border-radius:0;border:0;border-left:3px solid #c8a55a;background:linear-gradient(#10283f,#081523);box-shadow:-12px 0 40px #000a;animation:slide .25s}@keyframes slide{from{transform:translateX(100%)}}
 #store header{border-bottom:2px solid #c8a55a;padding-bottom:6px;text-transform:uppercase;letter-spacing:2px}#store nav button{border-radius:4px}#store section{display:flex;flex-direction:column;gap:6px}
 #store article{display:grid;grid-template-columns:52px 1fr 82px;column-gap:8px;text-align:left;align-items:center;background:linear-gradient(90deg,#1d4466,#12293f);border:1px solid #c8a55a66;border-radius:6px;padding:6px}#store article:hover{transform:translateX(-3px)}
@@ -86,7 +86,7 @@ html,body{height:100%;overflow:hidden}:root{padding:0}body{overscroll-behavior:n
 @media(min-width:1700px) and (min-height:850px){#res,#army,#tactics,#btns,#msg,#gear,#open,#train,#drop,#store,#after,#cfg{zoom:1.25}#start>div{zoom:1.2}}
 @media(hover:hover) and (pointer:fine){#drop{display:none}}
 @media(max-width:1000px){#res{padding-left:150px;padding-right:120px}}
-@media(max-width:900px),(max-height:520px){#res{padding-right:56px;padding-left:138px;gap:2px;font-size:12px}#res span{padding:2px 4px}#res small{display:none}#gear{font-size:17px;padding:6px 10px}#gear span{display:none}#open{padding:11px 10px;font-size:13px}#army button{min-width:52px;padding:1px 4px}#army button img{height:38px!important}#army small{display:none}#btns{top:calc(36px + env(safe-area-inset-top,0px))}#btns button{font-size:11px;padding:5px 10px}#msg{bottom:calc(58px + env(safe-area-inset-bottom,0px));font-size:12px}#train,#drop{bottom:calc(60px + env(safe-area-inset-bottom,0px))}#tactics{width:176px;max-height:calc(100% - 74px)}#tactics button{min-height:32px}#tactics .row button{width:34px}#start>div{padding:12px}#start h2{font-size:1.7rem;margin-bottom:6px}#start button{padding:8px 14px;margin:5px 0;font-size:.9rem}}
+@media(max-width:900px),(max-height:520px){#res{padding-right:calc(60px + env(safe-area-inset-right,0px));padding-left:calc(142px + env(safe-area-inset-left,0px));gap:2px;font-size:12px}#res span{padding:2px 4px}#res small{display:none}#gear{font-size:17px;padding:6px 10px}#gear span{display:none}#open{padding:11px 10px;font-size:13px}#army button{min-width:52px;padding:1px 4px}#army button img{height:38px!important}#army small{display:none}#btns{top:calc(36px + env(safe-area-inset-top,0px))}#btns button{font-size:11px;padding:5px 10px}#msg{bottom:calc(58px + env(safe-area-inset-bottom,0px));font-size:12px}#train,#drop{bottom:calc(60px + env(safe-area-inset-bottom,0px))}#tactics{width:176px;max-height:calc(100% - 74px)}#tactics button{min-height:32px}#tactics .row button{width:34px}#start>div{padding:12px}#start h2{font-size:1.7rem;margin-bottom:6px}#start button{padding:8px 14px;margin:5px 0;font-size:.9rem}}
 @media(max-width:600px){#tactics{width:min(62vw,230px);top:calc(58px + env(safe-area-inset-top,0px));max-height:calc(100% - 130px)}#res{padding-left:6px;padding-right:50px;justify-content:flex-start}#btns{top:calc(62px + env(safe-area-inset-top,0px));left:auto;right:8px;transform:none}#btns button{font-size:10px;padding:5px 8px;white-space:normal;max-width:236px}#msg{width:94vw;max-width:94vw}#drop{bottom:calc(112px + env(safe-area-inset-bottom,0px))}#start>div{margin:auto auto 9vh}#start{background:linear-gradient(#0d090500 35%,#0d0905cc 75%)}}
 @media(max-height:480px){#start>div{width:min(60vw,430px)}#start>div button{display:inline-block;width:48%}#scene{display:none}}
 #guide nav{display:flex;gap:6px;margin:0 0 14px}#guide nav button{margin:0;padding:8px 18px;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;color:#d9c9a4;font-size:1rem}#guide nav button[aria-selected=true]{color:#ffd978;border-color:#ffd978}#first[hidden],#cards[hidden]{display:none}
@@ -210,7 +210,17 @@ function resize(){
   let q=Math.min(devicePixelRatio||1,2);const cap=typeof CFG==='undefined'?0:CFG.res2;if(cap)q=Math.min(q,cap/Math.min(w,h));
   U=tall?w/430:h/560;VW=w/U;VH=h/U;ren.setPixelRatio(q);ren.setSize(w,h,false);cv.width=Math.round(w*q);cv.height=Math.round(h*q);
   cam.aspect=w/h;cam.fov=2*Math.atan(Math.tan(Math.PI/10)*VH/560)*180/Math.PI;cam.updateProjectionMatrix();
-  const px=Math.max(112,Math.min(340,Math.min(w,h*1.8)*.17)),top=($('gear').offsetHeight||36)*(w>1700&&h>850?1.25:1)+18;MM.m=px/U/W;MM.x=VW-(px+10)/U;MM.y=(w<600?98:top)/U;
+  const px=Math.max(112,Math.min(340,Math.min(w,h*1.8)*.17)),top=($('gear').offsetHeight||36)*(w>1700&&h>850?1.25:1)+18;MM.m=px/U/W;MM.x=VW-(px+10)/U;MM.y=(w<600?98:top)/U;fitHud();
+}
+let fitAt=0;
+function fitHud(){ // stacks the top of the screen from what is really there, so a camera notch, a wide font or big numbers never push one thing onto another
+  const v=$('view').getBoundingClientRect(),w=v.width,B=$('btns'),A=$('open'),Q=$('tactics'),box=e=>{const q=e.getBoundingClientRect();return q.width?q:null},small=w<=900||v.height<=520;
+  for(const e of [B,A,Q])e.style.top='';if(document.body.classList.contains('intro'))return;
+  const r=box($('res')),gr=box($('gear')),px=W*MM.m*U,rest=$('gear')?parseFloat(getComputedStyle($('gear')).right)||8:8;let y=(gr?gr.bottom:46)+8,b=box(B);
+  if(small&&r&&b){let t=r.bottom+3;if(gr&&b.right>gr.left-6&&t<gr.bottom+5)t=gr.bottom+5;B.style.top=t-v.top+'px';b=box(B)}
+  if(w<=600&&b)Q.style.top=b.top-v.top+'px';
+  const left=w-px-rest-2;if(b&&b.right-v.left>left-8)y=Math.max(y,b.bottom+9);
+  MM.x=(left)/U;MM.y=(y-v.top)/U;const end=y+H*MM.m*U+10,o=box(A);if(o&&o.top<end)A.style.top=end+'px';
 }
 cam.updateMatrixWorld();
 scene.add(new T.HemisphereLight(0xffffff,0x66705a,.68));const sun=new T.DirectionalLight(0xfff3dd,.72);sun.position.set(-1.5,1.5,.8);scene.add(sun);
@@ -1715,6 +1725,7 @@ function draw(){
   +chip('👥',pop()+'/'+cap(),'People')+chip('🏛️',ERA[age-1],'Age')+(rival&&time<plan().first?chip('🕊️',(next/60|0)+':'+String(next%60).padStart(2,'0'),'Peace time'):chip('⚔️',ERA[eage()-1],'Enemy age'));let hud=bars;
   if(bat&&fight)hud=chip('🏛️',ERA[age-1],'Age')+chip('🛡️',fighters(0).length,'Your army')+chip('⚔️',fighters(1).length,'Enemies')+(fight.L.waves?chip('🚩',fight.wave+'/'+(fight.L.waves.length+1),'Wave'):'')+chip('⏱️',(fight.clock/60|0)+':'+String(fight.clock%60|0).padStart(2,'0'),'Time');
   if(hud!==lastHud)$('res').innerHTML=lastHud=hud;
+  if(performance.now()-fitAt>300||fitAt>performance.now()){fitAt=performance.now();fitHud()}
   const cards=[];for(const k of bat?armyKinds():['scout','vil','far','sol','arc',...NEWK]){const l=mine(k);
     if(NAMES[k]){for(let er=1;er<=5;er++){const c=l.filter(e=>eraOf(e)===er).length;if(c||(er===age&&(k!=='scout'||!l.length)&&!(bat&&k==='scout')))cards.push([k,er,c])}}
     else if(l.length||(!bat&&(k==='vil'||k==='far')))cards.push([k,0,l.length])}
