@@ -4,7 +4,7 @@
 
 **Lead one people from the Stone Age to the Modern Age.** Gather, build, raise an army and take the enemy town hall. Pick any troop, make it your captain and lead the battle yourself.
 
-![Five ages, from a Stone Age hut to a modern town hall](docs/ages.jpg)
+![Six ages, from a Stone Age hut to a modern town hall](docs/ages.jpg)
 
 ## Download
 
@@ -36,15 +36,15 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 
 ![A medieval village with its castle, farms and knights](docs/village.jpg)
 
-- **Five ages.** Buildings, villagers and troops change from furs and clubs to tanks and rockets.
+- **Six ages.** Buildings, villagers and troops change from furs and clubs to steam engines, then tanks and rockets.
 - **Play as the captain.** Steer one troop in real time while the formation moves around it.
 - **Veterans.** Troops that live to see a new age earn a name, a rank and a special power.
 - **A living economy.** Gatherers carry loads home, far camps send convoys, and raiders try to rob them.
 - **Five civilizations.** Egypt, Rome, Greece, Persia and China, each with its own leader, strength, special troop and masterwork.
-- **Two paths at every age.** Choose one bonus each time you advance. It lasts the whole match.
+- **Two paths at every age.** Choose one bonus each time you advance. Every civilization has its own ten.
 - **A rival with a memory.** The enemy leader talks to you, trades truces for gold, holds grudges and remembers your last match.
 - **A world that remembers.** Ruins and old battlefields hide treasure for later ages.
-- **Ten campaign battles,** plus a free battle mode with any army you like.
+- **Eleven campaign battles,** plus a free battle mode with any army you like.
 
 ![A captain leads swordsmen and archers into battle](docs/battle.jpg)
 
@@ -72,6 +72,10 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **The Industrial Age**, between the Renaissance and the Modern Age: steam wagons, Gatling guns, bicycles and brick factories
+- **Different paths** for each civilization, 50 in all
+- **A new campaign battle,** Smoke and Steam
+- **A secret** for those whose wars last a very long time
 - **Special troops and masterworks** for each civilization
 - **Two paths** to choose from at every age
 - **Rival leaders** with truces, gifts and grudges
