@@ -8,9 +8,19 @@
 
 ## Download
 
-### [⬇ Windows, Mac and Linux](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion-Play.zip)
+### [⬇ Windows app](https://github.com/JoseRios-tech/dawn-to-dominion-/releases/latest/download/Dawn-to-Dominion-Windows.zip)
 
-Small and quick, with nothing to install. The game opens in your browser and works without internet.
+The full app in its own window (146 MB). It tells you when a new version is ready and updates itself.
+
+1. Download the zip.
+2. Right-click it and choose **Extract All**.
+3. Open **Dawn to Dominion.exe** inside the new folder. Keep all the files together.
+
+Windows may say "unknown publisher", because the app is not signed.
+
+### [⬇ Play in a browser: Windows, Mac or Linux](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion-Play.zip)
+
+The same game in a tiny file (0.3 MB). It opens in your browser and works without internet. Download it again to get a new version.
 
 1. Download the zip.
 2. Right-click it and choose **Extract All**. On a Mac, double-click it.
@@ -71,7 +81,7 @@ Saved matches stay on your own device.
 |---|---|
 | `game.html` | The newest release, with everything included |
 | `update.json` | Tells the apps which version is newest. It is signed, so do not edit it or `game.html` by hand, or the apps will refuse the update |
-| `downloads/` | The browser zip and the Android app |
+| `downloads/` | The browser zip and the Android app. The Windows app is under [Releases](https://github.com/JoseRios-tech/dawn-to-dominion-/releases) |
 | `docs/` | Pictures for this page |
 | `source/` | The game's source, for making changes |
 | `apps/` | The Windows (Electron) and Android wrappers |
