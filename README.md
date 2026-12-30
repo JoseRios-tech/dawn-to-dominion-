@@ -72,6 +72,7 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **Redesigned leaders,** each with their own face, outfit and build
 - **The Industrial Age**, between the Renaissance and the Modern Age: steam wagons, Gatling guns, bicycles and brick factories
 - **Different paths** for each civilization, 50 in all
 - **A new campaign battle,** Smoke and Steam
