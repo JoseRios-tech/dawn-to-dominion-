@@ -2567,13 +2567,13 @@ function seated(k,s,n,el,up){ // one of the match's own troops, sitting down wit
   const o=new T.Group();figure(o,{k,s},n);if(el!==undefined)regal(o,{c:el,s});if(o.wrist)o.arm.elbow.remove(o.wrist);if(o.hold)o.left.elbow.remove(o.hold);
   o.legs.forEach((l,i)=>{l.rotation.set(-1.42,(i?1:-1)*.12,0);l.shin.rotation.set(1.36,0,0)});o.torso.rotation.set(up?-.06:.1,0,0);
   [o.left,o.arm].forEach((a,i)=>{const d=i?1:-1;if(up){a.rotation.set(-2.75,0,d*.32);a.elbow.rotation.set(-.3,0,0)}else{a.rotation.set(-.62,0,d*.08);a.elbow.rotation.set(-.75,0,0)}});
-  o.updateMatrixWorld(true);const P=[],N=[],C=[],v=new T.Vector3(),nm=new T.Matrix3();o.traverse(m=>{if(!m.isMesh||!m.geometry.attributes.color)return;const a=m.geometry.attributes;nm.getNormalMatrix(m.matrixWorld);for(let i=0;i<a.position.count;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(m.matrixWorld);P.push(v.x,v.y,v.z);v.fromBufferAttribute(a.normal,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);C.push(a.color.array[i*3],a.color.array[i*3+1],a.color.array[i*3+2])}});
+  o.updateMatrixWorld(true);const P=[],N=[],C=[],v=new T.Vector3(),nm=new T.Matrix3();o.traverse(m=>{if(!m.isMesh||!m.geometry.attributes.color)return;const a=m.geometry.attributes;nm.getNormalMatrix(m.matrixWorld);for(let i=0;i<a.position.count;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(m.matrixWorld);P.push(v.x,v.y,v.z);v.fromBufferAttribute(a.normal,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);const li=.66+.14*v.y+.34*Math.max(0,-.24*v.x+.62*v.y+.75*v.z);C.push(Math.min(1,a.color.array[i*3]*li*1.02),Math.min(1,a.color.array[i*3+1]*li),Math.min(1,a.color.array[i*3+2]*li*.96))}});
   const g2=new T.BufferGeometry();g2.setAttribute('position',new T.Float32BufferAttribute(P,3));g2.setAttribute('normal',new T.Float32BufferAttribute(N,3));g2.setAttribute('color',new T.Float32BufferAttribute(C,3));return g2;
 }
 const paper=(w,h,f,rx,ry)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry)}t.anisotropy=4;return t};
 function colosseum(D){
   const sc=D.sc=new T.Scene(),st=0xd9c199,st2=0xc4a878,st3=0xe9d8b4,c0=CIVS[D.civ[0]][1],c1=CIVS[D.civ[1]][1],add3=(g2,m,x=0,y=0,z=0)=>{const q=new T.Mesh(g2,m);q.position.set(x,y,z);sc.add(q);return q},lam=(c,x)=>new T.MeshLambertMaterial({color:c,...x}),lathe=(p,c,n=96,x)=>add3(new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),n),lam(c,{side:2,flatShading:true,...x}));
-  sc.fog=new T.Fog(0xf0c890,700,2300);sc.add(new T.HemisphereLight(0xfff4e6,0x9a7c60,.68));const sn=new T.DirectionalLight(0xffe6bc,.6);sn.position.set(.18,1,-.6);sc.add(sn);
+  sc.fog=new T.Fog(0xf0c890,700,2300);sc.add(new T.HemisphereLight(0xfff6ea,0xc2a888,.8));const sn=new T.DirectionalLight(0xffe6bc,.4);sn.position.set(.18,1,-.6);sc.add(sn);
   // sky, ground and the hills around the city
   add3(new T.SphereGeometry(2200,24,14),new T.MeshBasicMaterial({side:1,fog:false,map:paper(1024,512,(x,w,h)=>{const g2=x.createLinearGradient(0,0,0,h*.56);g2.addColorStop(0,'#3f7fc0');g2.addColorStop(.55,'#8fbfdc');g2.addColorStop(.86,'#f6d6a0');g2.addColorStop(1,'#f3b877');x.fillStyle=g2;x.fillRect(0,0,w,h);for(let i=0;i<46;i++){const cx=hsh(i,1,5)*w,cy2=h*(.16+hsh(i,2,5)*.26),r=16+hsh(i,3,5)*34;for(let j=0;j<7;j++){const a=x.createRadialGradient(cx+j*r*.5,cy2+Math.sin(j*2)*r*.16,0,cx+j*r*.5,cy2,r*.62);a.addColorStop(0,'#fff6e430');a.addColorStop(1,'#fff6e400');x.fillStyle=a;x.fillRect(0,0,w,h)}}})}));
   const gr=add3(new T.CircleGeometry(2200,48),lam(0xa8a060));gr.rotation.x=-Math.PI/2;gr.position.y=-1;const pl=add3(new T.RingGeometry(380,560,64),lam(0xcdb488));pl.rotation.x=-Math.PI/2;pl.position.y=-.5;
@@ -2609,27 +2609,30 @@ function colosseum(D){
 }
 function seats(D){const tm=[TEAM[0],TEAM[1]];TEAM[0]=CIVS[D.civ[0]][1];TEAM[1]=CIVS[D.civ[1]][1];const had2=new Set(Object.keys(baked));try{fillSeats(D)}finally{for(const k in baked)if(!had2.has(k))delete baked[k];TEAM[0]=tm[0];TEAM[1]=tm[1]}}
 function fillSeats(D){ // the crowd. Close ones are full models, far ones are pictures of the same models, so hundreds can sit here
-  const sc=D.sc,kinds=['sol','arc','spear','vil','far'],types=[],phone=matchMedia('(pointer:coarse)').matches;D.near=phone?26:64;icon('vil',1);
-  const cw=128,ch2=176,cv2=document.createElement('canvas');cv2.width=cw*12;cv2.height=ch2*2;const cx=cv2.getContext('2d'),cm=new T.PerspectiveCamera(20,cw/ch2,1,900);cm.position.set(0,54,172);cm.lookAt(0,29,0);
+  const bm=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}),NA=7,sc=D.sc,kinds=['sol','arc','spear','vil','far'],types=[],phone=matchMedia('(pointer:coarse)').matches;D.near=phone?26:64;icon('vil',1);
+  const cw=128,ch2=176,cv2=document.createElement('canvas');cv2.width=cw*12;cv2.height=ch2*2*NA;const cx=cv2.getContext('2d'),cm=new T.PerspectiveCamera(20,cw/ch2,1,900);cm.position.set(0,54,172);cm.lookAt(0,29,0);
   for(const s of [0,1]){const n=look5(D.ages[s]),el=ELITE[D.civ[s]];for(const k of [...kinds,'el']){if(k==='el'&&el.k==='chariot'){types.push(null);continue}const t={s,m:[],p:[]};types.push(t);
     [0,1].forEach(up=>{const g0=seated(k==='el'?el.k:k,s,n,k==='el'?D.civ[s]:undefined,up),g2=thin(g0,phone?.5:.3),col=types.length-1;
-      const m=new T.Mesh(g0,skinMat);m.rotation.y=.12;pscene.add(m);pr.setSize(cw,ch2,false);pr.render(pscene,cm);cx.drawImage(pr.domElement,col*cw,up*ch2);pscene.remove(m);g0.dispose();
-      const I=new T.InstancedMesh(g2,skinMat,D.near);I.frustumCulled=false;I.count=0;sc.add(I);t.m.push(I)})}}
+      const m=new T.Mesh(g0,bm);pscene.add(m);pr.setSize(cw,ch2,false);for(let q=0;q<NA;q++){m.rotation.y=(q-3)*Math.PI/6;pr.render(pscene,cm);cx.drawImage(pr.domElement,col*cw,(up*NA+q)*ch2)}pscene.remove(m);g0.dispose();
+      const I=new T.InstancedMesh(g2,bm,D.near);I.frustumCulled=false;I.count=0;sc.add(I);t.m.push(I)})}}
   pr.setSize(112,112,false);
-  const tex=new T.CanvasTexture(cv2),mt=new T.MeshBasicMaterial({map:tex,alphaTest:.45,side:2,color:0xf2e2c8});D.tex=tex;const hh=2*Math.tan(Math.PI/18)*174,ww=hh*cw/ch2;
+  const tex=new T.CanvasTexture(cv2),mt=new T.MeshBasicMaterial({map:tex,alphaTest:.45,side:2});D.tex=tex;const hh=2*Math.tan(Math.PI/18)*174,ww=hh*cw/ch2;
   D.crowd=[];for(let r=0;r<ROWS;r++){const R1=AR+8+r*DEEP+12.5,n=Math.floor(6.2832*R1/15.6);for(let i=0;i<n;i++){const a=(i+(r%2)*.5)/n*6.2832+(hsh(i,r,3)-.5)*.012,off=g2=>Math.abs(Math.atan2(Math.sin(a-g2),Math.cos(a-g2)))*R1;
     if(r<4&&(off(Math.PI/2)<43||off(-Math.PI/2)<43)||r<4&&off(0)<62||r>=4&&off(0)<46&&r<6)continue;let al=0;for(let q=0;q<8;q++)if(off(q*Math.PI/4+Math.PI/8)<10.5)al=1;if(al||hsh(i,r,8)<.035)continue;
     const s=Math.sin(a)<0?0:1,z=hsh(i,r,5);let k=s*6+(z<.27?0:z<.48?1:z<.68?2:z<.8?3:z<.9?4:5);if(!types[k])k=s*6;D.crowd.push({x:Math.sin(a)*R1,y:POD-1+r*RISE+8-20.5,z:Math.cos(a)*R1,a,s,k,r,h:hsh(i,r,6),f:2.2+hsh(i,r,7)*1.6,up:0})}}
-  types.forEach((t,k)=>{if(!t)return;const n=D.crowd.filter(c=>c.k===k).length;[0,1].forEach(up=>{const g2=new T.PlaneGeometry(ww,hh).translate(0,29,0),u=g2.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,(k+u.getX(i))/12,(1-up+u.getY(i))/2);const I=new T.InstancedMesh(g2,mt,Math.max(1,n));I.frustumCulled=false;I.count=0;sc.add(I);t.p.push(I)})});D.types=types;
+  { // every far spectator in one go; each picks its picture by who it is, what it does and the side it is seen from
+    const g2=new T.PlaneGeometry(ww,hh).translate(0,29,0),u=g2.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,(.02+u.getX(i)*.96)/12,(.01+u.getY(i)*.98)/(2*NA));D.cell=new T.InstancedBufferAttribute(new Float32Array(D.crowd.length*2),2);g2.setAttribute('cell',D.cell);
+    mt.onBeforeCompile=q=>{q.vertexShader='attribute vec2 cell;\n'+q.vertexShader.replace('#include <uv_vertex>','vUv=uv+cell;')};const I=new T.InstancedMesh(g2,mt,D.crowd.length);I.frustumCulled=false;I.count=0;sc.add(I);D.far=I;D.NA=NA}
+  D.types=types;
 }
 function crowdOn(D,dt){ // everyone sits, sways, throws their arms up and passes the wave along
-  const c=D.cam.position,t=D.t,fw=D.cam.getWorldDirection(dA),near=[],E1=D.cheer;for(const y of D.types)if(y)for(const I of [...y.m,...y.p])I.n=0;
+  const c=D.cam.position,t=D.t,fw=D.cam.getWorldDirection(dA),near=[],E1=D.cheer;D.far.n=0;for(const y of D.types)if(y)for(const I of y.m)I.n=0;
   for(const q of D.crowd){const dx=q.x-c.x,dy=q.y+28-c.y,dz=q.z-c.z;q.d=Math.hypot(dx,dy,dz);q.see=dx*fw.x+dy*fw.y+dz*fw.z>-20;q.n3=false;if(q.see&&q.d<230)near.push(q);
     const w=D.wave>=0?Math.atan2(Math.sin(q.a-D.wave),Math.cos(q.a-D.wave)):9,e=E1[q.s]+(Math.abs(w)<.3?1:0);q.up+=((e>.25+q.h*.7?1:0)-q.up)*Math.min(1,dt*9)}
   near.sort((a,b)=>a.d-b.d);for(let i=0;i<Math.min(D.near,near.length);i++)near[i].n3=true;
   const put=(I,x,y,z,ry)=>{if(I.n>=I.instanceMatrix.count)return;const A=I.instanceMatrix.array,j=16*I.n++,s=Math.sin(ry),k=Math.cos(ry);A[j]=k;A[j+1]=0;A[j+2]=-s;A[j+3]=0;A[j+4]=0;A[j+5]=1;A[j+6]=0;A[j+7]=0;A[j+8]=s;A[j+9]=0;A[j+10]=k;A[j+11]=0;A[j+12]=x;A[j+13]=y;A[j+14]=z;A[j+15]=1};
-  for(const q of D.crowd){if(!q.see||q.d<26)continue;const T2=D.types[q.k],u=q.up>.5?1:0,y=q.y+(u?Math.abs(Math.sin(t*q.f*2.4+q.h*9))*3.2*q.up:0);if(q.n3)put(T2.m[u],q.x,y,q.z,q.a+Math.PI+Math.sin(t*.7+q.h*20)*.16);else put(T2.p[u],q.x,y,q.z,Math.atan2(c.x-q.x,c.z-q.z))}
-  for(const y of D.types)if(y)for(const I of [...y.m,...y.p]){I.count=I.n;I.instanceMatrix.needsUpdate=true}
+  for(const q of D.crowd){if(!q.see||q.d<26)continue;const T2=D.types[q.k],u=q.up>.5?1:0,y=q.y+(u?Math.abs(Math.sin(t*q.f*2.4+q.h*9))*3.2*q.up:0);if(q.n3)put(T2.m[u],q.x,y,q.z,q.a+Math.PI+Math.sin(t*.7+q.h*20)*.16);else{const C=Math.atan2(c.x-q.x,c.z-q.z);let f=q.a+Math.PI+Math.sin(t*.7+q.h*20)*.16-C;f=Math.atan2(Math.sin(f),Math.cos(f));const v=Math.max(0,Math.min(6,Math.round(f/(Math.PI/6))+3)),n=D.far.n;D.cell.array[n*2]=q.k/12;D.cell.array[n*2+1]=1-(u*D.NA+v+1)/(2*D.NA);put(D.far,q.x,y,q.z,C)}}
+  D.cell.needsUpdate=true;for(const I of [D.far,...D.types.flatMap(y=>y?y.m:[])]){I.count=I.n;I.instanceMatrix.needsUpdate=true}
   for(let s=0;s<2;s++)E1[s]=Math.max(D.base,E1[s]-dt*.55);if(D.wave>=0&&(D.wave+=dt*1.5)>6.6)D.wave=-1;
 }
 function roar(D){ // the murmur of the crowd: two bands of noise that swell when people cheer
@@ -3168,4 +3171,4 @@ $('fight').onclick=openCamp;$('home').onclick=()=>{$('after').hidden=true;$('qui
 $('cont').hidden=!had;saved();
 $('cont').onclick=enter;
 $('fresh').onclick=()=>{enter(false);save()};onpagehide=save;requestAnimationFrame(loop);
-</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=12;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>
+</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=13;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>
