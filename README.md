@@ -8,7 +8,7 @@ A real-time strategy game that runs from the Stone Age to the Modern Age. Gather
 
 | | |
 |---|---|
-| **[Windows PC](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion.exe)** | 98 MB. Double-click it to play, nothing to install. Windows may warn about an unknown publisher, because the app has no paid certificate: choose *More info*, then *Run anyway*. |
+| **[Windows PC](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion.exe)** | 98 MB. Double-click it to play, nothing to install. Windows may warn about an unknown publisher, because the app has no paid certificate: choose *More info*, then *Run anyway*. If your antivirus blocks it, do not turn the antivirus off: play the browser version below instead. |
 | **[Android](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion.apk)** | 0.5 MB, Android 7 or newer. Open it on the phone and allow installing from this source. |
 | **[Mac, Linux or any browser](https://github.com/JoseRios-tech/dawn-to-dominion-/blob/main/game.html)** | Press the download button on that page, then open `game.html` in your browser. |
 

@@ -111,7 +111,18 @@ html,body{height:100%;overflow:hidden}:root{padding:0}body{overscroll-behavior:n
 @media(max-width:820px){#cover{flex:1 1 auto;padding:7px;height:0}#spread{display:block;overflow:auto;background:#f1e3c2;border-radius:5px;font-size:16px}.pp{overflow:visible;padding:20px 18px}.pl,.pr{background:none;border-radius:0}.pr{padding-top:0}.pl.tit{padding-bottom:26px}#flap.fw,#flap.bk{display:none}#spread.go .pp{animation:slip .28s ease-out}#bwhere{order:-1;width:100%}#bbar{gap:6px}.un{grid-template-columns:52px 1fr}.un .pt{width:50px;height:50px}.un dl{grid-column:2;display:flex;flex-wrap:wrap;gap:0 6px}.un dd{margin-right:8px}}
 @media(prefers-reduced-motion:reduce){#flap.fw,#flap.bk{display:none}#spread.go .pp{animation:none}}
 .pl,.pr{display:flex;flex-direction:column}.vista{display:block;width:100%;margin-top:auto;padding-top:12px;flex:none}.pl.tit{display:grid}@media(min-width:821px) and (min-height:820px){#spread{font-size:17.5px}.pp .op{font-size:1.12rem}}@media(max-width:820px){.pl,.pr{display:block}.vista{margin:10px 0}}
-</style></head><body><main><div id="guide" role="dialog" aria-modal="true" aria-labelledby="gt" hidden><div class="pg"><header><h2 id="gt">How to play</h2><button id="gx">Close</button></header><nav id="gtabs" role="tablist"><button role="tab" data-g="first" aria-selected="true">Start here</button><button role="tab" data-g="cards" aria-selected="false">Controls</button></nav><div id="first"></div><div id="cards" hidden></div><footer><p>On a touch screen, drag to move the screen and tap instead of clicking.</p><button id="gx2">Got it</button></footer></div></div><div id="roll" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div class="pg"><header><h2 id="rt">Hall of Ancestors</h2><button id="rx">Close</button></header><div id="rolls"></div></div></div><div id="book" role="dialog" aria-modal="true" aria-label="Strategy book" hidden><div id="cover"><div id="spread"><div class="pp pl" id="pl" tabindex="0"></div><div class="pp pr" id="pr" tabindex="0"></div><div id="flap"></div></div></div><div id="bbar"><button id="bprev">Previous</button><span id="bwhere" aria-live="polite"></span><button id="bnext">Next</button><button id="btoc">Contents</button><button id="bx">Close</button></div></div><div id="cfg" hidden><b>Settings</b><label>Difficulty<select id="diff"><option value="0.5">Easy</option><option value="1">Normal</option><option value="1.8">Hard</option></select></label><label>Game speed<select id="speed"><option value="1">Normal</option><option value="2">Fast</option><option value="3">Very fast</option></select></label><label>Camera speed<select id="pan"><option value="5">Slow</option><option value="9">Normal</option><option value="15">Fast</option></select></label><label>Music<select id="music"><option value="0">Off</option><option value="0.5">Quiet</option><option value="1">Normal</option><option value="1.6">Loud</option></select></label><label>Sound effects<select id="sfx"><option value="0">Off</option><option value="0.5">Quiet</option><option value="1">Normal</option><option value="1.6">Loud</option></select></label><label>Minimap<select id="map"><option value="1">On</option><option value="0">Off</option></select></label><label>Resolution<select id="res2"><option value="0">Native</option><option value="1080">1080p</option><option value="720">720p, faster</option></select></label><button id="done">Done</button> <button id="full" hidden>Full screen</button> <button id="keep">Save game</button> <button id="anew">New game</button> <button id="how2">How to play</button> <button id="sbook2">Strategy book</button> <button id="quit">Save and exit to menu</button></div><div id="start"><div><h2>Dawn to Dominion</h2><button id="fresh">Start new match</button><p id="cast"></p><p id="scene"></p><label>Civilization for a new match <select id="civ"><option value="0">Egypt: faster gathering</option><option value="1">Rome: stronger attacks</option><option value="2">Greece: tougher troops</option><option value="3">Persia: richer convoys</option><option value="4">China: faster training</option></select></label><button id="cont" hidden>Continue match</button> <button id="fight">Battles through the ages</button> <div class="pair"><button id="how">How to play</button><button id="sbook">Strategy book</button></div> <button id="opts">Settings</button><p id="by">A Rivers Gaming game</p></div></div>
+#res{gap:4px;align-items:stretch}#res .c{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:7px;align-items:center;justify-content:start;text-align:left;box-sizing:border-box;padding:4px 10px 4px 5px;border-radius:9px;border:1px solid #c9a24a99;background:linear-gradient(#3a2614f2,#1f1309f2);box-shadow:inset 0 1px 0 #ffe9b022,0 2px 5px #0007;--k:#8a6a35}#res .c i{grid-row:1/3;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;line-height:1;background:radial-gradient(circle at 35% 28%,#ffffff55,transparent 55%),var(--k);box-shadow:inset 0 0 0 1px #0005,0 0 0 1px #ffe9b044}#res .c b{font:700 15px/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff3d2;letter-spacing:0}#res .c small{font:600 10px/1.1 system-ui,sans-serif;color:#d9bf8c;opacity:1;margin-top:2px;letter-spacing:.02em}
+#res .c-food,#res .c-wood,#res .c-gold,#res .c-clay,#res .c-ore{width:87px}#res .c-people{width:92px}#res .c-peace{width:100px}#res .c-food{--k:#7a4fc0}#res .c-wood{--k:#3f8a45}#res .c-gold{--k:#d9a520}#res .c-clay{--k:#c0633a}#res .c-ore{--k:#6f8296}#res .c-people{--k:#3f78b8}#res .c-age{--k:#a07a3c}#res .c-peace{--k:#5aa58f}#res .c-enemy,#res .c-enemies{--k:#b8392f}#res .c.me{background:linear-gradient(#ffffff26,#0003),var(--c);border-color:#ffe9b0}#res .c.me i{background:#0005}#res .c.me small{color:#fff}
+@media(max-width:1180px){#res .c{padding:3px 8px 3px 4px;column-gap:5px}#res .c i{width:22px;height:22px;font-size:12px}#res .c b{font-size:13px}#res .c-food,#res .c-wood,#res .c-gold,#res .c-clay,#res .c-ore{width:74px}#res .c-people{width:78px}#res .c-peace{width:84px}#res .c.me small{display:none}#res .c.me b{grid-row:1/3}}
+@media(max-width:900px),(max-height:520px){#res{gap:3px}#res .c{padding:2px 6px 2px 3px;column-gap:4px;border-radius:8px}#res .c i{width:19px;height:19px;font-size:10px;grid-row:1}#res .c b{font-size:12px;grid-row:1}#res .c small{display:none}#res .c-food,#res .c-wood,#res .c-gold,#res .c-clay,#res .c-ore{width:65px}#res .c-people{width:67px}#res .c-peace{width:62px}}
+@media(min-width:901px) and (max-width:1560px) and (min-height:521px){#res{padding-left:calc(218px + env(safe-area-inset-left,0px));padding-right:calc(122px + env(safe-area-inset-right,0px))}}@media(min-width:901px) and (max-width:1180px) and (min-height:521px){#res{gap:3px}#res .c{padding-right:5px}#res .c-food,#res .c-wood,#res .c-gold,#res .c-clay,#res .c-ore{width:69px}#res .c-people{width:72px}#res .c-peace{width:92px}}
+@media(max-width:1400px){#res .c.me small{display:none}#res .c.me b{grid-row:1/3}#res .c{padding-right:7px}}
+#store{top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));right:calc(8px + env(safe-area-inset-right,0px));left:auto;width:min(318px,calc(100vw - 16px));max-height:calc(100% - 16px);display:flex;flex-direction:column;overflow:hidden;padding:7px;box-sizing:border-box;border:1px solid #c9a24a;border-radius:12px;background:linear-gradient(#2c1c0ff5,#1a1008f8);box-shadow:0 10px 30px #000a;animation:pop .16s ease-out}@keyframes pop{from{opacity:0;transform:translateY(12px)}}#store[hidden]{display:none}
+#store header{display:grid;grid-template-columns:1fr 30px;gap:6px;border:0;padding:0;margin:0 0 6px;letter-spacing:0;text-transform:none}#store nav{margin:0;gap:4px}#store nav button,#store header>button{margin:0;padding:5px 4px;font-size:12px;border-width:1px;border-radius:7px;min-width:0}#store header>button{padding:0;font-size:14px}#store section{display:flex;flex-direction:column;gap:3px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9a24a transparent;min-height:0}
+#store .it{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;width:100%;margin:0;padding:2px 6px 2px 4px;min-height:40px;flex:none;text-align:left;border:1px solid #c9a24a55;border-radius:8px;background:linear-gradient(#4a3119,#38240f);color:#fff3d2;box-shadow:none;transition:border-color .12s,background .12s}#store .it:hover:not(:disabled){border-color:#ffd978;background:linear-gradient(#5d3f20,#472e14)}#store .it:active:not(:disabled){background:#2f7d46}#store .it:focus-visible{outline:2px solid #ffd978;outline-offset:-2px}#store .it:disabled{opacity:1;background:#241709;border-color:#c9a24a2e;color:#cdb995;font-size:inherit;cursor:not-allowed}#store .it:disabled em{filter:grayscale(.7);opacity:.6}
+#store .it em{grid-row:auto;width:34px;height:34px;border:0;border-radius:8px;background:#0005;font-size:19px;display:grid;place-items:center;overflow:hidden}#store .it em img{width:36px;height:36px;object-fit:cover}#store .it span{min-width:0}#store .it b{display:block;font:700 13px/1.15 Cinzel,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#store .it small{display:block;font:500 11px/1.2 system-ui,sans-serif;opacity:.85;min-height:0}#store .it p{grid-column:3;grid-row:1;display:flex;flex-wrap:nowrap;justify-content:end;gap:3px;margin:0}#store .it i{background:#0006;border-radius:6px;padding:2px 5px;font:700 11px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffe9b0;white-space:nowrap}#store .it i.short{color:#ff9b8a;background:#5a160f}#store footer{margin:5px 2px 0;font-size:11px;line-height:1.25;text-align:left;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cfg .vol{display:block;margin:8px 0}#cfg .vol span{display:flex;justify-content:space-between}#cfg .vol b{display:inline;margin:0;font:700 14px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#ffd978}#cfg input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer}#cfg input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:5px;border:1px solid #c9a24a;background:linear-gradient(90deg,#ffb93d,#ffd978) 0/var(--v) 100% no-repeat,#1a1006}#cfg input[type=range]::-moz-range-track{height:8px;border-radius:5px;border:1px solid #c9a24a;background:linear-gradient(90deg,#ffb93d,#ffd978) 0/var(--v) 100% no-repeat,#1a1006}#cfg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,#e0a83a);border:2px solid #5a3a14}#cfg input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ffd978;border:2px solid #5a3a14}#cfg input[type=range]:focus-visible{outline:2px solid #ffd978;border-radius:6px}
+</style></head><body><main><div id="guide" role="dialog" aria-modal="true" aria-labelledby="gt" hidden><div class="pg"><header><h2 id="gt">How to play</h2><button id="gx">Close</button></header><nav id="gtabs" role="tablist"><button role="tab" data-g="first" aria-selected="true">Start here</button><button role="tab" data-g="cards" aria-selected="false">Controls</button></nav><div id="first"></div><div id="cards" hidden></div><footer><p>On a touch screen, drag to move the screen and tap instead of clicking.</p><button id="gx2">Got it</button></footer></div></div><div id="roll" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div class="pg"><header><h2 id="rt">Hall of Ancestors</h2><button id="rx">Close</button></header><div id="rolls"></div></div></div><div id="book" role="dialog" aria-modal="true" aria-label="Strategy book" hidden><div id="cover"><div id="spread"><div class="pp pl" id="pl" tabindex="0"></div><div class="pp pr" id="pr" tabindex="0"></div><div id="flap"></div></div></div><div id="bbar"><button id="bprev">Previous</button><span id="bwhere" aria-live="polite"></span><button id="bnext">Next</button><button id="btoc">Contents</button><button id="bx">Close</button></div></div><div id="cfg" hidden><b>Settings</b><label>Difficulty<select id="diff"><option value="0.5">Easy</option><option value="1">Normal</option><option value="1.8">Hard</option></select></label><label>Game speed<select id="speed"><option value="1">Normal</option><option value="2">Fast</option><option value="3">Very fast</option></select></label><label>Camera speed<select id="pan"><option value="5">Slow</option><option value="9">Normal</option><option value="15">Fast</option></select></label><label class="vol"><span>Music <b id="musicV"></b></span><input type="range" id="music" min="0" max="2" step="0.05"></label><label class="vol"><span>Sound effects <b id="sfxV"></b></span><input type="range" id="sfx" min="0" max="2" step="0.05"></label><label>Minimap<select id="map"><option value="1">On</option><option value="0">Off</option></select></label><label>Resolution<select id="res2"><option value="0">Native</option><option value="1080">1080p</option><option value="720">720p, faster</option></select></label><button id="done">Done</button> <button id="full" hidden>Full screen</button> <button id="keep">Save game</button> <button id="anew">New game</button> <button id="how2">How to play</button> <button id="sbook2">Strategy book</button> <button id="quit">Save and exit to menu</button></div><div id="start"><div><h2>Dawn to Dominion</h2><button id="fresh">Start new match</button><p id="cast"></p><p id="scene"></p><label>Civilization for a new match <select id="civ"><option value="0">Egypt: faster gathering</option><option value="1">Rome: stronger attacks</option><option value="2">Greece: tougher troops</option><option value="3">Persia: richer convoys</option><option value="4">China: faster training</option></select></label><button id="cont" hidden>Continue match</button> <button id="fight">Battles through the ages</button> <div class="pair"><button id="how">How to play</button><button id="sbook">Strategy book</button></div> <button id="opts">Settings</button><p id="by">A Rivers Gaming game</p></div></div>
 <h1>Dawn to Dominion</h1>
 <div id="camp" role="dialog" aria-modal="true" aria-labelledby="ct" hidden><div class="pg"><header><div><h2 id="ct">Battles through the ages</h2><p id="total"></p></div><button id="cx">Close</button></header><div id="lv"></div><footer><p>Win a battle to unlock the next one. Keep more troops alive to earn more stars.</p><button id="free">Free battle</button></footer></div></div><div id="after" hidden><b id="result"></b><div id="stars"></div><p id="sum"></p><button id="next">Next battle</button><button id="again"></button><button id="all">All battles</button><button id="home">Main menu</button></div><div id="view"><div id="tactics" hidden></div><div id="side"><button id="open">🛒 Store</button><button id="gear" aria-label="Settings">⚙️<span> Settings</span></button></div><div id="store" hidden></div><div id="res"></div><div id="army"></div><div id="train"></div><div id="foot"></div><button id="drop" hidden>✕ Deselect</button><canvas id="gl" width="800" height="560"></canvas><canvas id="c" width="800" height="560" aria-label="Game map"></canvas></div>
 <div id="btns"></div>
@@ -135,14 +146,14 @@ function relabel(){
 }
 const NEWK=['spear','chariot','cata','cannon','tank'],NICK={vil:'Gatherer',far:'Farmer',scout:'Scout',spear:'Spear hunter',chariot:'Chariot',cata:'Catapult',cannon:'Cannon',tank:'Tank'};
 const CIVS=[['Egypt','#c99a1e'],['Rome','#8e2a8e'],['Greece','#2d63b0'],['Persia','#14877a'],['China','#c8601a']],SIGN=['☀️','🦅','🦉','🦁','🐉'],GIFT=['Gathers 20% faster','Hits 15% harder','20% more health','Convoys pay 50% more','Trains 25% faster'],civ=n=>people===n;let people=1; // people: the civilization of the match being played
-const K={spear:{hp:60,atk:8,r:9,sp:48,i:''},chariot:{hp:110,atk:11,r:14,sp:80,i:''},cata:{hp:80,atk:20,r:15,sp:26,range:260,splash:45,i:''},cannon:{hp:100,atk:30,r:15,sp:28,range:280,splash:55,i:''},tank:{hp:320,atk:35,r:18,sp:50,range:240,splash:50,i:''},tower:{hp:400,atk:8,r:16,range:220,i:''},hq:{hp:350,r:29,i:''},anc:{hp:400,r:27,i:''},cart:{hp:60,r:11,sp:50,i:''},scout:{hp:35,atk:3,r:8,sp:85,i:''},clay:{r:13,i:'',res:'clay'},ore:{r:13,i:'',res:'ore'},deer:{r:12,i:'',res:'food'},rob:{hp:50,atk:6,r:9,sp:44},vil:{hp:30,atk:2,r:8,sp:45,i:'👨‍🌾'},far:{hp:30,atk:2,r:8,sp:45},farm:{hp:100,r:20,res:'food'},sol:{hp:70,atk:9,r:9,sp:42,i:'⚔️'},arc:{hp:40,atk:7,r:9,sp:45,range:150,i:'🏹'},
+const K={spear:{hp:60,atk:8,r:9,sp:48,i:''},chariot:{hp:110,atk:11,r:14,sp:80,i:''},cata:{hp:80,atk:20,r:15,sp:26,range:260,splash:45,i:''},cannon:{hp:100,atk:30,r:15,sp:28,range:280,splash:55,i:''},tank:{hp:320,atk:35,r:18,sp:50,range:240,splash:50,i:''},tower:{hp:400,atk:8,r:16,range:220,i:''},hq:{hp:350,r:29,i:''},anc:{hp:400,r:27,i:''},camp:{hp:240,r:19,i:''},cart:{hp:60,r:11,sp:50,i:''},scout:{hp:35,atk:3,r:8,sp:85,i:''},clay:{r:13,i:'',res:'clay'},ore:{r:13,i:'',res:'ore'},deer:{r:12,i:'',res:'food'},rob:{hp:50,atk:6,r:9,sp:44},vil:{hp:30,atk:2,r:8,sp:45,i:'👨‍🌾'},far:{hp:30,atk:2,r:8,sp:45},farm:{hp:100,r:20,res:'food'},sol:{hp:70,atk:9,r:9,sp:42,i:'⚔️'},arc:{hp:40,atk:7,r:9,sp:45,range:150,i:'🏹'},
 tc:{hp:3000,atk:10,r:42,range:190,i:'🏰'},house:{hp:150,r:21,i:'🏠'},bar:{hp:300,r:29,i:'⛺'},
 tree:{r:13,i:'🌲',res:'wood'},bush:{r:12,i:'🫐',res:'food'},gold:{r:13,i:'🪙',res:'gold'}};
 // how big troops are drawn next to buildings. Their footprint shrinks with them
 const TROOP=.7;for(const k in K)if(K[k].sp)K[k].r*=.76;
 let E,R,sel,place,age,over,time,wave,box,down,hero,held,crew=new Set(),pace=0,wasdTip=-99; // crew: the troops you are steering right now
 const keys={};
-onkeydown=e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==='x'&&!intro&&!e.repeat&&(sel.length||flagging||place||path)){sel=[];flagging=place=path=null;hero=null;say('Deselected.')}if(k==='r'&&!e.repeat&&!intro&&!setup&&!over&&!e.ctrlKey&&!e.metaKey)retreat();if(k==='c'&&!e.repeat&&steered().length){const m=mid(steered());F.x=m.x;F.y=m.y}if('wasd'.includes(k)&&!e.repeat&&!intro&&!setup&&!path&&!place&&!steered().length&&Math.abs(clk-wasdTip)>4){wasdTip=clk;say('Select a troop first. W, A, S and D move your troops. Drag to move the screen.')}if((sel&&sel.length&&k===' ')||k.startsWith('arrow'))e.preventDefault()};
+onkeydown=e=>{const k=e.key.toLowerCase();keys[k]=1;if(k==='x'&&!intro&&!e.repeat&&(sel.length||flagging||place||path)){sel=[];flagging=place=path=null;hero=null;say('Deselected.')}if(k==='f'&&!e.repeat&&!intro&&!over&&!e.ctrlKey&&!e.metaKey){const c=boss();if(c&&(!sel.length||sel.every(e=>e.co)))sel=[c];else if(!(c&&sel.length===1&&sel[0]===c))makeCaptain()}if(k==='r'&&!e.repeat&&!intro&&!setup&&!over&&!e.ctrlKey&&!e.metaKey)retreat();if(k==='c'&&!e.repeat&&steered().length){const m=mid(steered());F.x=m.x;F.y=m.y}if('wasd'.includes(k)&&!e.repeat&&!intro&&!setup&&!path&&!place&&!steered().length&&Math.abs(clk-wasdTip)>4){wasdTip=clk;say('Select a troop first. W, A, S and D move your troops. Drag to move the screen.')}if((sel&&sel.length&&k===' ')||k.startsWith('arrow'))e.preventDefault()};
 onkeyup=e=>{keys[e.key.toLowerCase()]=0;if(hero&&e.key===' ')e.preventDefault()};
 onblur=()=>{for(const k in keys)keys[k]=0};
 function add(k,s,x,y,done=1){const e={k,s,x,y,hp:K[k].hp||1,done,cd:0,q:[],amt:2000,max:2000};if(K[k].sp){e.era=eraOf(e);e.born=time||0}if(K[k].res){e.z=.7+Math.random()*.9;e.amt=e.max=Math.round((AMT[k]||2000)*e.z)};if(s===0&&K[k].sp&&civ(2))e.hp=e.top=K[k].hp*1.2;E.push(e);return e}
@@ -155,7 +166,7 @@ const clearStage=()=>E.forEach(e=>{if(e.k==='tc'){e.x=e.s?W-EDGE-70:EDGE+70;e.y=
 function foeVillage(x,y){const t=Math.random()*6.283;[['tower',0],['house',.9],['bar',1.8],['tower',3.1],['house',4],['house',4.9]].forEach(([k,a])=>{const p={x:x+Math.cos(t+a)*118,y:y+Math.sin(t+a)*118};if(!wet(p,35)&&!E.some(e=>dist(e,p)<K[e.k].r+K[k].r+4))add(k,1,p.x,p.y)});for(let i=0;i<4;i++)add(i<2?'sol':'arc',1,x-45+i*30,y+66)}
 function start(){
   if(people!==CFG.civ){people=CFG.civ;applyCiv()}
-  rally={};flagging=null;honor=[];
+  rally={};flagging=null;honor=[];chief=null;grow=[];lowT={};soilT=0;campTip=0;
   setup=false;fight=null;
   bat=0;Z=.84;$('after').hidden=true;
   seen.fill(0);path=null;
@@ -169,7 +180,7 @@ function start(){
   add('tc',0,px,py);add('tc',1,ex,ey);G=newLand([[px,py,170],[ex,ey,170]]);
   const lakes=[],mid=[],want=rnd(4,13)|0;for(let n=0;n<500&&mid.length<want;n++){const r=rnd(45,185),p={x:rnd(EDGE+r+60,W-EDGE-r-60),y:rnd(EDGE+r+60,H-EDGE-r-60),r};if(far(p,r+400)&&mid.every(q=>Math.hypot(p.x-q.x,p.y-q.y)>r+q.r+190))mid.push(p)}
   for(const p of mid){const l=[[p.x,p.y,p.r]];let a=rnd(0,7);for(let j=rnd(0,5)|0;j>0;j--){a+=rnd(-1,1);const q=l[l.length-1],r=p.r*rnd(.4,.8);l.push([q[0]+Math.cos(a)*q[2]*.85,q[1]+Math.sin(a)*q[2]*.85,r])}lakes.push(...l.filter(q=>far({x:q[0],y:q[1]},q[2]+300)&&q[0]-q[2]>EDGE+60&&q[0]+q[2]<W-EDGE-60&&q[1]-q[2]>EDGE+60&&q[1]+q[2]<H-EDGE-60))}
-  BLD=[];for(;;){LAKES.splice(0,LAKES.length,...lakes);regrid();const r=route({x:px,y:py},{x:ex,y:ey}),z=r[r.length-1];if(!lakes.length||(z&&Math.hypot(z.x-ex,z.y-ey)<70))break;lakes.pop()}
+  BLD=[];NAT=[];for(;;){LAKES.splice(0,LAKES.length,...lakes);regrid();const r=route({x:px,y:py},{x:ex,y:ey}),z=r[r.length-1];if(!lakes.length||(z&&Math.hypot(z.x-ex,z.y-ey)<70))break;lakes.pop()}
   setLakes(lakes);
   const inside=(p,m=20)=>p.x>EDGE+m&&p.x<W-EDGE-m&&p.y>EDGE+m&&p.y<H-EDGE-m;
   const spot=(d=330)=>{let p;for(let n=0;n<80;n++){p={x:rnd(EDGE+60,W-EDGE-60),y:rnd(EDGE+60,H-EDGE-60)};if(!wet(p,60)&&far(p,d))break}return p};
@@ -202,7 +213,7 @@ function build(k,cost){
   if(Object.entries(cost).some(([r,v])=>R[r]<v))return say('You need '+Object.entries(cost).map(([r,v])=>v+' '+r).join(' and ')+'.');
   flagging=null;hero=held=null;place={k,cost,at:{x:F.x,y:F.y}};say('Move the green block, then click or tap to place it. Press the icon again to cancel.');
 }
-const blocked=p=>tooFar(p)||p.x<EDGE+20||p.x>W-EDGE-20||p.y<EDGE+20||p.y>H-EDGE-20||wet(p,K[place.k].r)||slope(p,K[place.k].r)>20||E.some(e=>dist(e,p)<K[e.k].r+K[place.k].r);
+const blocked=p=>(place.k==='camp'?!!campSpot(p):tooFar(p))||p.x<EDGE+20||p.x>W-EDGE-20||p.y<EDGE+20||p.y>H-EDGE-20||wet(p,K[place.k].r)||slope(p,K[place.k].r)>20||E.some(e=>dist(e,p)<K[e.k].r+K[place.k].r);
 const B=[
 ['Advance to Bronze Age (500 food, 100 gold)',advance]];
 B.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(!over)f()};$('btns').append(b)});
@@ -223,6 +234,7 @@ function fitHud(){ // stacks the top of the screen from what is really there, so
   if(small&&r&&b){let t=r.bottom+3;if(gr&&b.right>gr.left-6&&t<gr.bottom+5)t=gr.bottom+5;B.style.top=t-v.top+'px';b=box(B)}
   if(w<=600&&b)Q.style.top=b.top-v.top+'px';
   const left=w-px-rest-2;if(b&&b.right-v.left>left-8)y=Math.max(y,b.bottom+9);
+  for(const c of $('res').children){const q=c.getBoundingClientRect();if(q.right-v.left>left-6)y=Math.max(y,q.bottom+8)}
   MM.x=(left)/U;MM.y=(y-v.top)/U;const end=y+H*MM.m*U+10,o=box(A);if(o&&o.top<end)A.style.top=end+'px';
 }
 cam.updateMatrixWorld();
@@ -344,7 +356,7 @@ let Z=1,path=null;
 function formation(){
   const u=sel.filter(e=>K[e.k].sp),len=[0];for(let i=1;i<path.length;i++)len.push(len[i-1]+dist(path[i-1],path[i]));
   const total=len[len.length-1];
-  u.forEach((e,n)=>{const d=u.length>1?total*n/(u.length-1):total/2;let i=1;while(i<len.length-1&&len[i]<d)i++;const a=path[i-1],b=path[i]||a,t=(d-len[i-1])/((len[i]-len[i-1])||1);e.t=null;e.chg=e.ret=0;e.dest={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};e.post={...e.dest}});
+  u.forEach(leave);u.forEach((e,n)=>{const d=u.length>1?total*n/(u.length-1):total/2;let i=1;while(i<len.length-1&&len[i]<d)i++;const a=path[i-1],b=path[i]||a,t=(d-len[i-1])/((len[i]-len[i-1])||1);e.t=null;e.chg=e.ret=0;e.dest={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};e.post={...e.dest}});
   say(u.length+' troops are forming up.');path=null;
 }
 $('army').onclick=e=>{const b=e.target.closest('button');if(b){sel=mine(b.dataset.k).filter(e=>!+b.dataset.e||eraOf(e)===+b.dataset.e);say(sel.length+' selected.')}};
@@ -945,6 +957,15 @@ function kit(b,n,team,F){
   return{flat,gable,roof,arch,win,merlon,flag,fire,torch,crate,barrel,pot,awning,shield,rack,dummy,target,bags,tuft,pave,stall,goods};
 }
 const rodK=(p,a,b,r)=>rod(p,a,b,r,0x6b4423),RAISE={
+camp(b,n,team,K1){const {crate,barrel,fire,flag,gable,roof}=K1,W=0x7a552c; // the gathering camp: a shelter, a stack of logs and goods waiting for the next convoy
+  const logs=(x,z,k=3)=>{for(let r=0;r<k;r++)for(let i=0;i<k-r;i++){const m=cy(b,1.7,1.7,13,0x8a5a2b,x+(i-(k-r-1)/2)*3.5,2.6+r*3,z,9);m.rotation.x=Math.PI/2;const c=cy(b,1.5,1.5,13.3,0xe0bd86,x+(i-(k-r-1)/2)*3.5,2.6+r*3,z,9);c.rotation.x=Math.PI/2}},pile=(x,z,c)=>{for(const [a,q,h,s] of [[0,0,1.6,2.6],[3,1,1.3,2.1],[-2.6,1.4,1.3,2],[.6,-2.6,1.3,2],[.4,.4,3.8,1.9]])ba(b,s,c,x+a,h+1,z+q,1,.85,1)};
+  cy(b,20,21,1.4,n===4?0x9aa0a6:[0x7d6a4c,0xcdb27c,0x8a744c,0x9a8f7c][n],0,.7,0,26);
+  if(n===0){const t2=cy(b,1,11,17,0xb27a45,-5,9.5,-6,8);for(let i=0;i<5;i++){const a=i*1.257;cy(b,.4,.5,7,0x5c3a1c,-5+Math.sin(a)*1.2,20,-6+Math.cos(a)*1.2,5).rotation.set(Math.cos(a)*.35,0,-Math.sin(a)*.35)}bx(b,5,8,1,0x1d120a,-5,5,3.6).rotation.x=-.5;fire(4,1.4,6,.9);logs(11,-7,3);pile(-12,9,0xd07b4a);flag(15,1,8,20,.7)}
+  else if(n===1){for(const x of [-13,3])for(const z of [-13,-1])cy(b,.7,.8,14,W,x,8,z,7);const c=bx(b,20,.8,16,0xf0e4c4,-5,15.6,-7);c.rotation.x=.12;for(let i=0;i<3;i++){const s2=bx(b,3,1,16.2,team,-11+i*6,15.7,-7);s2.rotation.x=.12}crate(-9,-8,5,1);crate(-2,-9,4.4,1.2);barrel(1,-4,1,.8);logs(12,-6,3);pile(-10,9,0xffd23f);cy(b,2.6,1.8,6,0xc8703f,2,4.4,9,12);cy(b,2.2,1.5,5,0xb05a30,7,4,11,12);flag(15,1,9,22,.7)}
+  else if(n===2){bx(b,18,9,13,0x9a6b3a,-5,6,-7);for(let i=0;i<4;i++)bx(b,18.4,.5,13.4,W,-5,3+i*2.4,-7);bx(b,6,7.4,1,0x1d120a,-5,5.2,-.3);for(const s of [-1,1]){const r=bx(b,12.4,1.2,16,0xc9a24a,-5+s*4.8,13.6,-7);r.rotation.z=-s*.72}logs(12,-7,3);barrel(7,6,2,1);crate(-13,7,4.6,1);pile(0,11,0x9aa6b4);cy(b,.7,.7,12,W,14,7,8);bx(b,7,3,.8,team,14,12,8);flag(-14,1,-13,24,.7)}
+  else if(n===3){bx(b,20,11,14,0xe8d9b8,-4,7,-7);for(const x of [-13.6,-4,5.6])bx(b,1.2,11,14.6,0x5c3a1c,x,7,-7);bx(b,20.6,1.2,14.6,0x5c3a1c,-4,12.4,-7);for(const s of [-1,1]){const r=bx(b,13,1.4,17,0xa24a2c,-4+s*5.2,16,-7);r.rotation.z=-s*.62}bx(b,6,8,1,0x4a2c16,-4,5.6,.4);crate(9,-10,5.4,1.2);crate(9,-3,5,1.2);crate(9.4,-7,4,6.6);logs(13,7,2);barrel(-13,7,1,1);barrel(-9,9,1,1);pile(1,11,0xffd23f);flag(-16,1,-13,26,.8)}
+  else{for(const [x,z,c,y] of [[-7,-9,0x2f66a0,1.4],[-7,-9,0xd8782a,10.2],[9,-10,0x4d7a44,1.4]]){bx(b,19-(x>0?6:0),8.6,8.6,c,x,y+4.3,z);for(let i=0;i<(x>0?6:9);i++)bx(b,.5,8,.4,0x222a33,x-(x>0?5.6:8.4)+i*2.1,y+4.3,z+4.4)}bx(b,3,1.4,.6,0xffffff,-7,16,-4.4);cy(b,.5,.7,22,0x8a9098,14,12,6);bx(b,6,2,2,0x2b3038,14,23,6);for(const s of [-1,1])ba(b,.9,0xfff3b0,14+s*2,22.6,7.2);bx(b,9,.8,8,0xb98242,-9,2,7);crate(-11,7,4.4,2.4);crate(-6.4,7.6,4,2.4);pile(4,8,0x9fb4c8);for(const [x,z] of [[13,-1],[16,2]]){cy(b,0,1.7,4,0xf07a1e,x,3.4,z,10);cy(b,1.1,1.2,.8,0xffffff,x,3.6,z,10)}flag(-16,1,12,26,.8)}
+},
 anc(b,n,team,K1){const {gable,roof,arch,fire,flag,win}=K1,G=0xffd76a; // the Hall of Ancestors
   if(n===0){cy(b,26,27,1.8,0x7d6a4c,0,.9,0,28);for(let i=0;i<9;i++){const a=i*.698+.35;if(i===4||i===0){if(i===0)continue}const h=13+(i*7%5)*1.8,m=bx(b,6,h,4,i%2?0x8f8a80:0x7f7a72,Math.sin(a)*21,h/2+1,Math.cos(a)*21);m.rotation.y=a;m.rotation.z=(i%3-1)*.05;bx(b,2.6,2.6,4.6,0xb84a2a,Math.sin(a)*20.6,h*.62,Math.cos(a)*20.6).rotation.y=a}
     cy(b,3.4,4.2,30,0x7a4a26,0,16,-4,10);for(const [y,c] of [[9,0xc98f3a],[18,0x8e2a1c],[27,0xe6cf9f]]){ba(b,5,c,0,y,-3,1,.8,1);for(const s of [-1,1])ba(b,1.1,0x15100c,s*1.8,y+.8,1.4);bx(b,4,.9,.8,0x3a1c10,0,y-1.8,1.6)}for(const s of [-1,1]){const w=bx(b,12,3,1.4,0x9a6b3a,s*8,28,-4);w.rotation.z=s*.35}for(const s of [-1,1])cy(b,.2,1.4,9,0xf4ecd8,s*3.6,35,-4,7).rotation.z=-s*.5;fire(0,1.6,11,1.3);for(let i=0;i<8;i++)ba(b,1.3,0x6b675f,Math.sin(i*.785)*3.6,2.2,11+Math.cos(i*.785)*3.6);flag(17,2,15,20,.8)}
@@ -1156,7 +1177,7 @@ function model(e){
   if(e.s<0){o.add(new T.Mesh(natural(k,biome(e)),skinMat));scene.add(o);return o}
   if(K[k].sp){figure(o,e,n);groundMark(o,k==='cart'?17:k==='scout'&&n>1?15:Math.max(11,K[k].r/.76+3),team);o.scale.setScalar(TROOP)}
   else if(k==='farm'){part(o,new T.BoxGeometry(42,22,42),0x6e4a26,0,-10.4,0);raise(o,k,n,team,1)}
-  else{const r=K[k].r;part(o,new T.BoxGeometry(r*1.9,22,r*1.8),0x746c5e,0,-10,0);if(k==='tc')townHall(o,n,team);else raise(o,k,n,team,{house:1.02,bar:1,tower:1,hq:1,anc:1}[k])}
+  else{const r=K[k].r;part(o,new T.BoxGeometry(r*1.9,22,r*1.8),0x746c5e,0,-10,0);if(k==='tc')townHall(o,n,team);else raise(o,k,n,team,{house:1.02,bar:1,tower:1,hq:1,anc:1,camp:1}[k])}
   scene.add(o);return o;
 }
 const ghost=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshBasicMaterial({transparent:true,opacity:.55}));scene.add(ghost);
@@ -1213,19 +1234,22 @@ cv.onpointerup=ev=>{
   if(flagging)return plant(p);
   let hit=pick(p);if(hit&&hit.s!==0&&(K[hit.k].sp||hit.k==='deer')&&!vis.has(cell(hit)))hit=undefined;
   if(place){
-    place.at=p;if(tooFar(p))return say('That is too far from your village. Build inside the circle'+(age<5?'. It grows when you reach the next age.':'.'));if(blocked(p))return say('You cannot build there. Find open ground that is not too steep.');
+    place.at=p;if(place.k==='camp'&&campSpot(p))return say(campSpot(p));if(place.k!=='camp'&&tooFar(p))return say('That is too far from your village. Build inside the circle'+(age<5?'. It grows when you reach the next age.':'.'));if(blocked(p))return say('You cannot build there. Find open ground that is not too steep.');
     if(pay(place.cost)){
-      const b=add(place.k,0,p.x,p.y,0);if(b.k!=='farm'){const v=E.filter(e=>e.k==='vil'&&e.s===0&&e.hp>0&&!e.in&&!e.flee&&!sel.includes(e)&&!(e.t&&e.t.done<1)&&dist(e,b)<560).sort((a,c)=>dist(a,b)+(a.t?60:0)-dist(c,b)-(c.t?60:0))[0];if(v){v.after=v.t;v.dest=null;v.t=b}}
+      const b=add(place.k,0,p.x,p.y,0);if(b.k!=='farm'){const v=E.filter(e=>e.k==='vil'&&e.s===0&&e.hp>0&&!e.in&&!e.flee&&!sel.includes(e)&&!(e.t&&e.t.done<1)&&dist(e,b)<(b.k==='camp'?2400:560)).sort((a,c)=>dist(a,b)+(a.t?60:0)-dist(c,b)-(c.t?60:0))[0];if(v){v.after=v.t;v.dest=null;v.t=b}}
       play('place');say('Building started: 15 seconds, or faster with villagers helping.');
     }
     place=null;return;
   }
+  if(hit&&hit.k==='camp'&&hit.s===0&&hit.done>=1&&!sel.length){const l=Object.entries(hit.stock||{}).filter(q=>q[1]>=1);return say(l.length?'This camp holds '+l.map(([r,n])=>Math.round(n)+' '+r).join(', ')+'. A convoy leaves soon.':'This camp is empty. Send gatherers here: select them, then '+(TOUCH?'tap':'click')+' the camp.')}
   if(hit&&hit.k==='anc'&&hit.s===0&&hit.done>=1&&!sel.length)return openRoll();
   if(hit&&hit.s===0&&K[hit.k].sp){sel=[hit];say(hit.vet?tale(hit):'Selected. WASD moves it, Space attacks, click the map to send it. Drag to move the screen.');return}
   command(p,hit);
 };
 function command(p,hit){
-  sel.forEach((u,i)=>{
+  const lead=boss(),go=lead&&sel.includes(lead)?sel.filter(e=>!e.co):sel;if(go===sel)for(const e of sel)leave(e); // the captain's orders move his whole company
+  if(hit&&hit.k==='camp'&&hit.s===0&&hit.done>=1&&go.some(u=>u.k==='vil')){let n=0;for(const u of go)if(u.k==='vil'){const p={...u,x:hit.x,y:hit.y,res:null},t=nextSpot(p,0,REACH+60);if(t){u.t=t;u.dest=u.after=null;n++}}return say(n?n+(n>1?' gatherers head':' gatherer heads')+' to the camp.':'There is nothing left to gather near this camp.')}
+  go.forEach((u,i)=>{
     const work=hit&&((u.k==='vil'&&hit.k!=='farm'&&(K[hit.k].res||(hit.s===0&&hit.done<1)))||(u.k==='far'&&hit.k==='farm'));
     u.chg=u.ret=u.calm=0;u.after=null;u.t=hit&&(hit.s>0||work)?hit:null;const fp=u.t&&flagFor(u.k)&&u.flagPost;u.lead=u.t&&hit.s>0?{x:hit.x,y:hit.y,r:450,ord:1}:null;if(!fp)u.post=u.t?{x:hit.x,y:hit.y+K[hit.k].r+30}:null;else u.post={...fp};
     u.dest=u.t?null:{x:p.x+(i%4)*28,y:p.y+(i/4|0)*28};if(u.dest)u.post={...u.dest};
@@ -1235,30 +1259,94 @@ let bat=0,order=0,dragged=false;
 const fighters=s=>E.filter(e=>e.s===s&&['sol','arc','scout',...NEWK].includes(e.k));
 const mid=l=>({x:l.reduce((n,e)=>n+e.x,0)/l.length,y:l.reduce((n,e)=>n+e.y,0)/l.length});
 function shape(type){ // the group forms up around the spot it already holds, so changing formation never moves it back
+  const lead=boss();if(lead&&company().length&&(!sel.length||sel.includes(lead)||sel.every(e=>e.co))){lead.form=type;for(const e of company()){e.chg=0;e.run=null}muster(lead);return say(type+' formation around Captain '+lead.name+'.')}
+  for(const e of sel)leave(e);
   let u=sel.filter(e=>e.s===0&&K[e.k].sp&&e.k!=='cart');if(!u.length)u=fighters(0);
   if(!u.length)return say('You have no fighters yet.');
-  const rank=e=>HEAVY.includes(e.k)?2:K[e.k].range?1:0,kinds=[...new Set([...u].sort((a,b)=>rank(a)-rank(b)).map(e=>e.k))],spots=u.map(e=>e.dest||e);
-  const c=mid(spots),foes=fighters(1),t=foes.length?mid(foes):{x:c.x+1,y:c.y},a=setup?0:Math.atan2(t.y-c.y,t.x-c.x),n=u.length,G=Math.max(25,...u.map(e=>K[e.k].r*2+7)),across=Math.ceil(n/2),sq=Math.ceil(Math.sqrt(n));
-  let slots=u.map((_,i)=>{let row=0;
-    if(type==='Line')return[(i%across-(Math.min(across,n-(i/across|0)*across)-1)/2)*G,-(i/across|0)*G];
-    if(type==='Column')return[(i%3-1)*G,-(i/3|0)*G];
-    if(type==='Wedge'){while((row+1)*(row+2)/2<=i)row++;return[(i-row*(row+1)/2-row/2)*G,-row*G]}
-    if(type==='Square')return[(i%sq-(sq-1)/2)*G,-(i/sq|0)*G];
-    const q=i/n*6.283,R=Math.max(G*.8,n*G/6.283);return[Math.sin(q)*R,Math.cos(q)*R]});
-  const mr=slots.reduce((q,p)=>q+p[0],0)/n,mf=slots.reduce((q,p)=>q+p[1],0)/n;slots=slots.map(([r,f])=>({x:c.x+Math.cos(a)*(f-mf)-Math.sin(a)*(r-mr),y:c.y+Math.sin(a)*(f-mf)+Math.cos(a)*(r-mr)}));
+  const c=mid(u.map(e=>e.dest||e)),foes=fighters(1),t=foes.length?mid(foes):{x:c.x+1,y:c.y},head=setup?1.57:Math.atan2(t.x-c.x,t.y-c.y),G=Math.max(25,...u.map(e=>K[e.k].r*2+7)),got=lineup(type,u,null,G,c,head),sn=Math.sin(head),cs=Math.cos(head),slots=got.map(([e,[r,f]])=>({x:c.x+sn*f-cs*r,y:c.y+cs*f+sn*r}));
   if(setup){const fit=(v,lo,hi)=>{const p=slots.map(q=>q[v]),A=Math.min(...p),B=Math.max(...p),d=B>hi?hi-B:A<lo?lo-A:0;for(const q of slots)q[v]+=d};fit('x',C0.x-640,C0.x-70);fit('y',C0.y-420,C0.y+420)} // the whole shape slides over to stay on your side
-  let i=0;for(const k of kinds){const left=u.filter(e=>e.k===k);while(left.length){const p=slots[i++];let b=0;left.forEach((e,j)=>{if(dist(e,p)<dist(left[b],p))b=j});const e=left.splice(b,1)[0];e.t=null;e.chg=e.ret=0;e.way=null;e.dest={x:p.x,y:p.y};e.post={x:p.x,y:p.y}}}
+  got.forEach(([e],i)=>{const p=slots[i];e.t=null;e.chg=e.ret=0;e.way=null;e.dest={x:p.x,y:p.y};e.post={x:p.x,y:p.y}});
   say(type+' formation.');
 }
+// ---- who stands where: melee meets the enemy, ranged troops stay behind them, machines at the back
+const role=e=>HEAVY.includes(e.k)?2:K[e.k].range||e.k==='scout'?1:0;
+function lineup(type,us,lead,G,at,head){ // gives every troop its own place. Returns [troop, [to the right, to the front]], measured from the captain or from the middle of the group
+  const mid2=lead&&(type==='Square'||type==='Circle'),by=[0,1,2].map(q=>us.filter(e=>role(e)===q&&!(mid2&&e===lead))),n=us.length,cells=[[],[],[]]; // each cell: [right, front]
+  const rows=(l,w,f0,q)=>{let f=f0;for(let i=0;i<l;i+=w){const m=Math.min(w,l-i);for(let j=0;j<m;j++)cells[q].push([(j-(m-1)/2)*G,f]);f-=G}return f};
+  if(type==='Line'||type==='Column'){const w=type==='Column'?3:Math.max(4,Math.min(12,Math.max(by[0].length>12?Math.ceil(by[0].length/2):by[0].length,Math.ceil(n/3))));let f=0;for(const q of [0,1,2])f=rows(by[q].length,w,f,q)}
+  else if(type==='Circle'){let r=lead?G*1.2:0;for(const q of [2,1,0]){const m=by[q].length;if(!m)continue;const R=m===1&&!r?0:Math.max(r||G*.8,m*G/6.283);for(let i=0;i<m;i++){const a=i/m*6.283;cells[q].push([Math.sin(a)*R,Math.cos(a)*R])}r=R+G}}
+  else{ // wedge and square: the outside is the shield, the inside is safe
+    const all=[];if(type==='Wedge'){for(let i=0,row=0;i<n;row++){const m=Math.min(row+1,n-i);for(let j=0;j<m;j++)all.push({c:[(j-(m-1)/2)*G,-row*G],edge:j===0||j===m-1});i+=m}}
+    else{const sq=Math.ceil(Math.sqrt(n)),rw=Math.ceil(n/sq),cx=(sq-1)/2,h=rw>>1;for(let i=0;i<n;i++){const x=i%sq,y=i/sq|0,m=Math.min(sq,n-y*sq);all.push({c:[(x-(m-1)/2)*G,-y*G],edge:!y||y===rw-1||!x||x===m-1})}
+      if(lead){const mf=all.reduce((q,p)=>q+p.c[1],0)/n;all.sort((a,b)=>Math.hypot(a.c[0],a.c[1]-mf)-Math.hypot(b.c[0],b.c[1]-mf));cells.own=all.shift().c}}
+    const take=(q,key)=>{all.sort(key);for(let i=0;i<by[q].length;i++)cells[q].push(all.shift().c)},ff=(a,b)=>b.c[1]-a.c[1]||Math.abs(a.c[0])-Math.abs(b.c[0]);
+    take(0,(a,b)=>b.edge-a.edge||ff(a,b));take(2,(a,b)=>a.edge-b.edge||a.c[1]-b.c[1]||Math.abs(a.c[0])-Math.abs(b.c[0]));take(1,ff);
+  }
+  let o;if(lead){if(mid2)o=cells.own||[0,0];else{const l=cells[role(lead)],front=Math.max(...l.map(p=>p[1]));let b=0;l.forEach((p,i)=>{const v=p=>(front-p[1])*3+Math.abs(p[0]);if(v(p)<v(l[b]))b=i});o=l.splice(b,1)[0]}}
+  else{const l=cells.flat();o=[0,1].map(v=>l.reduce((q,p)=>q+p[v],0)/l.length)}
+  const s=Math.sin(head),k=Math.cos(head),world=([r,f])=>({x:at.x+s*f-k*r,y:at.y+k*f+s*r}),out=[];
+  for(const q of [0,1,2]){let free=cells[q].map(p=>[p[0]-o[0],p[1]-o[1]]);const groups=type==='Line'&&!q?[['chariot'],['spear'],null]:[null];let left=by[q].filter(e=>e!==lead);
+    for(const g2 of groups){const mine2=g2?left.filter(e=>g2.includes(e.k)):left;left=left.filter(e=>!mine2.includes(e));if(g2)free.sort((a,b)=>Math.abs(b[0]+o[0])-Math.abs(a[0]+o[0])); // the wings go to chariots, then spears
+      const spots=free.splice(0,mine2.length);for(const p of spots){const w=world(p);let b=0;mine2.forEach((e,i)=>{if(dist(e,w)<dist(mine2[b],w))b=i});out.push([mine2.splice(b,1)[0],p])}}}
+  return out;
+}
+// ---- the captain: one troop leads a company, and its formation stays around him while he moves, turns and fights
+let chief=null;
+const boss=()=>chief&&chief.cap&&chief.hp>0&&E.includes(chief)?chief:(chief=E.find(e=>e.cap&&e.s===0&&e.hp>0)||null),company=()=>E.filter(e=>e.co&&e.s===0&&e.hp>0&&!e.cap);
+const withCo=u=>{const c=boss();return c&&u.includes(c)?[...new Set([...u,...company()])]:u},called=e=>e.name||(e.name=calling(0)),leave=e=>{if(e.co){e.co=0;e.off=null;const c=boss();if(c)muster(c)}};
+const post2=(c,[r,f])=>{const s=Math.sin(c.head),k=Math.cos(c.head);return{x:c.x+s*f-k*r,y:c.y+k*f+s*r}};
+function muster(c){ // everyone takes the nearest place that suits them
+  const l=company();if(c.head===undefined)c.head=setup?1.57:c.face||0;c.form=c.form||'Wedge';if(!l.length){c.slow=0;return}
+  const G=Math.max(26,K[c.k].r+Math.max(...l.map(e=>K[e.k].r))+9,...l.map(e=>K[e.k].r*2+7));c.slow=Math.min(...l.map(e=>K[e.k].sp));for(const [e,p] of lineup(c.form,[c,...l],c,G,c,c.head))e.off=p;
+  if(setup){ // before a battle the whole company, captain included, slides over to stay on your side
+    c.dest=c.dest||{x:c.x,y:c.y};const at={...c.dest,head:c.head};let ps=[{x:at.x,y:at.y},...l.map(e=>post2(at,e.off))];const fit=(v,lo,hi)=>{const p=ps.map(q=>q[v]),A=Math.min(...p),B=Math.max(...p),d=B>hi?hi-B:A<lo?lo-A:0;for(const q of ps)q[v]+=d};fit('x',C0.x-640,C0.x-70);fit('y',C0.y-420,C0.y+420);[c,...l].forEach((e,j)=>{e.dest=ps[j];e.post={...ps[j]}})}
+}
+function makeCaptain(){ // the selected troop leads. A selected group follows its best fighter, a single troop calls those close by
+  const ok=sel.filter(e=>fighters(0).includes(e));if(!ok.length)return say(boss()?'Select another fighter to change captains.':'Select a fighter first, then make it your captain.');
+  const old=boss(),e=[...ok].sort((a,b)=>(b.vet||0)-(a.vet||0)||eraOf(b)-eraOf(a)||b.hp-a.hp)[0];if(old&&old!==e){old.cap=0;old.co=1}
+  e.cap=1;e.co=0;e.form=old?old.form:e.form||'Wedge';e.head=setup?1.57:e.face||0;chief=e;called(e);
+  for(const u of fighters(0))if(u!==e&&(ok.length>1?ok.includes(u):bat||(u.k!=='scout'&&dist(u,e)<350)))join2(u);
+  sel=[e];muster(e);play('horn');const n=company().length;say('Captain '+e.name+(n?' leads '+n+' troop'+(n>1?'s':'')+'. Move him and they keep formation around him.':' has nobody to lead yet. Use Call all in the Battle tab.'));
+}
+function join2(u){u.co=1;u.chg=u.ret=u.calm=0;u.t=u.dest=u.lead=u.run=u.way=null}
+function callUp(all){const c=boss();if(!c)return;for(const u of fighters(0))if(u!==c&&!u.co&&(all?u.k!=='scout':u.k!=='scout'&&dist(u,c)<350))join2(u);muster(c);say(company().length+' troops follow Captain '+c.name+'.')}
+function dismiss(){const c=boss();for(const u of company()){u.co=0;u.off=null;u.post=flagFor(u.k)&&u.flagPost?{...u.flagPost}:{x:u.x,y:u.y}}if(c){c.cap=0;say('Captain '+c.name+' has stepped down.')}chief=null}
+function march(dt){ // once per step: where the captain is heading, and who takes over if he falls
+  if(chief&&(!chief.cap||chief.hp<=0||!E.includes(chief))&&chief.s===0){const dead=chief,l=company();chief=null;
+    if(dead.cap){dead.cap=0;if(l.length){const e=l.sort((a,b)=>(b.vet||0)-(a.vet||0)||dist(a,dead)-dist(b,dead))[0];e.cap=1;e.co=0;e.form=dead.form;e.head=dead.head;chief=e;called(e);if(!sel.length)sel=[e];muster(e);play('horn');say('Captain '+dead.name+' has fallen. '+e.name+' takes command!')}else if(dead.name)say('Captain '+dead.name+' has fallen.')}}
+  const c=boss();if(!c)return;const l=company();if(l.length!==c.many){c.many=l.length;muster(c)}
+  const cls=e=>c.form==='Line'?e.k:role(e);for(let i=0;i<l.length*2;i++){const a=l[Math.random()*l.length|0],b=l[Math.random()*l.length|0];if(a===b||!a.off||!b.off||cls(a)!==cls(b))continue;const p=post2(c,a.off),q=post2(c,b.off);if(dist(a,q)**2+dist(b,p)**2<dist(a,p)**2+dist(b,q)**2-30){const t=a.off;a.off=b.off;b.off=t}} // neighbors trade places rather than push past each other
+  if(c.px!==undefined&&Math.hypot(c.x-c.px,c.y-c.py)>9*dt)c.went=time;c.px=c.x;c.py=c.y;if(c.head===undefined)c.head=c.face||0;
+  const still=time-c.went>.6&&!(c.t&&foe(c,c.t));if(still&&!(time<c.look&&time>c.look-2)){c.look=time+.5;const f=near(c,380,e=>K[e.k].sp&&vis.has(cell(e)));c.watch=f?Math.atan2(f.x-c.x,f.y-c.y):null} // standing still, the front turns to face the nearest enemy
+  if(time-c.went<.2||c.t&&foe(c,c.t)||still&&c.watch!=null){let d=((still?c.watch:c.face||0)-c.head)%6.28319;if(d>3.14159)d-=6.28319;if(d<-3.14159)d+=6.28319;if(Math.abs(d)>1.95&&!(time<c.flip)){c.head+=d;c.flip=time+1;muster(c)}else c.head+=Math.max(-2.4*dt,Math.min(2.4*dt,d))} // a full about-face re-forms, a turn wheels around him
+}
+function follow(u,k,dt){ // true while this troop is simply keeping its place
+  const c=chief;if(!u.co||!c||u===c||!u.off)return false;if(u.run){if(u.dest===u.run)return false;u.run=null}if(u.chg&&(bat||u.t))return false;u.chg=0;
+  const far=dist(u,c),moving=time-c.went<.3,R=190+(k.range||0);u.lead=null;u.ret=0;
+  if(u.t&&(!foe(u,u.t)||u.t.hp<=0||dist(u.t,c)>R||far>(moving?150:300)))u.t=null;
+  if(!u.t&&!(time<u.eye&&time>u.eye-1)&&!(moving&&far>110)){u.eye=time+.25;const hot=c.t&&foe(c,c.t)||time-c.hit<2;u.t=near(u,k.range||(hot?220:100),e=>dist(e,c)<R)}
+  if(u.t){u.dest=null;return false}
+  let p=post2(c,u.off);for(const q of [.65,.3])if(wet(p,8)||BLD.some(b=>dist(b,p)<K[b.k].r+9))p=post2(c,[u.off[0]*q,u.off[1]*q]);
+  const d=dist(u,p);u.dest=null;u.cd=-1;u.post={x:u.x,y:u.y};
+  if(d>190||(d>70&&!clear(u,p)))walk(u,p,3,dt);else if(d>2.5)move(u,Math.atan2(p.x-u.x,p.y-u.y),Math.min(d,swift(u)*1.2*dt));
+  if(d<7){const out=c.form==='Circle'&&!moving,a=out?Math.atan2(u.x-c.x,u.y-c.y):c.head;let t=(a-(u.face||0))%6.28319;if(t>3.14159)t-=6.28319;if(t<-3.14159)t+=6.28319;u.face=(u.face||0)+t*Math.min(1,dt*8)}
+  return true;
+}
+function crown(o,e){ // the captain carries a tall banner and stands in a white and gold ring
+  o.capN=e.cap;if(o.ban){o.ban.parent.remove(o.ban);o.ring2.parent.remove(o.ring2);o.ban=null}if(!e.cap)return;
+  const b=new T.Group(),z=o.pose?-7.4:-10,y0=o.pose?14:16;cy(b,.7,.9,64,0x5a3718,0,y0+32,z,8);ba(b,1.8,0xffd76a,0,y0+65,z);bx(b,17,1.2,1.2,0x5a3718,0,y0+61,z);bx(b,15,22,.7,TEAM[0],0,y0+49,z+.2);for(const s of [-1,1])bx(b,1.1,22,.9,0xffd76a,s*7.2,y0+49,z+.2);bx(b,15,1.1,.9,0xffd76a,0,y0+38.4,z+.2);
+  const sh=new T.Shape();for(let i=0;i<10;i++){const a=i*.6283+1.571,r=i%2?2.4:5.6;sh[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}part(b,new T.ExtrudeGeometry(sh,{depth:1.6,bevelEnabled:false}),0xffe28a,0,y0+50,z-.6);
+  o.ban=new T.Mesh(bake(b),skinMat);o.body.add(o.ban);const r=o.ring2=new T.Mesh(pickGeo,new T.MeshBasicMaterial({color:0xffffff}));r.rotation.x=-Math.PI/2;r.position.y=3;r.scale.setScalar((K[e.k].r+6.5)/TROOP);(o.mark||o).add(r);
+}
 function retreat(){ // run home and ignore the enemy on the way
-  let u=sel.filter(e=>e.s===0&&K[e.k].sp&&e.k!=='cart');if(!u.length)u=fighters(0).filter(e=>e.k!=='scout');if(!u.length)return say('You have no fighters to call back.');
+  let u=withCo(sel.filter(e=>e.s===0&&K[e.k].sp&&e.k!=='cart'));if(!u.length)u=fighters(0).filter(e=>e.k!=='scout');if(!u.length)return say('You have no fighters to call back.');
   const h=bat?null:mine('tc')[0],n=u.length,G=Math.max(26,...u.map(e=>K[e.k].r*2+6)),wide=Math.min(8,n);
   u.sort((a,b)=>a.x-b.x).forEach((e,i)=>{const c=i%wide-(Math.min(wide,n-(i/wide|0)*wide)-1)/2,r=i/wide|0,p=h?{x:h.x+c*G,y:h.y+100+r*G}:{x:C0.x-540+r*G,y:C0.y+c*G*1.3};
     e.t=e.lead=e.way=e.after=null;e.chg=e.ret=e.calm=0;e.dest={x:Math.max(EDGE+8,Math.min(W-EDGE-8,p.x)),y:Math.max(EDGE+8,Math.min(H-EDGE-8,p.y))};e.run=e.dest;e.post={...e.dest}});
   play('horn');say((n===1?'One troop is':n+' troops are')+' falling back to '+(h?'your town hall':'your side of the field')+'.');
 }
 function charge(){
-  let u=sel.filter(e=>e.s===0&&K[e.k].sp);if(!u.length)u=fighters(0);const foes=fighters(1);
+  let u=withCo(sel.filter(e=>e.s===0&&K[e.k].sp));if(!u.length)u=fighters(0);const foes=fighters(1);
   if(!foes.length)return say('No enemy fighters to charge.');
   for(const e of u){const t=foes.reduce((a,b)=>dist(e,a)<dist(e,b)?a:b);e.t=t;e.dest=null;e.chg=1;e.ret=e.calm=0;e.lead={x:t.x,y:t.y,r:700,ord:1};e.post=flagFor(e.k)&&e.flagPost?{...e.flagPost}:{x:e.x,y:e.y}}say('Charge!');
 }
@@ -1270,7 +1358,7 @@ const flagFor=k=>rally[k]?k:army1(k)&&rally.all?'all':null;
 const flagTroops=key=>(key==='all'?fighters(0).filter(e=>army1(e.k)&&!rally[e.k]).sort((a,b)=>!!K[a.k].range-!!K[b.k].range):mine(key));
 function slot(i,gap){if(!i)return[0,gap*.7];let r=1,n=i-1;while(n>=6*r){n-=6*r;r++}const a=n/(6*r)*6.283+r*.3;return[Math.cos(a)*r*gap,gap*.7+Math.sin(a)*r*gap]}
 function toFlag(u,i,key){
-  const fl=rally[key];if(!fl)return;u.t=u.dest=null;u.chg=0;u.way=null;
+  const fl=rally[key];if(!fl)return;leave(u);u.t=u.dest=null;u.chg=0;u.way=null;
   if(u.k==='vil'||u.k==='far'){ // workers start on whatever is beside their flag
     const near=E.filter(e=>K[e.k].res&&e.amt>0&&e.done>=1&&(u.k==='far')===(e.k==='farm')&&dist(e,fl)<130).sort((a,b)=>dist(a,fl)-dist(b,fl));
     if(near.length){u.t=near[i%near.length];return}
@@ -1315,7 +1403,7 @@ let setup=false,foeLevel=1,fold=false,shown2='',fight=null;
 let camp={stars:[],army:{}};try{Object.assign(camp,JSON.parse(localStorage.getItem('dawn-campaign')))}catch(err){}
 const keepCamp=()=>{try{localStorage.setItem('dawn-campaign',JSON.stringify(camp))}catch(err){}};
 const armyKinds=()=>['sol','arc','scout',...NEWK.slice(0,age)],used=()=>fighters(0).reduce((n,e)=>n+PTS[e.k],0);
-const layout=()=>fighters(0).map(e=>{const p=setup&&e.dest?zone(e.dest):e;return[e.k,Math.round(p.x-C0.x),Math.round(p.y-C0.y)]});
+const layout=()=>fighters(0).map(e=>{const p=setup&&e.dest?zone(e.dest):e;return[e.k,Math.round(p.x-C0.x),Math.round(p.y-C0.y),...(e.cap?[1,e.form]:e.co?[2]:[])]});
 const zone=p=>({x:Math.max(C0.x-640,Math.min(C0.x-70,p.x)),y:Math.max(C0.y-420,Math.min(C0.y+420,p.y))});
 function addOne(k){ // joins the ranks without moving anyone else
   const gap=K[k].r>12?54:38,front=K[k].range?-280:-170;
@@ -1337,7 +1425,7 @@ function buildField(L,seed,army){ // the only place a battlefield is made
   for(let i=0;i<34;i++){const a=hsh(i,4,seed)*6.283,d=590+hsh(i,5,seed)*420,x=C0.x+Math.cos(a)*d*1.25,y=C0.y+Math.sin(a)*d,k=['tree','tree','tree','bush','ore'][hsh(i,6,seed)*5|0];
     for(let j=0,m=3+hsh(i,7,seed)*8|0;j<m;j++){const p={x:x+(hsh(i,j+9,seed)-.5)*130,y:y+(hsh(i,j+40,seed)-.5)*130};if(p.x>EDGE&&p.x<W-EDGE&&p.y>EDGE&&p.y<H-EDGE)add(k,-1,p.x,p.y).z=.8+hsh(j,i,seed)*.7}}
   spawnFoes(L.foe);
-  if(army&&army.length)for(const [k,x,y] of army)add(k,0,C0.x+x,C0.y+y);else for(const k in L.give)for(let i=0;i<L.give[k];i++)addOne(k);
+  if(army&&army.length){for(const [k,x,y,c,f] of army){const e=add(k,0,C0.x+x,C0.y+y);if(c===1){e.cap=1;e.form=f;e.head=1.57;chief=e;called(e)}else if(c===2)e.co=1}if(chief)muster(chief);else for(const e of E)e.co=0}else for(const k in L.give)for(let i=0;i<L.give[k];i++)addOne(k);
   sel=[];F.x=C0.x-20;F.y=C0.y+10;Z=VW<VH?1.9:1.35;$('side').hidden=true;$('after').hidden=true;$('camp').hidden=true;fold=innerWidth<700;
   say('Set up your army, then press Start battle.');
 }
@@ -1382,6 +1470,7 @@ function tactics(){
       h+=`<h4>Your army <span class="${left<0?'neg':''}">${left} points left</span></h4>`+armyKinds().map(k=>`<div class="row"><button data-a="less:${k}" aria-label="Remove ${flagName(k)}" ${mine(k).length?'':'disabled'}>\u2212</button><span>${flagName(k)} <b>${mine(k).length}</b><small>${PTS[k]} ${PTS[k]>1?'points':'point'}</small></span><button data-a="more:${k}" aria-label="Add ${flagName(k)}" ${PTS[k]>left||(HEAVY.includes(k)&&heavies()>=fight.L.heavy)?'disabled':''}>+</button></div>`).join('')+(fight.L.heavy?`<p class="tip">Heavy weapons: ${heavies()} of ${fight.L.heavy}</p>`:'')+`<p class="tip">Drag a troop to move it. Shift + drag selects a group.</p>`;
     }
     h+=`<h4>Select</h4><div class="g">${btn('pick:all','All')}${btn('pick:sol','Melee')}${btn('pick:arc','Ranged')}</div><h4>Formation</h4><div class="g">${[['Line','☰'],['Column','∥'],['Wedge','▲'],['Square','■'],['Circle','◯']].map(([n,i])=>btn('form:'+n,i+'<small>'+n+'</small>')).join('')}${btn('draw','✎<small>Draw</small>')}</div>`;
+    {const c=boss(),n=c?company().length:0,can=sel.some(e=>e!==c&&!K[e.k].res&&fighters(0).includes(e));h+='<h4>Captain</h4>'+(c?`<p class="tip"><b>${c.name}</b> leads ${n} troop${n===1?'':'s'}</p><div class="g">${btn('cap:find','Select',sel.length===1&&sel[0]===c)}${btn('cap:near','Call near')}${btn('cap:all','Call all')}${can?btn('cap:make','New captain'):''}${btn('cap:off','Dismiss')}</div>`:can?btn('cap:make','Make captain'):'<p class="tip">Select a troop to make it captain.</p>')}
     h+=`<h4>Flags</h4><div class="g flags">${btn('flag:all','<b>★</b><small>All fighters</small>'+(rally.all?'<i></i>':''),flagging==='all')}${flagKinds().map(k=>btn('flag:'+k,icon(k)+'<small>'+flagName(k)+'</small>'+(rally[k]?'<i></i>':''),flagging===k)).join('')}</div>`;
     h+=flagging?`<p class="tip">Click the map to plant the flag.</p>${rally[flagging]?btn('unflag','Remove this flag'):''}`:Object.keys(rally).length?btn('noflags','Remove all flags'):'';
     const vl=bat?[]:fighters(0).filter(e=>e.vet).sort((a,b)=>b.vet-a.vet);if(vl.length||honor.length&&!bat)h+=`<h4>Veterans</h4><div class="vl">${vl.slice(0,5).map(e=>btn('vet:'+e.name,`<b>${'★'.repeat(e.vet)}</b> ${e.name}`,sel.length===1&&sel[0]===e)).join('')}${btn('roll','All names')}</div>`;
@@ -1406,11 +1495,12 @@ $('tactics').onclick=e=>{
   else if(a==='flag'){if(flagging===v){flagging=null;say('Flag cancelled.')}else{flagging=v;flagAt=null;place=path=null;say(flagName(v)+': click the map where they should gather.')}}
   else if(a==='unflag'){delete rally[flagging];flagging=null;say('Flag removed.')}
   else if(a==='retreat')retreat();
+  else if(a==='cap'){const c=boss();if(v==='make')makeCaptain();else if(v==='off')dismiss();else if(v==='near')callUp(false);else if(v==='all')callUp(true);else if(c){sel=[c];F.x=c.x;F.y=c.y;placeCam();say('You lead as Captain '+c.name+'. Move him and the company follows.')}}
   else if(a==='roll')openRoll();
   else if(a==='vet'){const e=E.find(q=>q.name===v&&q.s===0);if(e){sel=[e];F.x=e.x;F.y=e.y;placeCam();say(tale(e))}}
   else if(a==='noflags'){rally={};say('All flags removed.')}
   else if(a==='charge')charge();
-  else if(a==='hold'){for(const u of sel.length?sel:fighters(0)){u.t=u.dest=null;u.chg=u.ret=0;u.post={x:u.x,y:u.y};u.lead=null}say('Holding position.')}
+  else if(a==='hold'){for(const u of sel.length?withCo(sel):fighters(0)){u.t=u.dest=null;u.chg=u.ret=0;u.post={x:u.x,y:u.y};u.lead=null}say('Holding position.')}
   else if(a==='go')go();
   tactics();
 };
@@ -1496,7 +1586,7 @@ function punch(u,e,h=hgt(u)){ // how much harder this hit lands
   return m;
 }
 function hurt(e,d,s,by){
-  const was=e.hp;e.hp-=d*(e.vet&&e.k==='spear'?.7:1);e.hurtT=time;
+  const was=e.hp;e.hp-=d*(e.vet&&e.k==='spear'?.7:1);e.hurtT=time;e.by=s;
   if(e.hp<=0&&was>0&&e.vet&&e.k==='sol'&&e.stood!==(e.s?eage():age)){e.stood=e.s?eage():age;e.hp=e.top*.35;floats.push({x:e.x,y:e.y,txt:'Last stand!',c:'#ffd23f',t:clk})}
   if(e.hp<=0&&was>0&&by&&by.k&&K[by.k].sp)by.kills=(by.kills||0)+1;
   if(e.k==='rob'&&e.hp<=0&&s===0&&!e.paid){e.paid=1;R.gold+=30;play('coin');say('Robber defeated. You took 30 gold.')}}
@@ -1527,7 +1617,7 @@ function promote(s){ // everyone who has seen battle (or scouted) and served at 
   return l.sort((a,b)=>b.vet-a.vet);
 }
 function aura(u){let v=0;for(const e of E)if(e.vet>v&&e.s===u.s&&e!==u&&e.vet>(u.vet||0)&&e.hp>0&&dist(e,u)<130)v=e.vet;return v?1.05+.05*v:1}
-const skill=u=>u.k&&K[u.k].sp?(1+.3*(u.vet||0))*aura(u)*(1+blessing(u.s)):1,swift=u=>K[u.k].sp*(u.vet&&u.k==='chariot'?1.2:1)*(u.run&&u.dest===u.run?1.3:1);
+const skill=u=>u.k&&K[u.k].sp?(1+.3*(u.vet||0))*aura(u)*(1+blessing(u.s)):1,swift=u=>K[u.k].sp*(u.vet&&u.k==='chariot'?1.2:1)*(u.run&&u.dest===u.run?1.3:u.co?1.35:u.hurry?1.25:1),stride=u=>u.cap&&u.slow&&!(u.run&&u.dest===u.run)?Math.min(swift(u),u.slow*1.15):swift(u);
 const tale=e=>`★ ${e.name}, ${RANK[e.vet]} since the ${ERA[eraOf(e)-1]} Age. ${POWER[e.k][0]}: ${POWER[e.k][1]}. ${e.kills||0} ${e.kills===1?'victory':'victories'}.`;
 function mourn(){ // the fallen are written into the roll, even before a hall is built
   if(bat||intro)return;for(const e of E)if(e.hp<=0&&e.vet&&e.s===0&&!e.told){e.told=1;honor.push({n:e.name,k:e.k,v:e.vet,era:eraOf(e),end:age,kills:e.kills||0});
@@ -1557,7 +1647,7 @@ function strike(u,t){
   else{if(!t&&crew.has(u))t=near(u,1e3,e=>dist(e,u)<K[u.k].r+K[e.k].r+(u.k==='spear'?14+SPEAR:25)&&Math.cos(Math.atan2(e.x-u.x,e.y-u.y)-a)>.5);if(t)hurt(t,d*punch(u,t),u.s,u)}
 }
 // ---- shelter: villagers run from danger, and an armed building shoots faster with villagers inside
-const ARMED={tc:8,tower:4},inside=b=>E.filter(e=>e.in&&e.s===b.s&&dist(e,b)<K[b.k].r+44),danger=(p,r)=>{let b=null,m=r;for(const e of E)if(e.hp>0&&e.s>=0&&e.s!==p.s&&(soldier(e)||e.k==='rob')){const d=dist(e,p);if(d<m){m=d;b=e}}return b};
+const ARMED={tc:8,tower:4,camp:4},inside=b=>E.filter(e=>e.in&&e.s===b.s&&dist(e,b)<K[b.k].r+44),danger=(p,r)=>{let b=null,m=r;for(const e of E)if(e.hp>0&&e.s>=0&&e.s!==p.s&&(soldier(e)||e.k==='rob')){const d=dist(e,p);if(d<m){m=d;b=e}}return b};
 let alarm=null,bolts=[];
 function haven(u){let b=null,m=1e9;for(const e of E)if(e.s===u.s&&ARMED[e.k]&&e.done>=1&&e.hp>0&&inside(e).length<(e.k==='tc'?99:ARMED.tower)){const d=dist(e,u);if(d<m){m=d;b=e}}return b}
 function resume(u){const j=u.job,b=u.back;u.in=0;u.flee=u.job=u.back=null;u.way=null;if(!u.t&&!u.dest){if(j&&E.includes(j)&&j.hp>0&&j.amt>0&&(K[j.k].res||j.done<1))u.t=j;else if(b)u.dest=b}}
@@ -1596,11 +1686,11 @@ function drawBolts(){
 // ---- the rival: a computer player that lives by your rules. It gathers, builds, trains, scouts and picks its fights.
 // Everything it remembers sits in one plain object, so it can be saved with the match.
 let rival=null;
-const PLANS={easy:{rate:.6,vil:8,first:420,every:330,army:7,grow:.7,age:840,lead:0,raid:1e9,bars:1,towers:2,weak:0,care:0,wave:[2,2]},
-  normal:{rate:1,vil:15,first:300,every:240,army:12,grow:1.3,age:540,lead:1,raid:540,bars:2,towers:3,weak:1,care:1,wave:[4,3]},
-  hard:{rate:1.3,vil:24,first:240,every:180,army:18,grow:2.2,age:330,lead:9,raid:330,bars:3,towers:5,weak:1,care:1,wave:[7,6]}};
+const PLANS={easy:{rate:.6,vil:8,first:510,every:400,army:7,grow:.6,age:960,lead:0,raid:1e9,bars:1,towers:2,weak:0,care:0,wave:[2,2]},
+  normal:{rate:1,vil:15,first:390,every:300,army:12,grow:1.1,age:660,lead:1,raid:660,bars:2,towers:3,weak:1,care:1,wave:[4,3]},
+  hard:{rate:1.3,vil:24,first:300,every:225,army:18,grow:1.9,age:420,lead:9,raid:420,bars:3,towers:5,weak:1,care:1,wave:[7,6]}};
 const plan=()=>CFG.diff<.8?PLANS.easy:CFG.diff>1.4?PLANS.hard:PLANS.normal;
-const PRICE={vil:{food:50},far:{food:50},scout:{food:50},sol:{food:60,ore:20},arc:{wood:40,ore:30},spear:{food:50,wood:20},chariot:{food:80,wood:60},cata:{wood:120,ore:40},cannon:{ore:90,gold:40},tank:{ore:150,gold:100},house:{wood:30,clay:10},farm:{wood:60},bar:{wood:120,clay:40},tower:{wood:80,clay:60,ore:20}};
+const PRICE={vil:{food:50},far:{food:50},scout:{food:50},sol:{food:60,ore:20},arc:{wood:40,ore:30},spear:{food:50,wood:20},chariot:{food:80,wood:60},cata:{wood:120,ore:40},cannon:{ore:90,gold:40},tank:{ore:150,gold:100},house:{wood:30,clay:10},farm:{wood:60},bar:{wood:120,clay:40},tower:{wood:80,clay:60,ore:20},camp:{wood:70,clay:20}};
 const newRival=(s=1)=>({s,R:{food:200,wood:150,gold:50,clay:60,ore:30},age:1,aged:0,next:0,know:[],mode:'home',last:0,raided:0,sites:[],hits:0,cry:null,lost:{}});
 const soldier=e=>K[e.k].sp&&K[e.k].atk&&!['vil','far','scout','rob'].includes(e.k);
 const might=l=>l.reduce((n,e)=>n+(PTS[e.k]||1)*(1+.3*(e.vet||0))*(1+.35*(eraOf(e)-1))*(.4+.6*Math.max(0,e.hp)/(e.top||K[e.k].hp)),0);
@@ -1621,7 +1711,8 @@ function think(m,P=plan()){
   const want={food:.36,wood:.3,gold:A<5?.17:.1,clay:.08,ore:A>3?.2:.13},c0=m.saving?COST[A-1]:null;if(c0){if(m.R.food<c0[0])want.food+=.3;if(m.R.gold<c0[1])want.gold+=.35}
   const busy={},on=new Map();for(const w of workers){const t=w.t||w.job;if(t&&K[t.k].res){busy[K[t.k].res]=(busy[K[t.k].res]||0)+1;on.set(t,(on.get(t)||0)+1)}}
   const guns=m.know.filter(q=>q.k==='tower'||q.k==='tc');
-  const jobs=r=>{let b=null,c=1e9;for(const e of E)if(e.s<0&&e.amt>5&&K[e.k].res===r){const n=on.get(e)||0;if(n>1||guns.some(q=>dist(q,e)<260))continue;const d=dist(e,base)+n*60;if(d<c&&d<1300){c=d;b=e}}return b};
+  const home9=drops(s);if(!home9.length)home9.push(base);
+  const jobs=r=>{let b=null,c=1e9;for(const e of E)if(e.s<0&&e.amt>5&&K[e.k].res===r){const n=on.get(e)||0;if(n>1||guns.some(q=>dist(q,e)<260))continue;const d=dist(e,nearest(e,home9))+n*60;if(d<c&&d<1300){c=d;b=e}}return b};
   for(const w of workers){
     if(w.t||w.dest||w.in||w.flee)continue;
     if(w.k==='far'){const f=ready('farm').find(f=>f.amt>5&&!(on.get(f)>1));if(f){w.t=f;on.set(f,(on.get(f)||0)+1)}continue}
@@ -1637,6 +1728,10 @@ function think(m,P=plan()){
       if(p.x<EDGE+50||p.y<EDGE+50||p.x>W-EDGE-50||p.y>H-EDGE-50||dist(p,base)>HALL[A-1].r||wet(p,r+12)||slope(p,r)>20||E.some(e=>dist(e,p)<K[e.k].r+r+(K[e.k].hp&&!K[e.k].sp?26:2)))continue;
       spend(m,PRICE[k]);const b=add(k,s,p.x,p.y,0);workers.filter(w=>w.k==='vil'&&!w.in&&!w.flee&&dist(w,b)<420).sort((x,y)=>dist(x,b)-dist(y,b)).slice(0,2).forEach(w=>{w.job=null;w.t=b;w.dest=null});return true}
     return false};
+  if(!(time<m.campT&&time>m.campT-40)&&workers.length>6&&of('camp').length<A+(P.lead>1?1:0)&&!us.some(e=>e.k==='camp'&&e.done<1)){m.campT=time+20; // long walks? It builds a camp there, just like you can
+    const far=workers.filter(w=>w.t&&w.t.s<0&&K[w.t.k].res&&dist(w.t,nearest(w.t,home9))>330);if(far.length>2&&!owes(m,PRICE.camp)){const c=far[0].t,r=K.camp.r;for(let i=0;i<30;i++){const a=Math.random()*6.283,d=45+Math.random()*80,p={x:c.x+Math.sin(a)*d,y:c.y+Math.cos(a)*d};
+      if(p.x<EDGE+40||p.y<EDGE+40||p.x>W-EDGE-40||p.y>H-EDGE-40||dist(p,base)<240||wet(p,r+12)||slope(p,r)>20||m.know.some(q=>(q.k==='tc'||q.k==='tower')&&dist(q,p)<380)||us.some(e=>e.k==='camp'&&dist(e,p)<260)||E.some(e=>dist(e,p)<K[e.k].r+r+2))continue;
+      spend(m,PRICE.camp);const b=add('camp',s,p.x,p.y,0);far.slice(0,2).forEach(w=>{w.after=null;w.t=b;w.dest=null});break}}}
   const people0=P.vil+P.army+P.grow*time/60,vilWant=Math.min(P.vil,4+time/(P===PLANS.hard?22:P===PLANS.easy?60:34)),front=m.cry?Math.atan2(m.cry.x-base.x,m.cry.y-base.y):undefined;
   if(room-people<4&&room<people0+4)raise('house');
   else if(of('bar').length<Math.min(P.bars,1+(A>1)+(A>2)))raise('bar');
@@ -1678,7 +1773,7 @@ function think(m,P=plan()){
   if(m.mode==='home'){
     const ready1=time-m.last>P.every&&time>P.first,size=P.wave[0]+P.wave[1]*m.hits,team=home.slice().sort((a,b)=>might([b])-might([a])).slice(0,size),strong=might(team),spots=[];
     if(ready1&&home.length>=3&&!threat.length){
-      for(const q of m.know){const v={tc:5.5,bar:4.5,hq:4.8,tower:2.2,house:3.2,farm:2.8}[q.k]||1,d=guard(q);spots.push({q,d,v:P.weak?v/(1+d*.16)-dist(q,base)/2600:q.k==='tc'?9:0})}
+      for(const q of m.know){const v={tc:5.5,bar:4.5,hq:4.8,camp:3.6,tower:2.2,house:3.2,farm:2.8}[q.k]||1,d=guard(q);spots.push({q,d,v:P.weak?v/(1+d*.16)-dist(q,base)/2600:q.k==='tc'?9:0})}
       for(const e of seenT)if((e.k==='vil'||e.k==='far')&&time-e.spot<40){const d=guard(e);spots.push({q:{k:'vil',x:e.x,y:e.y},d,v:P.weak?3.4/(1+d*.16)-dist(e,base)/2600:0})}
       const big=spots.find(o=>o.q.k==='tc'&&strong>o.d*2.6);spots.sort((a,b)=>b.v-a.v);const best=big||spots[0],late=time-m.last>P.every*1.8;
       // a careful enemy waits until it can win; an impatient one goes anyway
@@ -1687,7 +1782,7 @@ function think(m,P=plan()){
         const a=Math.atan2(base.y-best.q.y,base.x-best.q.x);m.goal=best.q;m.camp={x:best.q.x+Math.cos(a)*430,y:best.q.y+Math.sin(a)*430};for(let i=0;i<8&&wet(m.camp,40);i++){m.camp.x+=Math.cos(a)*50;m.camp.y+=Math.sin(a)*50}
         if(P.care){let q=m.camp;for(let i=0;i<10;i++){const p={x:m.camp.x+Math.cos(i*.628)*95,y:m.camp.y+Math.sin(i*.628)*95};if(!wet(p,40)&&hgt(p)>hgt(q)+4)q=p}m.camp=q} // gather on higher ground
         m.mode='march';m.last=m.since=time;m.sent=might(go);order(go,m.camp,34);
-        if(s){play('horn');say('Enemy attack! '+go.length+' enemy fighters have left for your '+({tc:'town hall',bar:'barracks',hq:'trade outpost',anc:'Hall of Ancestors',tower:'watchtower',house:'houses',farm:'farms',vil:'gatherers'}[best.q.k])+'.');wave=time+P.every}
+        if(s){play('horn');say('Enemy attack! '+go.length+' enemy fighters have left for your '+({tc:'town hall',bar:'barracks',hq:'trade outpost',anc:'Hall of Ancestors',camp:'gathering camp',tower:'watchtower',house:'houses',farm:'farms',vil:'gatherers'}[best.q.k])+'.');wave=time+P.every}
       }
     }
     // small, fast raids on gatherers working far from help
@@ -1716,9 +1811,62 @@ const HALL=[{hp:3000,r:340,room:0,shots:2},{hp:3800,r:430,room:2,shots:2},{hp:47
 const tooFar=p=>{const h=mine('tc')[0];return!h||dist(p,h)>hall(0).r};
 function growHall(b){const h=hall(b.s).hp;if(b.top===h)return;const old=b.top||K.tc.hp;b.hp+=Math.max(0,h-old);b.top=h}
 // ---- villagers find their own work
+// ---- carrying it home: gatherers and farmers fill a load, bring it to the town hall or a camp, and camps send convoys
+const REACH=240,bag=s=>10+2*((s?eage():age)-1),drops=s=>E.filter(e=>(e.k==='tc'||e.k==='camp')&&e.s===s&&e.done>=1&&e.hp>0),purse=s=>s===1&&rival?rival.R:R,camps=s=>E.filter(e=>e.k==='camp'&&e.s===s&&e.hp>0);
+const nearest=(p,l)=>{let b=null,m=1e9;for(const e of l){const d=dist(e,p)-(e.k==='tc'?25:0);if(d<m){m=d;b=e}}return b};
+function pour(u,d){const n=u.load*(u.s===1?plan().rate:1),r=u.res;if(d.k==='tc')purse(u.s)[r]+=n;else{d.stock=d.stock||{};if(!d.since)d.since=time;d.stock[r]=(d.stock[r]||0)+n}if(u.s===0&&n>=1)floats.push({x:u.x,y:u.y,txt:'+'+Math.round(n)+' '+ICO[r],t:clk});u.load=0;u.haul=0}
+function haul(u,dt){ // true while this villager is on the way home with a load
+  u.hurry=0;if(!u.load||u.dest)return false;const t=u.t;if(t&&!(K[t.k].res&&(t.s<0||t.s===u.s)))return false; // building and your orders come first
+  if(!t||K[t.k].res!==u.res||u.load>=bag(u.s)-.01)u.haul=1;if(!u.haul)return false;
+  const d=nearest(u,drops(u.s));if(!d)return false;u.hurry=dist(u,d)>200;
+  if(walk(u,d,K[d.k].r+K[u.k].r+9,dt))pour(u,d);return true;
+}
+function convoy(u,dt){ // a camp sends what it has stored, once there is enough or it has waited a while
+  const n=u.stock?Object.values(u.stock).reduce((a,b)=>a+b,0):0;u.wait=(u.wait||0)-dt;if(n<1||u.wait>0||(n<60&&time-u.since<35))return;
+  const h=E.find(e=>e.k==='tc'&&e.s===u.s);if(!h)return;const a=Math.atan2(h.x-u.x,h.y-u.y),c=add('cart',u.s,u.x+Math.sin(a)*(K.camp.r+14),u.y+Math.cos(a)*(K.camp.r+14));c.load=u.stock;c.to={x:h.x-Math.sin(a)*48,y:h.y-Math.cos(a)*48};u.stock=null;u.since=0;u.wait=18;
+  if(u.s===0){floats.push({x:u.x,y:u.y,txt:'Convoy sent',c:'#ffe28a',t:clk});if(!campTip){campTip=1;say('Your camp sent a convoy home. Guard the road, because raiders can rob it.')}}
+}
+let campTip=0;
+function unload(u){const l=Object.entries(u.load).filter(q=>q[1]>=1);for(const [r,n] of l)purse(u.s)[r]+=n;u.amt=0;if(u.s===0){play('coin');l.forEach(([r,n],i)=>floats.push({x:u.x,y:u.y+i*16,txt:'+'+Math.round(n)+' '+ICO[r],t:clk+i*.12}))}}
+function plunder(e){ // a robbed convoy: the raiders carry off half
+  e.told=1;const to=e.by===0?R:e.by===1&&rival?rival.R:null,sum=Math.round(Object.values(e.load).reduce((a,b)=>a+b,0)/2);if(to)for(const r in e.load)to[r]+=e.load[r]/2;
+  if(e.by===0){play('coin');say('You robbed an enemy convoy and took '+sum+' resources.')}else if(e.s===0)say('Your convoy was robbed! Send some fighters to guard the road.');
+}
+function campSpot(p){ // why a camp cannot stand here, or nothing if it can
+  const h=mine('tc')[0];if(!seen[cell(p)])return'Explore this place before you build a camp here.';
+  if(h&&dist(p,h)<230)return'Your town hall already collects here. Place the camp farther out.';
+  if(camps(0).some(c=>dist(c,p)<260))return'Another camp already covers this place.';
+  if(E.some(e=>e.s===1&&ARMED[e.k]&&K[e.k].range&&seen[cell(e)]&&dist(e,p)<K[e.k].range+120))return'That is too close to the enemy.';
+  return'';
+}
+// trees and bushes come back. Gold, clay and ore do not
+let grow=[],soilT=0,lowT={};
+function soil(){
+  if(time<soilT&&time>soilT-2)return;soilT=time+1;
+  for(const e of E)if((e.k==='tree'||e.k==='bush')&&e.amt<e.max&&!(time-e.cut<15&&time>=e.cut))e.amt=Math.min(e.max,e.amt+e.max/240);
+  for(let i=grow.length-1;i>=0;i--){const g2=grow[i];if(time<g2.t)continue;const near2=E.find(e=>e.k!=='deer'&&dist(e,g2)<K[e.k].r+K[g2.k].r*.8);
+    if(near2&&K[near2.k].sp){g2.t=time+6;continue}grow.splice(i,1);if(near2)continue;const e=add(g2.k,-1,g2.x,g2.y);e.z=g2.z;e.max=Math.round(AMT[e.k]*e.z);e.amt=e.max*.25}
+  if(time<(lowT.next||0)&&time>lowT.next-20)return;lowT.next=time+8;const at=drops(0);if(!at.length)return; // a word of warning before a resource runs out
+  for(const r of ['gold','clay','ore','wood']){let n=0;for(const e of E)if(e.s<0&&K[e.k].res===r&&at.some(d=>dist(d,e)<(d.k==='tc'?620:300)))n+=e.amt;
+    if(n<160&&lowT[r]!==1){lowT[r]=1;if(time>60)say(r[0].toUpperCase()+r.slice(1)+' is running low near your village. Build a gathering camp where there is more.')}else if(n>400)lowT[r]=0}
+}
+const harvest=e=>{if(e.k==='tree'||e.k==='bush')grow.push({k:e.k,x:e.x,y:e.y,z:e.z||1,t:time+(e.k==='tree'?110:80)})};
+const stumps=new Map();
+function drawStumps(){
+  for(const [g2,m] of stumps)if(intro||!grow.includes(g2)){scene.remove(m);stumps.delete(g2)}if(intro)return;
+  for(const g2 of grow)if(!stumps.has(g2)){const key='stump'+g2.k;if(!baked[key]){const b=new T.Group();if(g2.k==='tree'){cy(b,3.6,4.8,7,0x6b4423,0,3.5,0,9);cy(b,3.4,3.4,.6,0xd9b27a,0,7.1,0,12);cy(b,2,2,.7,0xc2955a,0,7.2,0,12);for(let i=0;i<4;i++){const a=i*1.57+.4;ba(b,1.8,0x6b4423,Math.sin(a)*4.6,.8,Math.cos(a)*4.6,1.3,.6,1.3)}cy(b,.3,.4,5,0x5a8a3a,6,2.6,3,6);ba(b,1.7,0x6fbf52,6,5.8,3,1,.9,1)}else{for(let i=0;i<5;i++){const a=i*1.257;cy(b,.3,.5,4,0x6b5a2a,Math.sin(a)*2.2,2,Math.cos(a)*2.2,5).rotation.z=Math.sin(a)*-.4}ba(b,2,0x6fbf52,0,3.4,0,1.2,.7,1.2)}baked[key]=bake(b)}
+    const m=new T.Mesh(baked[key],skinMat);m.position.set(g2.x,hgt(g2),g2.y);m.rotation.y=g2.x%6;m.scale.setScalar(g2.z);scene.add(m);stumps.set(g2,m)}
+}
+function bundle(o,e){ // what a villager is carrying, seen under the arm
+  const r=e.load>1.5?e.res:'';if(o.bun===r)return;o.bun=r;if(o.bunM){o.torso.remove(o.bunM);o.bunM=null}if(!r)return;const key='bundle'+r;
+  if(!baked[key]){const b=new T.Group();if(r==='wood')for(const [x,y] of [[0,0],[3,0],[1.5,2.6]]){const m=cy(b,1.5,1.5,15,0x8a5a2b,x,y,0,9);m.rotation.x=Math.PI/2;const c=cy(b,1.3,1.3,15.4,0xe0bd86,x,y,0,9);c.rotation.x=Math.PI/2}
+    else{const col={food:0xb98242,gold:0xb98d4a,clay:0xa86a44,ore:0x8a7a66}[r],top={food:0x7a4fc0,gold:0xffd23f,clay:0xd9793f,ore:0x9fd0e6}[r];ba(b,5,col,1.4,0,0,1,1.1,1.1);cy(b,3.6,4.4,2,HIDE,1.4,4.4,0,12);for(const [x,y,z] of [[0,6,1.4],[2.8,6,1],[1.4,6.4,-1.8],[1.5,7.4,.4]])ba(b,1.8,top,x,y,z)}baked[key]=bake(b)}
+  o.bunM=new T.Mesh(baked[key],skinMat);o.bunM.position.set(-9.2,1.5,2.4);o.torso.add(o.bunM);
+}
 const busyWith=(e,but)=>{let n=0;for(const w of E)if(w!==but&&w.s===0&&w.hp>0&&(w.k==='vil'||w.k==='far')&&(w.t===e||w.job===e||w.after===e))n++;return n};
 function nextSpot(u,kind,r=1e9){ // the nearest resource nobody else is working on, away from enemy buildings
-  const l=E.filter(e=>e.s<0&&e.amt>0&&(!kind||e.k===kind)&&K[e.k].res&&seen[cell(e)]&&dist(e,u)<r).sort((a,b)=>dist(a,u)-dist(b,u)),guns=E.filter(e=>e.s===1&&ARMED[e.k]&&seen[cell(e)]);
+  const at=drops(0),far=new Map(),worth=e=>{let v=far.get(e);if(v===undefined){const d=nearest(e,at);v=dist(e,u)*.6+(d?dist(e,d)*1.1:0)+(e.amt<12?120:0)-(!kind&&u.res===K[e.k].res?140:0);far.set(e,v)}return v}; // close to home and close to hand
+  const l=E.filter(e=>e.s<0&&e.amt>(kind?0:6)&&(!kind||e.k===kind)&&K[e.k].res&&seen[cell(e)]&&dist(e,u)<r).sort((a,b)=>worth(a)-worth(b)),guns=E.filter(e=>e.s===1&&ARMED[e.k]&&seen[cell(e)]);
   const safe=l.filter(e=>!guns.some(q=>dist(q,e)<K[q.k].range+30));return safe.find(e=>!busyWith(e,u))||(kind?null:safe[0])||null;
 }
 function nextFarm(u){const l=E.filter(e=>e.k==='farm'&&e.s===0&&e.done>=1&&e.amt>0).sort((a,b)=>dist(a,u)-dist(b,u));return l.find(e=>!busyWith(e,u))||l.find(e=>busyWith(e,u)<3)||null}
@@ -1730,9 +1878,9 @@ function findWork(u){
 }
 let BLD=[],NAT=[];
 function skirt2(u,push){ // step around trees and rocks instead of through them
-  if(time<(u.thru||0)&&time>u.thru-9)return;
+  if(u.dest||u.t||crew.has(u)&&!keys)return; // on the move the path already leads around them
   const R0=K[u.k].r;for(const n of NAT){const dx=u.x-n.x,dy=u.y-n.y,R1=K[n.k].r*(n.z||1)*.8+R0;if(n===u.t||dx>R1||dx<-R1||dy>R1||dy<-R1)continue;const d=Math.hypot(dx,dy)||.01;if(d>=R1)continue;
-    let x=dx/d,y=dy/d,l=Math.min(push,R1-d);if(u.dest||u.t){const a=u.face||0,sx=Math.cos(a),sy=-Math.sin(a),v=dx*sx+dy*sy<0?-1:1;x=sx*v;y=sy*v}
+    let x=dx/d,y=dy/d,l=Math.min(push,R1-d);
     const p={x:u.x+x*l,y:u.y+y*l};if(!solid(p,u)){u.x=p.x;u.y=p.y}}
 }
 function solid(p,u){
@@ -1740,11 +1888,10 @@ function solid(p,u){
   for(const b of BLD){const d=dist(p,b),x=p.x-b.x,y=p.y-b.y;if(d<K[b.k].r*1.5+10&&(d<K[b.k].r+6||x*x*x*x+y*y*y*y<(K[b.k].r+3)**4)&&d<dist(u,b))return true} // buildings are square, so their corners count too
   return false;
 }
-function move(u,a,len){
-  u.side=u.side||1;
-  for(const off of [0,.5,1,1.5,2,-.5,-1,-1.5,-2]){const t=a+off*u.side,p={x:u.x+Math.sin(t)*(len+7),y:u.y+Math.cos(t)*(len+7)};
-    if(!solid(p,u)){u.x+=Math.sin(t)*len;u.y+=Math.cos(t)*len;u.face=t;if(off<0)u.side*=-1;return}}
-  u.side*=-1;
+function move(u,a,len){ // a step that slides along whatever is in the way
+  const go=t=>{const p={x:u.x+Math.sin(t)*len,y:u.y+Math.cos(t)*len};if(solid(p,u))return false;u.x=p.x;u.y=p.y;u.face=t;return true};
+  if(go(a))return;const s=u.side||1;for(const o of [.35,.7,1.05,1.4])for(const k of [s,-s])if(go(a+o*k)){u.side=k;return}
+  if(go(a+1.9*s))return;u.side=-s;
 }
 const near=(u,r,ok)=>{let b=null,m=r;for(const e of E)if(e.hp>0&&foe(u,e)&&(!ok||ok(e))){const d=dist(e,u);if(d<m){m=d;b=e}}return b};
 function roam(u,r){ // a reachable spot; close to the forest edge it always heads back inland
@@ -1755,48 +1902,74 @@ function roam(u,r){ // a reachable spot; close to the forest edge it always head
 }
 function separate(){
   const u=E.filter(e=>(K[e.k].sp&&!e.in)||e.k==='deer');
-  for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){const a=u[i],b=u[j],min=K[a.k].r+K[b.k].r+4;let dx=b.x-a.x,dy=b.y-a.y;
+  for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){const a=u[i],b=u[j],min=(K[a.k].r+K[b.k].r+4)*(a.co&&b.co&&!a.t&&!b.t?.62:1);let dx=b.x-a.x,dy=b.y-a.y;
     if(Math.abs(dx)>=min||Math.abs(dy)>=min)continue;let d=Math.hypot(dx,dy);if(d>=min)continue;if(!d){dx=Math.random()-.5;dy=Math.random()-.5;d=Math.hypot(dx,dy)}
     const h=(min-d)/2;for(const [e,g] of [[a,-1],[b,1]]){const p={x:e.x+g*dx/d*h,y:e.y+g*dy/d*h};if(!solid(p,e)){e.x=p.x;e.y=p.y}}}
   if(NAT.length)for(const e of u)if(e.k!=='deer'&&!e.in)skirt2(e,1.1);
 }
-const PG=40,PW=Math.ceil(W/PG),PH=Math.ceil(H/PG),grid=new Uint8Array(PW*PH);let gridKey='';
-const gi=p=>Math.max(0,Math.min(PH-1,p.y/PG|0))*PW+Math.max(0,Math.min(PW-1,p.x/PG|0));
+// ---- finding the way: a fine map of what is blocked, a shortest path around it, then straight lines between the corners
+const PG=20,PW=Math.ceil(W/PG),PH=Math.ceil(H/PG),grid=new Uint8Array(PW*PH);let gridKey='',gridNo=0; // 0 open, 1 blocked, 2 trees and rocks: passable, but only if there is no better way
+const gi=p=>Math.max(0,Math.min(PH-1,p.y/PG|0))*PW+Math.max(0,Math.min(PW-1,p.x/PG|0)),mid9=i=>({x:(i%PW+.5)*PG,y:((i/PW|0)+.5)*PG});
+const pack=(b,p,m)=>{const x=p.x-b.x,y=p.y-b.y,r=K[b.k].r;return x*x+y*y<(r+m+2)**2||x*x*x*x+y*y*y*y<(r+m)**4};
 function regrid(){
-  const key=[...BLD.map(b=>b.x+b.y),...LAKES.map(l=>l[0]+l[1])].join();if(key===gridKey)return;gridKey=key;
-  for(let i=0;i<grid.length;i++){const p={x:(i%PW+.5)*PG,y:((i/PW|0)+.5)*PG};grid[i]=p.x<EDGE||p.y<EDGE||p.x>W-EDGE||p.y>H-EDGE||wet(p,12)||BLD.some(b=>dist(p,b)<K[b.k].r+10)?1:0}
+  let key='';for(const b of BLD)key+=(b.x|0)+','+(b.y|0)+';';for(const l of LAKES)key+=l[0]+l[1]+'/';let q=0;for(const n of NAT)q=(q*31+(n.x|0)+(n.y|0)*7)|0;key+=NAT.length+'.'+q;if(key===gridKey)return;gridKey=key;gridNo++;
+  for(let i=0;i<grid.length;i++){const p=mid9(i);grid[i]=p.x<EDGE||p.y<EDGE||p.x>W-EDGE||p.y>H-EDGE||wet(p,14)?1:0}
+  const stamp=(o,R,f)=>{for(let y=Math.max(0,(o.y-R)/PG|0);y<=Math.min(PH-1,(o.y+R)/PG|0);y++)for(let x=Math.max(0,(o.x-R)/PG|0);x<=Math.min(PW-1,(o.x+R)/PG|0);x++){const i=y*PW+x;if(!grid[i]&&f(mid9(i)))grid[i]=f.v}};
+  for(const b of BLD){const f=p=>pack(b,p,10);f.v=1;stamp(b,K[b.k].r+24,f)}
+  for(const n of NAT){const r=K[n.k].r*(n.z||1)*.8+7,f=p=>dist(p,n)<r;f.v=2;stamp(n,r+4,f)}
 }
-function clear(a,b){const d=dist(a,b),n=Math.ceil(d/20);for(let i=1;i<n;i++){const p={x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n};if(grid[gi(p)]&&dist(p,b)>60)return false}return true}
-function route(a,b){
-  const s=gi(a),goal=gi(b),gx=goal%PW,gy=goal/PW|0,h=i=>Math.hypot(i%PW-gx,(i/PW|0)-gy),from=new Map([[s,-1]]),cost=new Map([[s,0]]),open=[[h(s),s]];
-  const push=v=>{let i=open.push(v)-1;while(i){const p=i-1>>1;if(open[p][0]<=v[0])break;open[i]=open[p];i=p}open[i]=v};
-  const pull=()=>{const top=open[0],v=open.pop();if(open.length){let i=0;for(;;){let c=2*i+1;if(c>=open.length)break;if(c+1<open.length&&open[c+1][0]<open[c][0])c++;if(open[c][0]>=v[0])break;open[i]=open[c];i=c}open[i]=v}return top[1]};
-  let best=s;
-  while(open.length&&cost.size<5000){
-    const c=pull(),x=c%PW,y=c/PW|0;if(h(c)<h(best))best=c;if(c===goal)break;
-    for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const nx=x+dx,ny=y+dy,n=ny*PW+nx;if((!dx&&!dy)||nx<0||ny<0||nx>=PW||ny>=PH||grid[n])continue;
-      if(dx&&dy&&(grid[y*PW+nx]||grid[ny*PW+x]))continue;const g=cost.get(c)+(dx&&dy?1.414:1);
-      if(g<(cost.get(n)??1e9)){cost.set(n,g);from.set(n,c);push([g+h(n),n])}}
+function clear(a,b,far=0){ // nothing in the way of a straight walk. `far`: how close to b already counts as there
+  const d=dist(a,b),n=Math.ceil((d-far)/8);let inside=grid[gi(a)]; // someone standing in a blocked spot may walk out of it
+  for(let i=1;i<n;i++){const t=i*8/d,g2=grid[gi({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})];if(!g2){inside=0;continue}if(!inside||g2>inside&&inside!==1)return false}return true;
+}
+const RC2=new Float32Array(PW*PH),RF=new Int32Array(PW*PH),RS=new Int32Array(PW*PH),RD=new Int32Array(PW*PH);let RN=0;
+function route(a,b,stop=0){ // shortest way from a to b, or to the nearest reachable spot. Returns the corners to walk through
+  RN++;const s=gi(a),gx=b.x/PG-.5,gy=b.y/PG-.5,h=i=>{const x=Math.abs(i%PW-gx),y=Math.abs((i/PW|0)-gy);return Math.max(x,y)+.414*Math.min(x,y)},ok=Math.max(.75,(stop+9)/PG),OV=[],OI=[];
+  const push=(v,i)=>{let c=OV.length;OV.push(v);OI.push(i);while(c){const p=c-1>>1;if(OV[p]<=v)break;OV[c]=OV[p];OI[c]=OI[p];c=p}OV[c]=v;OI[c]=i};
+  const pull=()=>{const r=OI[0],v=OV.pop(),q=OI.pop(),n=OV.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&OV[c+1]<OV[c])c++;if(OV[c]>=v)break;OV[i]=OV[c];OI[i]=OI[c];i=c}OV[i]=v;OI[i]=q}return r};
+  RS[s]=RN;RC2[s]=0;RF[s]=-1;push(h(s),s);let best=s,bh=h(s),goal=-1;
+  while(OV.length){
+    const c=pull();if(RD[c]===RN)continue;RD[c]=RN;const x=c%PW,y=c/PW|0,hc=h(c);if(hc<bh){bh=hc;best=c}
+    if(Math.hypot(x-gx,y-gy)<=ok&&grid[c]!==1){goal=c;break}
+    const out=grid[c]===1;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=PW||ny>=PH)continue;const n=ny*PW+nx,w=grid[n];
+      if(w===1&&!out)continue;if(dx&&dy&&!out&&(grid[y*PW+nx]===1||grid[ny*PW+x]===1))continue;
+      const g2=RC2[c]+(dx&&dy?1.414:1)*(w===1?6:w===2?3.2:1);if(RS[n]!==RN||g2<RC2[n]){RS[n]=RN;RC2[n]=g2;RF[n]=c;push(g2+h(n),n)}}
   }
-  const way=[];for(let c=best;c!==s&&c>=0;c=from.get(c))way.unshift({x:(c%PW+.5)*PG,y:((c/PW|0)+.5)*PG});return way;
+  const cells=[];for(let c=goal<0?best:goal;c>=0;c=RF[c])cells.unshift(mid9(c));cells.shift(); // then pull the string tight
+  const way=[];let from=a,i=0;while(i<cells.length){let j=Math.min(cells.length-1,i+60);while(j>i&&!clear(from,cells[j]))j--;way.push(cells[j]);from=cells[j];i=j+1}
+  way.lost=goal<0;return way;
 }
-function walk(u,to,stop,dt){
-  const d=dist(u,to);if(d<=stop||(!to.k&&(d<14||(d<70&&(solid(to,u)||NAT.some(n=>dist(n,to)<K[n.k].r*(n.z||1)*.8+K[u.k].r))))))return true;
-  regrid();let aim=to;
-  if(time>(u.chk||0)||time<(u.chk||0)-2){if(u.last&&dist(u,u.last)<6){u.way=null;u.side=-(u.side||1);u.jam=(u.jam||0)+1;if(u.jam>2&&!to.k){u.jam=0;return true}}else u.jam=0;if(u.gd!==undefined&&d>u.gd-14)u.thru=time+4;u.gd=d;u.last={x:u.x,y:u.y};u.chk=time+1.5}
-  if(!clear(u,to)){
-    if(!u.way||time>u.wayT||dist(u.goal,to)>80){u.way=route(u,to);u.wayT=time+2+Math.random();u.goal={x:to.x,y:to.y}}
-    while(u.way.length&&dist(u,u.way[0])<24)u.way.shift();if(u.way.length)aim=u.way[0];
-  }else u.way=null;
-  move(u,Math.atan2(aim.x-u.x,aim.y-u.y),Math.min(dist(u,aim),swift(u)*dt));return false;
+function walk(u,to,stop,dt){ // one step toward a place or a target. True when there
+  const d=dist(u,to),spot=!to.k;if(d<=stop||(spot&&d<4)){u.way=null;u.jam=0;return true}
+  regrid();
+  if(!(time<u.chk&&time>u.chk-3)){ // twice a second: is this getting anywhere?
+    const gone=u.last?dist(u,u.last):99;u.last={x:u.x,y:u.y};u.chk=time+.5;
+    if(gone<K[u.k].sp*.12&&!(u.dodge&&time<u.dodge.t)){u.jam=(u.jam||0)+1;u.way=null;
+      if(spot&&(d<34||(d<90&&u.jam>2)||(grid[gi(to)]===1&&d<130&&u.jam>1))){u.jam=0;return true} // friends already stand there, or it is inside something
+      if(u.jam>1){if(!u.lap||u.jam%4===0)u.lap=Math.random()<.5?1:-1;const wide=to.k&&!K[to.k].sp,a=Math.atan2(to.x-u.x,to.y-u.y)+u.lap*(wide?1.75:1+Math.random()*.9),r=wide?46:34;u.dodge={x:u.x+Math.sin(a)*r,y:u.y+Math.cos(a)*r,t:time+(wide?1.1:.7)}} // walk around the crowd to a free side
+      if(u.jam>9&&spot){u.jam=0;return true}
+    }else if(u.jam)u.jam=Math.max(0,u.jam-1);
+  }
+  let aim=to;
+  if(u.dodge&&time<u.dodge.t&&time>u.dodge.t-2&&dist(u,u.dodge)>4)aim=u.dodge;
+  else{u.dodge=null;
+    if(clear(u,to,stop+6))u.way=null;
+    else{
+      if(!u.way||u.wayNo!==gridNo||(dist(u.goal,to)>40&&!(time<u.wayT&&time>u.wayT-2))||(u.way.lost&&!(time<u.wayT&&time>u.wayT-4))){u.way=route(u,to,stop);u.wayNo=gridNo;u.wayT=time+(u.way.lost?2:.8)+Math.random()*.3;u.goal={x:to.x,y:to.y}}
+      while(u.way.length&&(dist(u,u.way[0])<9||(u.way.length>1&&dist(u,u.way[1])<240&&clear(u,u.way[1]))))u.way.shift();
+      if(u.way.length)aim=u.way[0];else if(u.way.lost){if(spot){u.way=null;return true}return false} // no way in: stand and wait for one
+    }
+  }
+  move(u,Math.atan2(aim.x-u.x,aim.y-u.y),Math.min(dist(u,aim),stride(u)*dt));return false;
 }
 function step(dt){
   time+=dt;
   if(bat&&runBattle(dt))return;
-  NAT=E.filter(e=>K[e.k].res&&e.k!=='farm'&&e.k!=='deer');BLD=E.filter(e=>e.k==='tc'||e.k==='house'||e.k==='bar'||e.k==='tower'||e.k==='hq'||e.k==='anc');
+  NAT=E.filter(e=>K[e.k].res&&e.k!=='farm'&&e.k!=='deer');BLD=E.filter(e=>e.k==='tc'||e.k==='house'||e.k==='bar'||e.k==='tower'||e.k==='hq'||e.k==='anc'||e.k==='camp');
   for(const e of E)if(K[e.k].sp||e.k==='deer'){e.x=Math.max(EDGE,Math.min(W-EDGE,e.x));e.y=Math.max(EDGE,Math.min(H-EDGE,e.y))}
   for(let i=shots.length-1;i>=0;i--){const p=shots[i],v=400*dt;p.x+=p.dx*v;p.y+=p.dy*v;p.left-=v;
     const h=E.find(e=>e.hp>0&&foe(p,e)&&dist(e,p)<K[e.k].r+6);if(h){if(p.splash){for(const e of E)if(foe(p,e)&&dist(e,h)<p.splash)hurt(e,p.d*punch(p.u,e,p.h),p.s,p.u);puffs.push({x:h.x,y:h.y,t:time});play('boom',h,.8)}else hurt(h,p.d*punch(p.u,h,p.h),p.s,p.u)}if(h||p.left<0)shots.splice(i,1)}
+  if(!intro)march(dt);
   if(!bat&&!intro&&rival)think(rival);
   if(!bat&&!intro)for(const b of E)if(b.k==='tc')growHall(b);
   for(const u of E){
@@ -1810,15 +1983,17 @@ function step(dt){
     }
     if(u.s<0||u.hp<=0||u.done<1)continue;
     if(u.k==='hq'&&(u.wait=(u.wait||0)-dt)<=0){u.wait=40;const h=mine('tc')[0];if(h){const c=add('cart',0,u.x,u.y+44);c.to={x:h.x,y:h.y+50};c.pay=(8+6*age+dist(u,h)/25)*(civ(3)?1.5:1)|0}}
-    if(u.k==='cart'){u.dest=u.to;if(dist(u,u.to)<60){R.gold+=u.pay;u.amt=0;play('coin');say('A convoy arrived with '+u.pay+' gold.');continue}}
+    if(u.k==='camp'&&!intro){convoy(u,dt);continue}
+    if(u.k==='cart'){u.dest=u.to;if(u.load&&dist(u,u.to)<60){unload(u);continue}if(dist(u,u.to)<60){R.gold+=u.pay;u.amt=0;play('coin');say('A convoy arrived with '+u.pay+' gold.');continue}}
     if(u.q[0]&&(u.q[0].t-=dt)<=0){const n=add(u.q.shift().k,u.s,u.x+k.r+14,u.y-10),key=u.s===0&&flagFor(n.k);if(key)toFlag(n,flagTroops(key).length-1,key);if(u.s===0)play('ready')}
     if(u.t&&(u.t.hp<=0||u.t.amt<=0))u.t=!K[u.t.k].res?null:u.s===0&&u.k==='vil'?nextSpot(u,u.t.k,170):E.find(e=>e.k===u.t.k&&e.amt>0&&dist(e,u)<90)||null;
     if(u.t&&u.t.in)u.t=null;
     if((u.k==='vil'||u.k==='far')&&takeCover(u,dt))continue;
+    if((u.k==='vil'||u.k==='far')&&!intro&&!bat&&!crew.has(u)&&haul(u,dt))continue;
     if(crew.has(u)){
       u.idle=time+4;let x=!!keys.d-!!keys.a,y=!!keys.s-!!keys.w;
       if(held&&dist(u,held)>6){x=held.x-u.x;y=held.y-u.y}
-      const m=Math.hypot(x,y),v=(pace||swift(u))*1.3*dt;
+      const m=Math.hypot(x,y),v=(pace||stride(u))*1.3*dt;
       if(m)move(u,Math.atan2(x,y),v);
       u.dest=null;u.post={x:u.x,y:u.y};u.ret=u.calm=0;u.lead=null;
       if(u.k!=='scout'&&u.k!=='vil'&&u.k!=='far'){u.t=null;u.cd-=dt;if(keys[' ']&&u.cd<=0){const f=near(u,1e3,e=>dist(e,u)<(k.range||k.r+K[e.k].r+26));if(f)u.face=Math.atan2(f.x-u.x,f.y-u.y);strike(u);u.cd=1}continue}
@@ -1826,7 +2001,8 @@ function step(dt){
       if(!u.t)continue;
     }
     if(!u.t&&!u.dest&&u.s===0&&(u.k==='vil'||u.k==='far'))u.t=intro?E.find(e=>e.amt>0&&K[e.k].res&&(u.k==='far')===(e.k==='farm')&&e.done>=1&&dist(e,u)<50)||null:findWork(u);
-    if(u.s===0&&k.sp&&k.atk&&u.k!=='vil'&&u.k!=='far'&&!intro)goHome(u,k);
+    if(u.co&&!intro&&follow(u,k,dt))continue;
+    if(u.s===0&&k.sp&&k.atk&&u.k!=='vil'&&u.k!=='far'&&!intro&&!(u.co&&u.t&&!u.chg))goHome(u,k);
     else if(!u.t&&!u.dest&&k.atk&&u.k!=='vil'&&u.k!=='far')u.t=near(u,k.range||90);
     if(u.s===1&&u.dest&&soldier(u)&&u.role!=='flee'&&!u.t)u.t=near(u,u.round?60:Math.max(80,(k.range||0)*.95),e=>e.s===0);
     const t=u.t;if(!t||t.s===u.s||t.s<0)u.cd=-1;
@@ -1834,11 +2010,12 @@ function step(dt){
     const reach=(foe(u,t)&&k.range)||k.r+K[t.k].r+(u.k==='chariot'?19:foe(u,t)?(t.k==='chariot'?20:8.5)+(u.k==='spear'?SPEAR:0):5.5);
     if(k.sp){if(!walk(u,t,reach,dt))continue}else if(dist(u,t)>reach){u.t=null;continue}
     if(K[t.k].res&&t.s===u.s&&t.done<1)continue;
-    if(K[t.k].res&&(t.s<0||t.s===u.s)){u.work=time;u.face=Math.atan2(t.x-u.x,t.y-u.y);const n=Math.min(t.amt,dt*(u.s===0&&civ(0)?1.2:1));t.amt-=n;(u.s===1&&rival?rival.R:R)[K[t.k].res]+=n*(u.s===1?plan().rate:1);if(u.s===0&&!intro&&(u.got=(u.got||0)+n)>=5){u.got-=5;floats.push({x:u.x,y:u.y,txt:'+5 '+ICO[K[t.k].res],t:clk})}}
-    else if(t.s===u.s){if(t.done<1&&u.k==='vil'){u.work=time;u.face=Math.atan2(t.x-u.x,t.y-u.y);t.done=Math.max(t.done,Math.min(.999,t.done+dt/15))}else{u.t=u.after&&u.after.amt>0&&E.includes(u.after)?u.after:null;u.after=null}}
+    if(K[t.k].res&&(t.s<0||t.s===u.s)){u.work=time;u.face=Math.atan2(t.x-u.x,t.y-u.y);const n=Math.min(t.amt,dt*(u.s===0&&civ(0)?1.2:1)*(!intro&&t.s<0&&camps(u.s).some(c=>c.done>=1&&dist(c,t)<REACH)?1.2:1));t.amt-=n;t.cut=time;if(intro)R[K[t.k].res]+=n;else{const r=K[t.k].res;if(u.res!==r)u.load=0;u.res=r;u.load=(u.load||0)+n;if(u.load>=bag(u.s)-.01)u.haul=1}}
+    else if(t.s===u.s){if(t.done<1&&u.k==='vil'){u.work=time;u.face=Math.atan2(t.x-u.x,t.y-u.y);t.done=Math.max(t.done,Math.min(.999,t.done+dt/15))}else{u.t=t.k!=='camp'&&u.after&&u.after.amt>0&&E.includes(u.after)?u.after:null;u.after=null}}
     else if(u.cd<-.6&&k.sp)u.cd=Math.random()*.4; // everyone needs a moment to swing, so nobody wins just by being first in the list
     else if((u.cd-=dt)<=0){u.cd=.86+Math.random()*.28;u.face=Math.atan2(t.x-u.x,t.y-u.y);strike(u,t)}
   }
+  if(!intro&&!bat){for(const e of E){if(e.s<0&&e.amt<=0)harvest(e);if(e.k==='cart'&&e.hp<=0&&e.load&&!e.told)plunder(e)}soil()}
   mourn();separate();E=E.filter(e=>e.hp>0&&e.amt>0);sel=sel.filter(e=>E.includes(e));
   if(hero&&!E.includes(hero)){hero=held=null;say('Your troop has fallen. Pick another one.')}
   let won=!E.some(e=>e.k==='tc'&&e.s===1),lost=!mine('tc').length;
@@ -1850,7 +2027,7 @@ function placeCam(){
   cam.position.set(F.x,560*Z,F.y+490*Z);cam.lookAt(F.x,0,F.y);cam.updateMatrixWorld();
 }
 function look(){
-  const l=['w','a','s','d',' '].some(k=>keys[k])?steered():[];crew=new Set(l);hero=l.length===1?l[0]:null;pace=l.length>1?Math.min(...l.map(e=>K[e.k].sp)):0; // a group keeps to its slowest member
+  let l=['w','a','s','d',' '].some(k=>keys[k])?steered():[];const lead=l.length&&boss();if(lead&&l.includes(lead))l=l.filter(e=>!e.co);crew=new Set(l);hero=l.length===1?l[0]:null;pace=l.length>1?Math.min(...l.map(e=>K[e.k].sp)):0; // a group keeps to its slowest member
   F.x+=CFG.pan*(!!keys.arrowright-!!keys.arrowleft);F.y+=CFG.pan*(!!keys.arrowdown-!!keys.arrowup);
   placeCam();
 }
@@ -1867,7 +2044,7 @@ function minimap(){
   if(clk!==fogT){fogT=clk;const n=Math.ceil(seen.length/CW);if(fogC.width!==CW||fogC.height!==n){fogC.width=CW;fogC.height=n}const c=fogC.getContext('2d'),d=c.createImageData(CW,n);for(let i=0;i<seen.length;i++){d.data[i*4]=26;d.data[i*4+1]=33;d.data[i*4+2]=43;d.data[i*4+3]=vis.has(i)?0:seen[i]?95:255}c.putImageData(d,0,0)}
   g.imageSmoothingEnabled=true;g.drawImage(fogC,x0,y0,CW*CS*m,fogC.height*CS*m);
   late.sort((a,b)=>(a[3].sp?1:0)-(b[3].sp?1:0)); // buildings first, so troops stay visible on top
-  for(const [e,x,y,k] of late){const c=e.s===0?'#59c1ff':e.s===1?'#ff4a3d':'#111';if(!k.sp)box(x,y,e.k==='farm'?1.6:2.3,c,'#10151c',.8);else dot(x,y,e.k==='vil'||e.k==='far'?1.6:2.4,sel.includes(e)?'#ffe14d':c,e.s===2?'#fff':'#0a0f16',.9)}
+  for(const [e,x,y,k] of late){const c=e.s===0?'#59c1ff':e.s===1?'#ff4a3d':'#111';if(!k.sp)box(x,y,e.k==='farm'?1.6:2.3,c,'#10151c',.8);else dot(x,y,e.cap?3.6:e.k==='vil'||e.k==='far'?1.6:2.4,e.cap?'#fff':sel.includes(e)?'#ffe14d':c,e.s===2?'#fff':'#0a0f16',.9)}
   for(const [e,x,y] of halls){const c=e.s===0?'#2f8fff':'#f0332a',r=5.4*s;g.beginPath();g.moveTo(x,y-r*1.15);g.lineTo(x+r*1.1,y-r*.1);g.lineTo(x+r*.8,y-r*.1);g.lineTo(x+r*.8,y+r);g.lineTo(x-r*.8,y+r);g.lineTo(x-r*.8,y-r*.1);g.lineTo(x-r*1.1,y-r*.1);g.closePath();g.lineJoin='round';g.lineWidth=3*s;g.strokeStyle='#fff';g.stroke();g.fillStyle=c;g.fill()}
   if(alarm&&time-alarm.t<6&&time>=alarm.t){const q=(time-alarm.t)*1.5%1;g.strokeStyle=`rgba(255,220,60,${1-q*.7})`;g.lineWidth=2.5*s;g.beginPath();g.arc(x0+alarm.x*m,y0+alarm.y*m,(4+q*13)*s,0,7);g.stroke()}
   for(const k in rally){const x=x0+rally[k].x*m,y=y0+rally[k].y*m;g.fillStyle='#10151c';g.fillRect(x-1.2*s,y-11*s,2.4*s,12*s);g.fillRect(x-1.2*s,y-11*s,9*s,6.6*s);g.fillStyle='#fff';g.fillRect(x-.5*s,y-10*s,1*s,10*s);g.fillStyle='#ffe14d';g.fillRect(x+.5*s,y-10*s,6.3*s,4.6*s)}
@@ -1879,13 +2056,13 @@ function draw(){
   g.setTransform(cv.width/VW,0,0,cv.height/VH,0,0);g.clearRect(0,0,VW,VH);
   if(intro||bat){seen.fill(1)}reveal();if(intro||bat)for(let i=0;i<seen.length;i++)vis.add(i);
   const nowT=performance.now();adt=Math.max(.001,Math.min(.05,(nowT-lastDraw)/1000));lastDraw=nowT;clk+=adt;
-  for(const [e,o] of models)if(!E.includes(e)){scene.remove(o.site);models.delete(e);if(e.hp<=0&&K[e.k].hp){fallen.push({o,t:clk,b:!K[e.k].sp,y:o.position.y});play(K[e.k].sp?'fall':'crash',e);if(o.mark)o.mark.visible=false;if(o.stars)o.stars.visible=false;puffs.push({x:e.x,y:e.y,t:time})}else scene.remove(o)}
+  for(const [e,o] of models)if(!E.includes(e)){scene.remove(o.site);models.delete(e);if(e.hp<=0&&K[e.k].hp){fallen.push({o,t:clk,b:!K[e.k].sp,y:o.position.y});play(K[e.k].sp?'fall':'crash',e);if(o.mark)o.mark.visible=false;if(o.stars)o.stars.visible=false;if(o.ring2)o.ring2.visible=false;puffs.push({x:e.x,y:e.y,t:time})}else scene.remove(o)}
   animateFallen();
   for(const e of E){
     let o=models.get(e);if(o&&o.era!==eraOf(e)){scene.remove(o);scene.remove(o.site);o=null}
     if(!o){models.set(e,o=model(e));o.era=eraOf(e)}
     const live=K[e.k].sp||e.k==='deer',fresh=o.position.x===0&&o.position.z===0,ox=o.position.x,oz=o.position.z,far0=fresh||!live||Math.hypot(e.x-ox,e.y-oz)>70,nx=far0?e.x:mixTo(ox,e.x,24),nz=far0?e.y:mixTo(oz,e.y,24),dx=nx-ox,dz=nz-oz,went=far0?0:Math.hypot(dx,dz),moved=went>0;if(!o.still||!far0||nx!==ox||nz!==oz)o.position.set(nx,hgt({x:nx,y:nz}),nz);if(o.mark&&(moved||fresh)){o.mark.rotation.x=-Math.atan((hgt({x:e.x,y:e.y+9})-hgt({x:e.x,y:e.y-9}))/18);o.mark.rotation.z=Math.atan((hgt({x:e.x+9,y:e.y})-hgt({x:e.x-9,y:e.y}))/18)}
-    if(e.vet!==o.vetN&&o.body)dress(o,e);if(o.cape)o.cape.rotation.x=.1+.32*(o.w||0)+Math.sin(clk*3+e.x)*.05;
+    if((e.k==='vil'||e.k==='far')&&o.torso)bundle(o,e);if(e.vet!==o.vetN&&o.body)dress(o,e);if((e.cap||0)!==(o.capN||0)&&o.body)crown(o,e);if(o.cape)o.cape.rotation.x=.1+.32*(o.w||0)+Math.sin(clk*3+e.x)*.05;
     if(e.k==='deer')poseDeer(e,o,went,fresh,dx,dz);
     else if(o.body){
       poseUnit(e,o,went,fresh);const p=(time-e.hit)/.3;
@@ -1912,7 +2089,7 @@ function draw(){
     const k=K[e.k],q=scr(e);
     const on=sel.includes(e);if(on&&!o.pick){o.pick=new T.Mesh(pickGeo,new T.MeshBasicMaterial());o.pick.rotation.x=-Math.PI/2;(o.mark||o).add(o.pick)}
     if(o.pick){o.pick.visible=on;if(on){o.pick.material.color.set(crew.has(e)?0xffffff:0xffe14d);o.pick.position.y=3.2;o.pick.scale.setScalar((k.sp?k.r+7:k.r*1.45+4)/(o.mark?1:o.scale.x||1))}}
-    if(on&&e.name&&sel.length<9){const t=scr(e,58);g.font='700 14px Cinzel,Georgia,serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a1208dd';g.strokeText(e.name,t.x,t.y);g.fillStyle='#ffe28a';g.fillText(e.name,t.x,t.y)}
+    if(on&&e.name&&sel.length<9){const t=scr(e,e.cap?72:58);g.font='700 14px Cinzel,Georgia,serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#1a1208dd';const nm=(e.cap?'Captain ':'')+e.name;g.strokeText(nm,t.x,t.y);g.fillStyle='#ffe28a';g.fillText(nm,t.x,t.y)}
     if(!intro&&e.s>=0&&e.hp<(e.top||k.hp)){const t=scr(e,k.sp?36:k.r*2.8);g.fillStyle='#222';g.fillRect(t.x-15,t.y,30,4);g.fillStyle='#7f4';g.fillRect(t.x-15,t.y,30*e.hp/(e.top||k.hp),4)}
   }
   g.strokeStyle='#fff2b0';g.lineWidth=3;for(const p of shots){const h=p.splash?19:26,a=scr(p,h),b=scr({x:p.x-p.dx*16,y:p.y-p.dy*16},h);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
@@ -1928,6 +2105,7 @@ function draw(){
   for(let i=puffs.length-1;i>=0;i--){const d=(time-puffs[i].t)/.8;if(d>1||d<0){puffs.splice(i,1);continue}const q=scr(puffs[i],10);g.fillStyle=`rgba(225,205,165,${1-d})`;for(let j=0;j<7;j++){g.beginPath();g.arc(q.x+Math.cos(j)*d*34,q.y+Math.sin(j)*d*20-d*14,7*(1-d)+2,0,7);g.fill()}}
   drawBits();
   fog();
+  drawStumps();
   for(const k in flagPool)flagPool[k].visible=false;
   if(!intro){for(const k in rally)drawFlag(rally[k],k);if(flagging&&flagAt)drawFlag(flagAt,flagging,true)}
   if(path&&path.length){g.strokeStyle='#ffe14d';g.lineWidth=4;g.beginPath();for(const p of path){const q=scr(p);g.lineTo(q.x,q.y)}g.stroke()}
@@ -1935,14 +2113,14 @@ function draw(){
   if(box&&down){g.strokeStyle='#fff';g.lineWidth=1;g.strokeRect(down.sx,down.sy,box.sx-down.sx,box.sy-down.sy)}
   ghost.visible=!!place;
   if(setup&&!intro){g.save();g.setLineDash([12,9]);g.lineWidth=3;g.strokeStyle='#ffe9b0cc';g.beginPath();for(let i=-420;i<=420;i+=30){const q=scr({x:C0.x-45,y:C0.y+i});g.lineTo(q.x,q.y)}g.stroke();g.restore()}
-  if(place){const h=mine('tc')[0];if(h){const R0=hall(0).r;g.save();g.lineWidth=3;g.setLineDash([14,9]);g.strokeStyle=tooFar(place.at)?'#ff8a78':'#fff3c4';g.beginPath();let on=0;for(let i=0;i<=96;i++){const a=i*Math.PI/48,x=h.x+Math.cos(a)*R0,y=h.y+Math.sin(a)*R0,q=x<EDGE||y<EDGE||x>W-EDGE||y>H-EDGE?null:scr({x,y},3);if(!q||q.x<-9000){on=0;continue}on?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);on=1}g.stroke();g.restore()}
+  if(place){const camp=place.k==='camp',h=camp?place.at:mine('tc')[0];if(h){const R0=camp?REACH:hall(0).r;g.save();g.lineWidth=3;g.setLineDash([14,9]);g.strokeStyle=(camp?campSpot(place.at):tooFar(place.at))?'#ff8a78':'#fff3c4';g.beginPath();let on=0;for(let i=0;i<=96;i++){const a=i*Math.PI/48,x=h.x+Math.cos(a)*R0,y=h.y+Math.sin(a)*R0,q=x<EDGE||y<EDGE||x>W-EDGE||y>H-EDGE?null:scr({x,y},3);if(!q||q.x<-9000){on=0;continue}on?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);on=1}g.stroke();g.restore()}
     const r=K[place.k].r,p=place.at;ghost.scale.set(r*2,r,r*2);ghost.position.set(p.x,hgt(p)+r/2,p.y);ghost.material.color.set(blocked(p)?0xe0453a:0x35e05a)}
     if(CFG.map&&!intro)minimap();
   ren.render(scene,cam);
-  const chip=(i,v,t)=>`<span>${i} ${v}<small>${t}</small></span>`,next=Math.max(0,plan().first-time)|0,
+  const short=v=>v<10000?v:v<100000?(v/1000).toFixed(1)+'k':(v/1000|0)+'k',chip=(i,v,t)=>`<span class="c c-${t.split(' ')[0].toLowerCase()}"><i>${i}</i><b>${typeof v==='number'?short(v):v}</b><small>${t}</small></span>`,next=Math.max(0,plan().first-time)|0,
   bars=[['🫐','food','Food'],['🌲','wood','Wood'],['🪙','gold','Gold'],['🧱','clay','Clay'],['⛏️','ore','Ore']].map(([i,r,t])=>chip(i,R[r]|0,t)).join('')
   +chip('👥',pop()+'/'+cap(),'People')+chip('🏛️',ERA[age-1],'Age')+(rival&&time<plan().first?chip('🕊️',(next/60|0)+':'+String(next%60).padStart(2,'0'),'Peace time'):chip('⚔️',ERA[eage()-1],'Enemy age'));let hud=bars;
-  const me=`<span class="me" style="--c:${TEAM[0]}" title="Your civilization">${SIGN[people]} ${CIVS[people][0]}<small>${GIFT[people]}</small></span>`;hud=me+hud;
+  const me=`<span class="c me" style="--c:${TEAM[0]}" title="Your civilization"><i>${SIGN[people]}</i><b>${CIVS[people][0]}</b><small>${GIFT[people]}</small></span>`;hud=me+hud;
   if(bat&&fight)hud=me+chip('🏛️',ERA[age-1],'Age')+chip('🛡️',fighters(0).length,'Your army')+chip('⚔️',fighters(1).length,'Enemies')+(fight.L.waves?chip('🚩',fight.wave+'/'+(fight.L.waves.length+1),'Wave'):'')+chip('⏱️',(fight.clock/60|0)+':'+String(fight.clock%60|0).padStart(2,'0'),'Time');
   if(hud!==lastHud)$('res').innerHTML=lastHud=hud;
   if(performance.now()-fitAt>300||fitAt>performance.now()){fitAt=performance.now();fitHud()}
@@ -1955,26 +2133,26 @@ function draw(){
 let last;
 function loop(now){const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!over&&!intro&&$('cfg').hidden&&$('guide').hidden&&$('book').hidden&&$('roll').hidden&&$('camp').hidden&&!setup)step(dt*CFG.speed);else if(intro)attract(dt);if(setup&&!intro)settle(dt);draw();requestAnimationFrame(loop)}
 const KEY='village-to-empire-5';
-function save(){if(intro||bat)return false;try{localStorage.setItem(KEY,JSON.stringify({civ:people,honor,rally,G,seen:seen.join(''),L:LAKES,R,age,time,wave,over,rival,E:E.map(e=>({...e,t:E.indexOf(e.job||e.t),job:null,after:null,run:null,flee:0,in:0,scare:0,look:0}))}));return true}catch(err){return false}}
+function save(){if(intro||bat)return false;try{localStorage.setItem(KEY,JSON.stringify({civ:people,honor,grow,rally,G,seen:seen.join(''),L:LAKES,R,age,time,wave,over,rival,E:E.map(e=>({...e,t:E.indexOf(e.job||e.t),job:null,after:null,run:null,way:null,dodge:null,flee:0,in:0,scare:0,look:0}))}));return true}catch(err){return false}}
 const saved=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));$('cont').textContent='Continue match'+(d&&CIVS[d.civ]?' as '+CIVS[d.civ][0]:'');return!!d&&!d.over&&d.time>1}catch(err){return false}};
 function load(){
   try{
     const d=JSON.parse(localStorage.getItem(KEY));if(!d||d.over)return;
-    people=CIVS[d.civ]?d.civ:CFG.civ;applyCiv();({R,age,time,wave,E}=d);rival=d.rival||{...newRival(),age:Math.min(5,1+(time/720|0)),aged:time,last:time};honor=d.honor||[];rally=d.rally||{};delete rally.vil;delete rally.far;G=d.G||FLAT;for(const e of E)if(K[e.k].sp&&!e.era)e.era=eraOf(e);setLakes(d.L||DEF);if(d.seen)seen.set([...d.seen].map(Number));const h=mine('tc')[0];if(h){F.x=h.x;F.y=h.y}E.forEach(e=>e.t=E[e.t]||null);if(!d.honor)for(const e of E)if(martial(e)&&e.s>=0&&e.s<2&&(e.s?eage():age)>eraOf(e))rise(e,(e.s?eage():age)-eraOf(e));if(!d.rival){const b=E.find(e=>e.k==='tc'&&e.s===1);if(b)for(let i=0;i<4;i++)add('vil',1,b.x+62+i*22,b.y-6)}say('Saved match loaded. Press New game to start over.');
+    people=CIVS[d.civ]?d.civ:CFG.civ;applyCiv();({R,age,time,wave,E}=d);rival=d.rival||{...newRival(),age:Math.min(5,1+(time/720|0)),aged:time,last:time};honor=d.honor||[];grow=d.grow||[];lowT={};soilT=0;chief=null;rally=d.rally||{};delete rally.vil;delete rally.far;G=d.G||FLAT;for(const e of E)if(K[e.k].sp&&!e.era)e.era=eraOf(e);setLakes(d.L||DEF);if(d.seen)seen.set([...d.seen].map(Number));const h=mine('tc')[0];if(h){F.x=h.x;F.y=h.y}E.forEach(e=>e.t=E[e.t]||null);if(!d.honor)for(const e of E)if(martial(e)&&e.s>=0&&e.s<2&&(e.s?eage():age)>eraOf(e))rise(e,(e.s?eage():age)-eraOf(e));if(!d.rival){const b=E.find(e=>e.k==='tc'&&e.s===1);if(b)for(let i=0;i<4;i++)add('vil',1,b.x+62+i*22,b.y-6)}say('Saved match loaded. Press New game to start over.');
   }catch(err){start()}
 }
 const ICO={food:'🫐',wood:'🌲',gold:'🪙',clay:'🧱',ore:'⛏️'};
-const unit=(k,pic,name,desc,cost,from='tc')=>({pic,name,desc,cost,verb:'Train',why:()=>!mine(from).some(b=>b.done>=1)?'Needs '+(from==='bar'?'barracks':'town center'):pop()>=cap()?'Build a house first':'',go:()=>train(k,from,{...cost})});
+const unit=(k,pic,name,desc,cost,from='tc')=>({k,pic,name,desc,cost,verb:'Train',why:()=>!mine(from).some(b=>b.done>=1)?'Needs '+(from==='bar'?'barracks':'town center'):pop()>=cap()?'Build a house first':'',go:()=>train(k,from,{...cost})});
 const house=(k,pic,name,desc,cost)=>({pic,name,desc,cost,verb:'Place',why:()=>'',go:()=>{place=null;build(k,cost);if(place)$('store').hidden=true}});
 const swap=(r,n,cost)=>({pic:ICO[r],name:n+' '+r,desc:'Delivered at once',cost,verb:'Buy',why:()=>'',go:()=>{if(pay({...cost})){R[r]+=n;say('Bought '+n+' '+r+'.')}}});
 const STORE={Troops:()=>[unit('scout','🧭',NAMES.scout[age-1],'Fast, sees far',{food:50}),unit('vil','🧺','Gatherer','Collects resources',{food:50}),unit('far','🌾','Farmer','Works farms',{food:50}),unit('sol','⚔️',NAMES.sol[age-1],'Strong against buildings',{food:60,ore:20},'bar'),unit('arc','🏹',NAMES.arc[age-1],'Strong against spears',{wood:40,ore:30},'bar'),...[['spear','🔱','Strong against horses',{food:50,wood:20}],['chariot','🐎','Strong against archers',{food:80,wood:60}],['cata','🪨','Strong against buildings',{wood:120,ore:40}],['cannon','💣','Strong against tanks',{ore:90,gold:40}],['tank','🚜','Strong against foot troops',{ore:150,gold:100}]].slice(0,age).map(([k,p,d,c])=>unit(k,p,NAMES[k][age-1],d,c,'bar'))],
-  Buildings:()=>[house('house','🏠','House','Room for 5 people',{wood:30,clay:10}),house('farm','🌾','Farm','Food for farmers',{wood:60}),house('bar','⛺','Barracks','Trains fighters',{wood:120,clay:40}),house('tower','🗼','Watchtower','Shoots enemies',{wood:80,clay:60,ore:20}),house('hq','🐪','Trade outpost','Sends gold convoys that grow with each age',{wood:150,clay:80,gold:50}),{...house('anc','🏛️','Hall of Ancestors','Fallen veterans strengthen your troops',{wood:100,clay:80,gold:60}),why:()=>mine('anc').length?'Already built':''}],
+  Buildings:()=>[house('house','🏠','House','Room for 5 people',{wood:30,clay:10}),house('farm','🌾','Farm','Food for farmers',{wood:60}),house('bar','⛺','Barracks','Trains fighters',{wood:120,clay:40}),house('tower','🗼','Watchtower','Shoots enemies',{wood:80,clay:60,ore:20}),house('hq','🐪','Trade outpost','Sends gold home',{wood:150,clay:80,gold:50}),{...house('anc','🏛️','Hall of Ancestors','Honors your veterans',{wood:100,clay:80,gold:60}),why:()=>mine('anc').length?'Already built':''},{...house('camp','🪵','Gathering camp','Collects far from home',{wood:70,clay:20}),why:()=>camps(0).length>=age+1?'Limit '+(age+1)+' in this age':''}],
   Resources:()=>[swap('food',50,{gold:20}),swap('wood',50,{gold:20}),swap('clay',30,{gold:20}),swap('ore',30,{gold:25}),swap('gold',20,{food:60,wood:60})]};
 let tab='Troops',items=[],drawn='';
 function renderStore(){
   if($('store').hidden)return;items=STORE[tab]();
-  const html=`<header><b>Royal Market</b><button data-x="1">✕</button></header><nav>${Object.keys(STORE).map(t=>`<button data-t="${t}" class="${t===tab?'on':''}">${t}</button>`).join('')}</nav><section>${items.map((it,i)=>{const poor=Object.entries(it.cost).some(([r,v])=>R[r]<v),why=it.why()||(poor?'Not enough':'');
-    return`<article><em>${it.pic}</em><b>${it.name}</b><small>${it.desc}</small><p>${Object.entries(it.cost).map(([r,v])=>`<i class="${R[r]<v?'short':''}">${ICO[r]} ${v}</i>`).join('')}</p><button data-i="${i}" ${why?'disabled':''}>${why||it.verb}</button></article>`}).join('')}</section><footer>${$('msg').textContent}</footer>`;
+  const m=$('msg'),html=`<header><nav>${Object.keys(STORE).map(t=>`<button data-t="${t}" class="${t===tab?'on':''}">${t}</button>`).join('')}</nav><button data-x="1" aria-label="Close the store">✕</button></header><section>${items.map((it,i)=>{const poor=Object.entries(it.cost).some(([r,v])=>R[r]<v),why=it.why()||(poor?'Not enough':'');
+    return`<button class="it" data-i="${i}" ${why?'disabled':''} aria-label="${it.verb} ${it.name}"><em>${it.k?icon(it.k,age):it.pic}</em><span><b>${it.name}</b><small>${why&&why!=='Not enough'?why:it.desc}</small></span><p>${Object.entries(it.cost).map(([r,v])=>`<i class="${R[r]<v?'short':''}">${ICO[r]}${v}</i>`).join('')}</p></button>`}).join('')}</section>${m.style.opacity==='1'&&innerWidth<=900?`<footer>${m.textContent}</footer>`:''}`;
   if(html!==drawn)$('store').innerHTML=drawn=html;
 }
 $('store').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)$('store').hidden=true;else if(b.dataset.t)tab=b.dataset.t;else if(!over)items[b.dataset.i].go();renderStore()};
@@ -1982,7 +2160,8 @@ $('open').onclick=()=>{$('store').hidden=!$('store').hidden;renderStore()};
 setInterval(renderStore,250);
 const CFG={res2:0,civ:1,music:1,sfx:1,diff:1,speed:1,pan:9,map:1};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('dawn-settings')))}catch(err){}
-for(const k in CFG){$(k).value=CFG[k];$(k).onchange=()=>{CFG[k]=Number($(k).value);if(k==='civ'&&intro){people=CFG.civ;applyCiv()}if(k==='res2')resize();if(k==='music'||k==='sfx'){mix();if(ac)play('ui')}try{localStorage.setItem('dawn-settings',JSON.stringify(CFG))}catch(err){}}}
+for(const k in CFG){$(k).value=CFG[k];$(k).onchange=()=>{CFG[k]=Number($(k).value);if(k==='civ'&&intro){people=CFG.civ;applyCiv()}if(k==='res2')resize();if(k==='music'||k==='sfx'){volText();mix();if(ac&&k==='sfx')play('ui')}try{localStorage.setItem('dawn-settings',JSON.stringify(CFG))}catch(err){}}}
+const volText=()=>{for(const k of ['music','sfx']){$(k+'V').textContent=CFG[k]?Math.round(CFG[k]*50)+'%':'Off';$(k).style.setProperty('--v',CFG[k]*50+'%')}};volText();for(const k of ['music','sfx'])$(k).oninput=()=>{CFG[k]=Number($(k).value);volText();mix()};
 function applyCiv(){TEAM[0]=CIVS[people][1];for(const c of [tex,icons])for(const k in c)delete c[k];lastArmy='';for(const [e,o] of models)if(e.s===0)o.era=-1}
 applyCiv();
 $('gear').onclick=$('opts').onclick=()=>openCfg();
@@ -1999,7 +2178,7 @@ function openGuide(){
     ['d-hit','Attack','With troops selected, press Space near an enemy. Hold it to keep attacking.',`${u('sol','me')}<b class="slash"></b><span class="u foe">${icon('rob')}</span>${key('Space','sp')}`],
     ['d-box','Select a group','Hold Shift and drag a box around your troops.',`<b class="box"></b>${u('sol','g1')}${u('sol','g2')}${u('sol','g3')}${cur}${key('Shift','sh')}`],
     ['d-work','Gather resources','Select a gatherer, then click a tree, berries, gold, clay or ore.',`<i class="tr big"></i><span class="go">${u('vil','')}</span><em class="plus">+ wood</em>${cur}`]];
-  $('cards').innerHTML=list.map(([c,t,d,h])=>`<article><div class="demo ${c}" aria-hidden="true">${h}</div><h3>${t}</h3><p>${d}</p></article>`).join('')+`<article class="more"><h3>Handy keys</h3><ul><li>${key('C')} Center the screen on your selected troops</li><li>${key('R')} Retreat: selected troops, or all fighters, run home</li><li>${key('X')} Deselect your troops, or cancel a flag or building</li><li>${key('Esc')} Pause and open Settings</li><li>${key('Flags')} In the Battle tab, pick a troop and click the map. That troop gathers there, and new ones you train go there too</li><li>${key('Arrows')} Move the screen without the mouse</li></ul></article>`;
+  $('cards').innerHTML=list.map(([c,t,d,h])=>`<article><div class="demo ${c}" aria-hidden="true">${h}</div><h3>${t}</h3><p>${d}</p></article>`).join('')+`<article class="more"><h3>Handy keys</h3><ul><li>${key('C')} Center the screen on your selected troops</li><li>${key('F')} Make the selected troop your captain. His company keeps formation around him</li><li>${key('R')} Retreat: selected troops, or all fighters, run home</li><li>${key('X')} Deselect your troops, or cancel a flag or building</li><li>${key('Esc')} Pause and open Settings</li><li>${key('Flags')} In the Battle tab, pick a troop and click the map. That troop gathers there, and new ones you train go there too</li><li>${key('Arrows')} Move the screen without the mouse</li></ul></article>`;
   firstPage();$('guide').hidden=false;tabGuide('first');
 }
 $('keep').onclick=()=>{const ok=!bat&&save();say(bat?'Battles cannot be saved. Your village match is kept.':ok?'Game saved on this device.':'The game could not be saved here.');$('cfg').hidden=true};
@@ -2016,18 +2195,19 @@ function firstPage(){
   $('first').innerHTML=`<p class="lead">Destroy the enemy town hall and keep yours standing. That is the whole game. Everything else helps you get there.</p>
   <section class="scr"><div class="mock" aria-hidden="true"><span class="land"></span><b class="m1">🫐 🌲 🪙 🧱 ⛏️ 👥 🏛️<i>1</i></b><b class="m2">Advance<i>2</i></b><b class="m3"><i>3</i></b><b class="m4">🛒 Store<i>4</i></b><b class="m5">⚔️ Battle<i>5</i></b><b class="m6">${icon('scout')}${icon('vil')}${icon('sol')}<i>6</i></b><b class="m7">⚙️<i>7</i></b><em>${icon('vil')}</em></div>
   <ol class="key"><li><b>Resources and people.</b> What you own, how many people you have room for, and your age.</li><li><b>Advance.</b> Moves you to the next age. Your town hall gets tougher and you can build farther out.</li><li><b>Minimap.</b> You are blue, the enemy is red. ${pk} it to jump there.</li><li><b>Store.</b> Train people, place buildings and trade resources.</li><li><b>Battle.</b> Pick groups, formations and flags.</li><li><b>Your troops.</b> ${pk} a card to select all of that kind.</li><li><b>Settings.</b> Difficulty, sound, saving and this page.</li></ol></section>
-  <h3>Your first match, step by step</h3><p class="sub">Times are for Normal. On Easy the first attack comes at 7 minutes.</p>
-  <ol class="steps">${step('0:00','Check on your 3 gatherers',`They walk to the nearest free resource on their own. To choose for them, ${lo} a gatherer, then ${lo} what it should collect. Aim for wood, berries and clay.`)}
-  ${step('0:20','Train one more gatherer',`Open the Store, choose Troops, then Gatherer (${gold('vil')}). You start with room for 5 people and already have 4.`)}
-  ${step('0:40','Build a house',`In the Store choose Buildings, then House (${gold('house')}). Move the green block to open ground and ${lo}. Each house makes room for 5 more people.`)}
-  ${step('1:00','Keep training gatherers','Aim for 8 in the first few minutes. Put some on every resource, with the most on wood and food. Build another house whenever the people count is nearly full.')}
-  ${step('2:30','Build a barracks',`It costs ${gold('bar')} and lets you train fighters.`)}
-  ${step('3:30','Train 5 or 6 fighters',`Club warriors (${gold('sol')}) go in front. Rock throwers (${gold('arc')}) stand behind them. Keep them beside your town hall.`)}
-  ${step('5:00','Stop the first attack','A horn sounds when the enemy sets out. Your villagers hide in the town hall and it shoots arrows, so fight close to it.')}
-  ${step('6:00','Reach the Bronze Age',`Save ${COST[0][0]} food and ${COST[0][1]} gold, then press Advance. New troops are stronger in every age.`)}
+  <h3>Your first match, step by step</h3><p class="sub">Times are for Normal. On Easy the first attack comes at about 8½ minutes.</p>
+  <ol class="steps">${step('0:00','Check on your 3 gatherers',`They walk to the nearest free resource on their own and carry each load back to your town hall. To choose for them, ${lo} a gatherer, then ${lo} what it should collect. Aim for wood, berries and clay.`)}
+  ${step('0:30','Train one more gatherer',`Open the Store, choose Troops, then Gatherer (${gold('vil')}). You start with room for 5 people and already have 4.`)}
+  ${step('1:00','Build a house',`In the Store choose Buildings, then House (${gold('house')}). Move the green block to open ground and ${lo}. Each house makes room for 5 more people.`)}
+  ${step('1:30','Keep training gatherers','Aim for 8 in the first five minutes. Put some on every resource, with the most on wood and food. Build another house whenever the people count is nearly full.')}
+  ${step('3:30','Build a barracks',`It costs ${gold('bar')} and lets you train fighters.`)}
+  ${step('5:00','Train 5 or 6 fighters',`Club warriors (${gold('sol')}) go in front. Rock throwers (${gold('arc')}) stand behind them. Keep them beside your town hall.`)}
+  ${step('6:30','Stop the first attack','A horn sounds when the enemy sets out. Your villagers hide in the town hall and it shoots arrows, so fight close to it.')}
+  ${step('9:00','Reach the Bronze Age',`Save ${COST[0][0]} food and ${COST[0][1]} gold, then press Advance. New troops are stronger in every age.`)}
+  ${step('Later','Build a gathering camp','When the walks get long, place a camp beside far-off gold, clay or ore. Send gatherers there, and convoys bring the goods home.')}
   ${step('Later','Find the enemy and win','Send your scout across the map until you see red buildings. When you have about 15 fighters, attack together and bring down the town hall.')}</ol>
   <h3>What each resource is for</h3><div class="res5"><p><b>🫐 Food</b>Villagers, most fighters and new ages</p><p><b>🌲 Wood</b>Buildings, archers and chariots</p><p><b>🪙 Gold</b>New ages, cannons and tanks</p><p><b>🧱 Clay</b>Every building except farms</p><p><b>⛏️ Ore</b>Weapons, towers and siege machines</p></div>
-  <h3>If you get stuck</h3><div class="qa">${qa('The Store says “Build a house first”','You have no room for more people. Place a house, or finish the one you started.')}${qa('My gatherer or farmer is standing still','After you move one yourself, it waits a few seconds before finding work again. Farmers need a farm with room, up to 3 on each.')}${qa('W, A, S and D move the screen, not my troop','Select exactly one troop first. With several selected, click the map to send them.')}${qa('My villagers ran away','Enemies came close. They return to work when it is safe. Put a few fighters near them and they will stay.')}${qa('I cannot place my building','The block must be green. Keep it inside the circle around your town hall, and off trees, water, steep ground and other buildings. The circle grows with each age.')}${qa('Will I lose my match if I leave?','No. Village matches save on this device every few seconds. Press Continue match on the main menu. Campaign battles are not saved halfway.')}</div>
+  <h3>If you get stuck</h3><div class="qa">${qa('The Store says “Build a house first”','You have no room for more people. Place a house, or finish the one you started.')}${qa('My gatherer or farmer is standing still','After you move one yourself, it waits a few seconds before finding work again. Farmers need a farm with room, up to 3 on each. Trees and berries grow back after a while, but gold, clay and ore do not.')}${qa('W, A, S and D do nothing','Select a troop or a group first. These keys only move your troops. Drag to move the screen.')}${qa('My numbers go up slowly','Gatherers must carry each load home, so distance matters. Let them work close to the town hall, or build a gathering camp near them.')}${qa('My convoy was robbed','Raiders attack the carts between a camp and your town hall. Put a flag on the road and station a few fighters there.')}${qa('My villagers ran away','Enemies came close. They return to work when it is safe. Put a few fighters near them and they will stay.')}${qa('I cannot place my building','The block must be green. Keep it inside the circle around your town hall, and off trees, water, steep ground and other buildings. The circle grows with each age.')}${qa('Will I lose my match if I leave?','No. Village matches save on this device every few seconds. Press Continue match on the main menu. Campaign battles are not saved halfway.')}</div>
   <p class="more1"><button id="tobook">Open the strategy book</button> When you are ready for more, it explains how to win fights.</p>`;
   $('tobook').onclick=()=>{$('guide').hidden=true;openBook()};
 }
@@ -2052,19 +2232,21 @@ function writeBook(){
   const ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`,tb=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`,ch=(t,p)=>`<h3>${t}</h3>${p?`<p class="op">${p}</p>`:''}`;
   const lv=i=>{const L=LEVELS[i];return`<div class="lv"><b>${i+1}</b><p><strong>${L.n}</strong> <small>${L.d}</small><br>${L.tip}</p></div>`};
   BOOK=[['Contents',`<div class="tp"><span>The</span><h2>Strategy Book</h2><p>How to grow a village,<br>read an enemy<br>and win a battle</p>${pic('scout',4)}</div>`,null],
-  ['A strong start',ch('A strong start','Most matches are decided by who has more gatherers after five minutes. Fighters win battles, but gatherers pay for them.')+ul(['Never let your town hall sit idle. Train gatherers until you have about 15.','Build a house before you need it, not after. A full village cannot train anyone.','Gatherers pick the nearest free resource. Move some to whatever stopped your last purchase.','Build beside your town hall. Short walks are safer, and its arrows cover your people.','Spare gold buys other resources in the Store. Use it when one resource is holding you back.'])+vista([['tc',1,-190,-50,.2],['house',1,-70,-60,.3],['tree',1,250,-40],['tree',1,215,-70],['tree',1,275,-5],['vil',1,195,-5,1.4],['vil',1,20,20,.4],['bush',1,60,40],['vil',1,92,50,-1.2],['vil',1,150,45,.9]]),
-   ch('An order that works')+tb(['Time','Do this','Costs'],[['0:00','3 gatherers: wood, berries, clay',''],['0:20','4th gatherer',gold('vil')],['0:40','House',gold('house')],['1:00','Gatherers up to 8, some on ore','50 food each'],['2:30','Barracks',gold('bar')],['3:30','5 or 6 fighters',''],['4:30','Watchtower facing the enemy',gold('tower')],['6:00','Bronze Age',COST[0].join(' food, ')+' gold']])+'<p class="nt">On Hard, train your fighters a minute earlier. The first attack comes at 4 minutes.</p>'+vista([['bar',1,-165,-30,.4],['sol',1,-60,30,.6],['sol',1,-20,40,.6],['arc',1,20,15,.6],['arc',1,60,25,.6],['tower',1,150,-30,.3],['sol',1,215,30,.6]])],
+  ['A strong start',ch('A strong start','Most matches are decided by who has more gatherers after five minutes. Fighters win battles, but gatherers pay for them.')+ul(['Never let your town hall sit idle. Train gatherers until you have about 15.','Build a house before you need it, not after. A full village cannot train anyone.','Gatherers carry every load home, so short walks mean more resources.','Build beside your town hall. Its arrows cover your people.','Spare gold buys other resources in the Store. Use it when one resource is holding you back.'])+vista([['tc',1,-190,-50,.2],['house',1,-70,-60,.3],['tree',1,250,-40],['tree',1,215,-70],['tree',1,275,-5],['vil',1,195,-5,1.4],['vil',1,20,20,.4],['bush',1,60,40],['vil',1,92,50,-1.2],['vil',1,150,45,.9]]),
+   ch('An order that works')+tb(['Time','Do this','Costs'],[['0:00','3 gatherers: wood, berries, clay',''],['0:30','4th gatherer',gold('vil')],['1:00','House',gold('house')],['1:30','Gatherers up to 8, some on ore','50 food each'],['3:30','Barracks',gold('bar')],['5:00','5 or 6 fighters',''],['6:00','Watchtower facing the enemy',gold('tower')],['9:00','Bronze Age',COST[0].join(' food, ')+' gold']])+'<p class="nt">On Hard, train your fighters a minute earlier. The first attack comes at about 5 minutes.</p>'+vista([['bar',1,-165,-30,.4],['sol',1,-60,30,.6],['sol',1,-20,40,.6],['arc',1,20,15,.6],['arc',1,60,25,.6],['tower',1,150,-30,.3],['sol',1,215,30,.6]])],
+  ['Gathering and convoys',ch('Every load must come home','Gatherers and farmers fill a load, then carry it to your town hall or to a camp. The number goes up when they arrive.')+ul(['A load is 10 in the Stone Age and grows by 2 with each age.','Gatherers prefer resources close to home.','Trees and berries grow back within a few minutes. Gold, clay and ore are gone for good, so look for more in time.','You get a warning when a resource near your village runs low.'])+vista([['tc',2,-190,-50,.2],['tree',1,20,-40],['tree',1,55,-65],['vil',2,-40,20,-1.3],['vil',2,60,10,.9],['bush',1,140,20],['vil',2,185,35,-1]]),
+   ch('Gathering camps',`A camp costs ${gold('camp')} and can stand far from home, in any place you have explored.`)+ul(['Gatherers near a camp work 20% faster and can hide inside it.','To staff a camp, select gatherers and click it.','When enough is stored, a convoy takes it to your town hall.','Raiders who destroy a convoy carry off half of its goods. Guard the road with a flag, and rob enemy convoys when you can.','You can have two camps in the Stone Age and one more in each new age.'])+vista([['camp',1,-200,-10,.3],['camp',2,-110,-10,.3],['camp',3,-20,-10,.3],['cart',3,90,15,1.3],['spear',3,175,20,1.3],['sol',3,215,10,1.3]])],
   ['Who beats whom',ch('Who beats whom','Three kinds of troops counter each other in a circle. A hit from the troop with the advantage does far more damage, and you will see “Strong hit” above the target.')+wheel,
    ch('The rest of the field')+ul([`<b>Melee fighters</b> are your all-rounders. They tear down buildings (×${BEATS.sol.wall}) and siege machines (×${BEATS.sol.siege}).`,`<b>Catapults and cannons</b> do double damage to buildings and hit everyone near the target.`,`<b>Cannons</b> are the answer to tanks (×${BEATS.cannon.tank}).`,`<b>Tanks</b> roll over soldiers on foot (×${BEATS.tank.sol}).`,`<b>Archers</b> barely scratch buildings. They do only half damage to them, so bring something stronger.`,'<b>Mounted scouts</b> count as horses in the Medieval and Renaissance ages. Keep them away from spears.'])+'<p class="nt">The enemy knows these rules too. It looks at your army and trains the answer.</p>'+vista([['cannon',4,-170,0,1.3],['cata',3,-60,-5,1.3],['tank',5,75,0,-1.3,1],['house',5,205,-40,-.3,1]])],
   ['Your troops',ch('Foot and horse')+unitRow('sol',2,'Melee fighter')+unitRow('arc',2,'Ranged fighter')+unitRow('spear',1,'Spear hunter')+unitRow('chariot',2,'Chariot'),ch('War machines')+unitRow('cata',3,'Catapult')+unitRow('cannon',4,'Cannon')+unitRow('tank',5,'Tank')+'<p class="nt">Names and looks change with each age, and damage grows by 35% of these numbers. Troops keep the look of the age they were trained in, and those who live to see the next age become veterans. Spear troops reach a little farther than other melee fighters.</p>'+vista([1,2,3,4,5].map((n,i)=>['sol',n,-210+i*105,0,.45]))],
   ['Hills and formations',ch('Take the high ground',`Troops standing clearly above their target do ${Math.round((UPHILL-1)*100)}% more damage. It works for swords and arrows alike.`)+hill+ul(['Wait on a slope and let the enemy climb to you.','Put archers at the top and melee fighters just below them.','If the enemy holds a hill, go around it or bring catapults.']),
-   ch('Formations')+form('Line',[...[14,24,34,44,54].map(y=>[72,y-2]),...[14,24,34,44,54].map(y=>[52,y-2,1])],'The everyday choice. Everyone can fight at once.')+form('Column',[0,1,2,3].flatMap(i=>[22,32,42].map(y=>[72-i*14,y,i>1])),'For traveling and for narrow gaps between lakes.')+form('Wedge',[[78,32],[64,25],[64,39],[50,18],[50,32,1],[50,46]],'Breaks through to the archers behind the front line.')+form('Square',[0,1,2].flatMap(i=>[20,32,44].map(y=>[70-i*13,y,i===1])),'Keeps the group tight, but is weak against catapults.')+form('Circle',[0,1,2,3,4,5,6,7].map(i=>[52+Math.cos(i*.785)*22,32+Math.sin(i*.785)*22,i%2]),'Watches every side while you wait.')+vista([['spear',1,-150,0,1],['spear',1,-85,14,1],['spear',1,-20,0,1],['arc',1,70,5,1],['arc',1,125,14,1],['arc',1,180,0,1]])],
+   ch('Formations')+form('Line',[...[14,24,34,44,54].map(y=>[72,y-2]),...[14,24,34,44,54].map(y=>[52,y-2,1])],'The everyday choice. Melee in front, ranged behind, spears and chariots on the wings.')+form('Column',[0,1,2,3].flatMap(i=>[22,32,42].map(y=>[72-i*14,y,i>1])),'For traveling and for narrow gaps between lakes.')+form('Wedge',[[78,32],[64,25],[64,39],[50,18],[50,32,1],[50,46]],'Breaks through to the archers behind the front line.')+form('Square',[0,1,2].flatMap(i=>[20,32,44].map(y=>[70-i*13,y,i===1])),'Keeps the group tight, but is weak against catapults.')+form('Circle',[0,1,2,3,4,5,6,7].map(i=>[52+Math.cos(i*.785)*22,32+Math.sin(i*.785)*22,i%2]),'Watches every side while you wait, with ranged troops safe inside.')+vista([['spear',1,-150,0,1],['spear',1,-85,14,1],['spear',1,-20,0,1],['arc',1,70,5,1],['arc',1,125,14,1],['arc',1,180,0,1]])],
   ['Defending',ch('Holding your village','You do not need the bigger army at home. You only need to fight where your buildings can help.')+ul(['Fight inside the range of your town hall. It shoots farther than any archer.','Villagers hide there or in a watchtower when enemies come close. Each one inside adds a shot.','A few fighters beside your gatherers keep them working through small raids.','Place watchtowers on the side the enemy comes from.'])+vista([['tc',3,-150,-50,.25],['tower',3,30,-25,.2],['sol',3,95,35,1.3],['sol',3,95,-5,1.3],['sol',2,195,30,-1.4,1],['sol',2,215,-10,-1.4,1],['arc',2,255,20,-1.4,1]]),
    ch('Flags save you time','Open the Battle tab, choose a troop under Flags, and pick a spot on the map. New troops of that kind will walk there by themselves.')+ul(['Flag your ranged fighters behind your melee fighters.','Flag one group near your farthest gatherers.'])+'<p class="nt">Robbers carry gold. Every one you defeat pays you 30.</p>'+vista([['rob',1,140,10,-.9,2],['rob',1,195,25,-.9,2],['spear',1,-20,15,1.3],['scout',3,-110,0,1.2],['tree',1,-215,-30],['tree',1,-180,-60],['gold',1,250,-10]])],
-  ['Attacking',ch('Before you march','An attack that arrives in pieces loses in pieces.')+ul(['Scout first. Look for towers and count fighters.','Gather everyone at one flag, then send them together.','Siege machines are slow, so send them first.','Keep training while you fight, so help is already on the way.'])+vista([['sol',2,170,0,1.3],['sol',2,170,42,1.3],['sol',2,120,0,1.3],['sol',2,120,42,1.3],['arc',2,60,0,1.3],['arc',2,60,42,1.3],['chariot',2,-50,15,1.4],['cata',3,-180,15,1.4]]),
+  ['Attacking',ch('Before you march','An attack that arrives in pieces loses in pieces.')+ul(['Scout first. Look for towers and count fighters.','Make your best veteran captain. His company marches in formation around him.','Gather everyone at one flag, then send them together.','Siege machines are slow, so send them first.','Keep training while you fight, so help is already on the way.'])+vista([['sol',2,170,0,1.3],['sol',2,170,42,1.3],['sol',2,120,0,1.3],['sol',2,120,42,1.3],['arc',2,60,0,1.3],['arc',2,60,42,1.3],['chariot',2,-50,15,1.4],['cata',3,-180,15,1.4]]),
    ch('What to hit first')+'<ol><li><b>Fighters.</b> Clear them while they come at you one by one.</li><li><b>Watchtowers.</b> Use catapults or cannons from outside their reach.</li><li><b>Gatherers.</b> Without them, the enemy cannot replace its losses.</li><li><b>Barracks.</b> No barracks, no new fighters.</li><li><b>Town hall.</b> This wins the match. It has '+HALL[0].hp+' health in the Stone Age and more in every age, so bring melee fighters and siege machines.</li></ol><p class="nt">Losing? Press Retreat. Troops you save today are worth more than one more house destroyed.</p>'+vista([['tower',4,-190,-20,.2,1],['vil',4,-110,35,.4,1],['bar',4,-20,-35,.2,1],['tc',4,160,-55,-.2,1]])],
   ['Reading the enemy',ch('It plays the way you do','The enemy gathers, builds, scouts and saves for the next age. What you do changes what it does.')+ul(['Defeat its scout before it finds your village, or the enemy will learn where to strike.','It prefers weak spots. Guard isolated houses and distant gatherers.','It answers your army. Mix your troops so there is no easy answer.','Attack its village, and its army will often turn back to defend it.','When its army falls back, follow it. That is when it is weakest.'])+vista([['scout',2,-190,10,1.2,1],['tree',1,-245,-20],['tree',1,-110,-50],['house',2,60,-40,.3],['vil',2,150,20,.5],['bush',1,195,30],['tree',1,250,-40]]),
-   ch('The three difficulties')+tb(['','First attack','Next attacks','What to expect'],[['Easy','7 min','About every 5½ min','Small groups, usually sent straight to your town hall'],['Normal','5 min','About every 4 min','Looks for weak spots and raids gatherers after 9 min'],['Hard','4 min','About every 3 min','Gathers 30% faster, advances quickly and raids after 5½ min']])+'<p class="nt">You can change the difficulty during a match in Settings.</p>'+vista([['sol',1,-200,10,.4,1],['sol',2,-45,-10,.4,1],['arc',2,0,20,.4,1],['chariot',2,-95,30,.7,1],['tank',5,130,-10,.6,1],['sol',5,210,20,.3,1],['cannon',4,55,30,.7,1]])],
+   ch('The three difficulties')+tb(['','First attack','Next attacks','What to expect'],[['Easy','8½ min','About every 6½ min','Small groups, usually sent straight to your town hall'],['Normal','6½ min','About every 5 min','Looks for weak spots and raids gatherers after 11 min'],['Hard','5 min','About every 4 min','Gathers 30% faster, advances quickly and raids after 7 min']])+'<p class="nt">You can change the difficulty during a match in Settings.</p>'+vista([['sol',1,-200,10,.4,1],['sol',2,-45,-10,.4,1],['arc',2,0,20,.4,1],['chariot',2,-95,30,.7,1],['tank',5,130,-10,.6,1],['sol',5,210,20,.3,1],['cannon',4,55,30,.7,1]])],
   ['Ages and peoples',ch('The five ages')+tb(['Age','Costs','New troop','Town hall health','Extra room','Building space'],[1,2,3,4,5].map(a=>[ERA[a-1],a>1?COST[a-2][0]+' food, '+COST[a-2][1]+' gold':'Start',NAMES[NEWK[a-1]][a-1],HALL[a-1].hp,HALL[a-1].room?'+'+HALL[a-1].room:'',Math.round(HALL[a-1].r/HALL[0].r*100)+'%']))+'<p>Your buildings change at once. Troops you already have stay as they are, and new ones match the new age.</p>'+vista([1,2,3,4,5].map((n,i)=>['house',n,-210+i*105,-10,.35])),
    ch('Choose your people')+tb(['Civilization','Bonus','How to play it'],[['Egypt','Gathers 20% faster','Grow first, then overwhelm'],['Rome','Hits 15% harder','Attack early and often'],['Greece','Troops have 20% more health','Hold a line and wear them down'],['Persia','Trade convoys pay 50% more','Build several trade outposts early'],['China','Trains troops in 15 seconds instead of 20','Replace losses faster than they can']])+vista([['hq',3,-140,-30,.3],['cart',3,60,20,1.3],['cart',2,210,10,1.3]])],
   ['Veterans',ch('Those who remember','A fighter who has seen battle and served for at least a minute rises one rank when you reach a new age. It heals fully and earns a name.')+tb(['Rank','Ages survived','Damage','Health'],[1,2,3,4].map(v=>['★'.repeat(v)+' '+RANK[v],v,'+'+30*v+'%','+'+25*v+'%']))+ul(['Veterans inspire younger troops close to them. A Veteran gives 10% more damage, and a Legend gives 25%.','Click a veteran to read its story, or find it in the Battle tab.','The enemy has veterans too. Watch for gold stars.'])+vista([['sol',1,-150,0,.5],['sol',5,-90,10,.5],['arc',2,0,0,.5],['arc',4,60,10,.5],['spear',1,150,0,.5],['spear',4,210,10,.5]]),
@@ -2116,7 +2298,7 @@ const TUNES=[[80,'triangle',220,[0,null,3,5,null,3,0,null,7,null,5,3,0,null,null
 let ac,beat=0;
 // ---- sound: two channels, so the music always sits underneath the effects
 let bus,fxBus,duck=0,noise;
-const MUSIC=.42,FX=.9;
+const MUSIC=.42,FX=.64;
 function out(){if(!bus){
   bus=ac.createGain();bus.connect(ac.destination);const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.37;fb.gain.value=.3;const pre=ac.createGain();pre.connect(bus);pre.connect(d);d.connect(fb);fb.connect(d);fb.connect(bus);bus.pre=pre;
   const c=ac.createDynamicsCompressor();c.threshold.value=-30;c.ratio.value=8;c.attack.value=.004;c.release.value=.18;fxBus=ac.createGain();fxBus.connect(c);c.connect(ac.destination);
