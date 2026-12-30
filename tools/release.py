@@ -18,3 +18,13 @@ with tempfile.TemporaryDirectory() as t:
     fd=os.open(t+'/p',os.O_CREAT|os.O_WRONLY,0o600);os.write(fd,pem);os.close(fd)
     sig=subprocess.run(['openssl','dgst','-sha256','-sign',t+'/p'],input=('dawn|%d|%s'%(v,sha)).encode(),capture_output=True,check=True).stdout
 json.dump({'version':v,'sha256':sha,'sig':base64.b64encode(sig).decode()},open(out+'/update.json','w'));print(v,len(b),sha[:12],'external links:',re.findall(r'(?:src|href)="(https?:[^"]+)',h.replace(lib,''))[:5])
+
+# a small zip for playing in any browser: one click to download, nothing to install
+import zipfile
+_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_txt = ('DAWN TO DOMINION\r\nA Rivers Gaming game\r\n\r\n1. Unzip this folder (right-click it, then Extract All).\r\n2. Double-click "Dawn to Dominion.html". It opens in your browser.\r\n\r\n'
+        'Use Chrome, Edge or Firefox. No internet is needed to play.\r\nPress F11 for full screen.\r\n')
+if os.path.isdir(os.path.join(_root, 'downloads')):
+    with zipfile.ZipFile(os.path.join(_root, 'downloads', 'Dawn-to-Dominion-Play.zip'), 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.write(os.path.join(_root, 'game.html'), 'Dawn to Dominion/Dawn to Dominion.html')
+        z.writestr('Dawn to Dominion/READ ME FIRST.txt', _txt)
