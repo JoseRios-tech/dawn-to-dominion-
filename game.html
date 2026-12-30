@@ -327,7 +327,7 @@ land.material.onBeforeCompile=q=>{
 land.geometry.setIndex(idx);land.geometry.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(TX*TZ*3),3));land.geometry.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(TX*TZ*3),3))}
 part(scene,new T.BoxGeometry(W+2400,30,H+2400),0x3f6b34,W/2,-19,H/2);
 const mini=document.createElement('canvas');mini.width=TX;mini.height=TZ;
-const wallN=1800,trunkI=new T.InstancedMesh(new T.CylinderGeometry(4,5,24,5),mat(0x5a3a1c),wallN),topI=new T.InstancedMesh(new T.ConeGeometry(25,62,7),mat(0xffffff),wallN),tuftN=1500,tuftI=new T.InstancedMesh(new T.ConeGeometry(2.6,7,4),mat(0xffffff),tuftN);
+const wallN=1800,trunkI=new T.InstancedMesh(new T.CylinderGeometry(4,5,24,5),mat(0x5a3a1c),wallN),topI=new T.InstancedMesh(new T.ConeGeometry(25,62,7),mat(0xffffff),wallN),tuftN=1,tuftI=new T.InstancedMesh(new T.ConeGeometry(2.6,7,4),mat(0xffffff),tuftN);
 for(const m of [trunkI,topI,tuftI]){m.frustumCulled=false;scene.add(m)}
 const wallAt=[];while(wallAt.length<wallN){const x=Math.random()*(W+240)-120,y=Math.random()*(H+240)-120;if(!(x>EDGE-20&&x<W-EDGE+20&&y>EDGE-20&&y<H-EDGE+20))wallAt.push({x,y,z:.8+Math.random()*.5})}
 function buildLand(){
@@ -339,13 +339,15 @@ function buildLand(){
     h*=sm(0,110,Math.min(x+150,y+150,W+150-x,H+150-y));HM[k]=h;
     let R1=0,G1=0,B1=0,t=0;w.forEach((v,n)=>{const c=col[G.sites[n][2]];R1+=c.r*v;G1+=c.g*v;B1+=c.b*v;t+=v});
     const s=(.9+.2*vn(x/95,y/95,G.seed+3)+.06*(hsh(i,j,G.seed)-.5)+Math.min(.12,h*.0016))/t;P[k*3]=x;P[k*3+1]=h;P[k*3+2]=y;C[k*3]=R1*s;C[k*3+1]=G1*s;C[k*3+2]=B1*s;
+    { // dry, straw-colored patches, and darker green ones in between
+      let wm=0;w.forEach((v,n)=>{if(v>w[wm])wm=n});const b=G.sites[wm][2],q=dryAt(x,y,b)*[.5,.3,.34,.2,.06,.4][b],u=sm(.55,.8,vn(x/110,y/110,G.seed+21))*[.2,.22,.1,.05,.04,.14][b],z=C[k*3]+C[k*3+1]+C[k*3+2];C[k*3]+=(z*.42-C[k*3])*q;C[k*3+1]+=(z*.355-C[k*3+1])*q;C[k*3+2]+=(z*.17-C[k*3+2])*q;C[k*3]*=1-u;C[k*3+1]*=1-u*.45;C[k*3+2]*=1-u*.8}
   }
   for(let j=1;j<TZ-1;j++)for(let i=1;i<TX-1;i++){const k=j*TX+i,g1=Math.hypot(HM[k+1]-HM[k-1],HM[k+TX]-HM[k-TX])/(2*TS),r=sm(.3,.62,g1)*.7;C[k*3]+=(.46-C[k*3])*r;C[k*3+1]+=(.42-C[k*3+1])*r;C[k*3+2]+=(.36-C[k*3+2])*r}
   for(let k=0;k<TX*TZ;k++){const l=(k%TX>1?Math.max(.5,Math.min(1.5,1+(HM[k]-HM[k-1])*.06)):1)*(1+HM[k]*.003);for(let a=0;a<3;a++)im.data[k*4+a]=Math.min(255,C[k*3+a]*235*l);im.data[k*4+3]=255}mx.putImageData(im,0,0);
   land.geometry.attributes.position.needsUpdate=land.geometry.attributes.color.needsUpdate=true;land.geometry.computeVertexNormals();
   const d=new T.Object3D(),c=new T.Color();
   wallAt.forEach((p,i)=>{const h=hgt(p);d.scale.set(p.z,p.z,p.z);d.position.set(p.x,h+10*p.z,p.y);d.updateMatrix();trunkI.setMatrixAt(i,d.matrix);d.position.y=h+45*p.z;d.updateMatrix();topI.setMatrixAt(i,d.matrix);topI.setColorAt(i,c.setHex(BIO[biome(p)].wall).multiplyScalar(.85+hsh(i,3,5)*.3))});
-  for(let i=0;i<tuftN;i++){const p={x:EDGE+hsh(i,1,G.seed)*(W-2*EDGE),y:EDGE+hsh(i,2,G.seed)*(H-2*EDGE)},b=biome(p),z=wet(p,16)||(G===FLAT&&i%3)?0:.6+hsh(i,4,G.seed)*.9;d.scale.set(z*(b>2?1.7:1),z*(b>2?.6:1),z*(b>2?1.7:1));d.position.set(p.x,hgt(p)+2.5*z,p.y);d.updateMatrix();tuftI.setMatrixAt(i,d.matrix);tuftI.setColorAt(i,c.setHex([0x5c8a38,0x3f6b2e,0xb5742c,0xa88850,0xdfeaf0,0x8b8878][b]))}
+  for(let i=0;i<tuftN;i++){const p={x:0,y:0},b=0,z=1?0:.6+hsh(i,4,G.seed)*.9;d.scale.set(z*(b>2?1.7:1),z*(b>2?.6:1),z*(b>2?1.7:1));d.position.set(p.x,hgt(p)+2.5*z,p.y);d.updateMatrix();tuftI.setMatrixAt(i,d.matrix);tuftI.setColorAt(i,c.setHex([0x5c8a38,0x3f6b2e,0xb5742c,0xa88850,0xdfeaf0,0x8b8878][b]))}
   for(const m of [trunkI,topI,tuftI]){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
 }
 function newLand(flats,k=1){
@@ -353,7 +355,63 @@ function newLand(flats,k=1){
   for(let i=0,t=0;i<n&&t<400;t++){const x=Math.random()*W,y=Math.random()*H;if(sites.every(s=>Math.hypot(s[0]-x,s[1]-y)>480-t)){sites.push([x|0,y|0,i<6?kinds[i]:Math.random()*6|0]);i++}}
   return{seed:Math.random()*1e6|0,k,sites,flats};
 }
-function drawLakes(){buildLand();for(const m of lakeG.children){m.geometry.dispose();m.material.dispose()}lakeG.clear();for(const [x,y,r] of LAKES){part(lakeG,new T.CylinderGeometry(r+12,r+12,2,40),0xcdbb83,x,1.2,y);part(lakeG,new T.CylinderGeometry(r,r,2,40),0x3f8fc4,x,2,y)}}
+// ---- small things on the ground: grass, dry grass, dead shrubs, low bushes, pebbles, flowers, and reeds by the water. Only for looks: nothing here can be used or walked into
+const bits=(()=>{
+  const V=(...a)=>new T.Vector3(...a),merge=l=>{const P=[],N=[],C=[];for(const [g0,c,m] of l){const g2=(g0.index?g0.toNonIndexed():g0.clone()).applyMatrix4(m),k=new T.Color(c);g2.computeVertexNormals();P.push(...g2.attributes.position.array);N.push(...g2.attributes.normal.array);for(let i=0;i<g2.attributes.position.count;i++)C.push(k.r,k.g,k.b)}const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setAttribute('normal',new T.Float32BufferAttribute(N,3));o.setAttribute('color',new T.Float32BufferAttribute(C,3));return o};
+  const at=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),V(sx,sy,sz));
+  const blade=(h,r,lean,turn,c,x=0,z=0)=>[new T.ConeGeometry(r,h,3,1,true).translate(0,h/2,0),c,at(x,0,z,lean,turn,0)],twig=(h,r,x,y,z,lean,turn,c)=>[new T.CylinderGeometry(r*.35,r,h,4,1,true).translate(0,h/2,0),c,at(x,y,z,lean,turn,0)];
+  const grass=merge([0,1,2,3,4,5,6].map(i=>blade(6+hsh(i,1,1)*5,.75,.16+hsh(i,2,1)*.45,i*.9+hsh(i,3,1),[0xffffff,0xdcdcdc,0xf2f2f2][i%3],Math.sin(i*.9)*1.3,Math.cos(i*.9)*1.3)));
+  const shrub=merge([0,1,2,3,4,5].flatMap(i=>{const a=i*1.05,l=.35+hsh(i,4,1)*.4,h=6+hsh(i,5,1)*4,t=V(Math.sin(a)*Math.sin(l)*h*.6,Math.cos(l)*h*.6,Math.cos(a)*Math.sin(l)*h*.6);return[twig(h,.55,0,0,0,l,a,0xffffff),twig(h*.5,.34,t.x,t.y,t.z,l+.5,a+.7,0xe6e6e6),twig(h*.42,.3,t.x,t.y,t.z,l-.45,a-.8,0xd8d8d8)]}));
+  const ico=new T.IcosahedronGeometry(1,0),dod=new T.DodecahedronGeometry(1,0);
+  const bush=merge([[0,3,0,4.4],[3.6,2.2,1,3.2],[-3.2,2.1,1.6,3],[.6,2,-3.4,2.8]].map(([x,y,z,s],i)=>[ico,[0xffffff,0xe2e2e2,0xd4d4d4,0xeeeeee][i],at(x,y,z,i,i*2,0,s,s*.86,s)]));
+  const stone=merge([[0,.8,0,2.1],[2.9,.5,1.1,1.25],[-1.9,.45,2,1.05]].map(([x,y,z,s],i)=>[dod,[0xffffff,0xdedede,0xcfcfcf][i],at(x,y,z,i,i*1.7,0,s,s*.7,s)]));
+  const bloom=merge([0,1,2,3].flatMap(i=>{const a=i*1.7,x=Math.sin(a)*2.3,z=Math.cos(a)*2.3,h=3.6+hsh(i,6,1)*2.4;return[[new T.CylinderGeometry(.16,.2,h,3,1,true).translate(0,h/2,0),0x4c7a34,at(x,0,z)],[ico,0xffffff,at(x,h,z,0,a,0,1,.62,1)],[ico,0xffd95a,at(x,h+.5,z,0,0,0,.42)]]}));
+  const reed=merge([0,1,2,3,4,5,6].flatMap(i=>{const a=i*.9,x=Math.sin(a)*2.2,z=Math.cos(a)*2.2,h=11+hsh(i,7,1)*7,l=[blade(h,.6,.06+hsh(i,8,1)*.16,a,i%2?0x7f9a46:0x5f8a3a,x,z)];if(i%2)l.push([new T.CylinderGeometry(.16,.2,h*.95,3,1,true).translate(0,h*.475,0),0x8a8a4a,at(x*.6,0,z*.6)],[new T.CylinderGeometry(.62,.62,3.4,5).translate(0,h*.95,0),0x6a4426,at(x*.6,0,z*.6)]);return l}));
+  const pad=merge([[new T.CircleGeometry(4.6,11,.35,5.6).rotateX(-Math.PI/2),0x4f9a48,at(0,0,0)],[new T.CircleGeometry(3.1,9,2,5.6).rotateX(-Math.PI/2),0x63ad52,at(6.6,.04,2.4)]]),lily=merge([0,1,2,3,4,5,6].map(i=>[new T.ConeGeometry(.75,2.6,3).translate(0,1.2,0),i===6?0xffe27a:0xf7c6dc,at(0,.2,0,i===6?0:.72,i*1.05,0)]));
+  const L={grass:[grass,3000],shrub:[shrub,240],bush:[bush,360],stone:[stone,480],bloom:[bloom,340],reed:[reed,170],pad:[pad,60],lily:[lily,24]},M=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true});
+  for(const k in L){const I=new T.InstancedMesh(L[k][0],M,L[k][1]);I.frustumCulled=false;I.setColorAt(0,new T.Color(1,1,1));I.count=0;scene.add(I);L[k]={I,max:L[k][1],spots:[]}}return L})();
+const GRASS=[[0x5f9a3a,0x79ad45,0x4f8834],[0x3f7a34,0x568a3c,0x35682e],[0xb5842c,0xc79a3c,0x9a7028],[0xb79a56,0xc7ab66,0xa08444],[0xdfeaf0,0xb9c9c4,0xc9d8dc],[0x8a9058,0x9aa066,0x757c4a]],DRY=[0xc2a558,0xa88b48,0xb7985a,0xd0b56c];
+function sprinkle(){ // spreads everything over the map, always the same way for the same land
+  const d=new T.Object3D(),c=new T.Color(),s=G.seed;for(const k in bits)bits[k].spots=[];
+  const put=(k,x,y,h,size,turn,col,tall=1)=>{const b=bits[k],n=b.spots.length;if(n>=b.max)return;d.position.set(x,h,y);d.rotation.set(0,turn,0);d.scale.set(size,size*tall,size);d.updateMatrix();c.setHex(col).multiplyScalar(.9+hsh(n,x|0,s)*.2);b.spots.push({x,y,h,m:d.matrix.clone(),c:[c.r,c.g,c.b],off:false})};
+  const thin=G===FLAT?.45:1,scatter=(k,n,f)=>{for(let i=0,j=0;i<n*thin&&j<n*3;j++){const q=k.charCodeAt(0)+j,p={x:EDGE+hsh(j,q%97,s+k.length*31)*(W-2*EDGE),y:EDGE+hsh(q%89,j,s+k.length*17)*(H-2*EDGE)};if(wet(p,20))continue;const r=f(p,biome(p),j);if(r){put(k,p.x,p.y,hgt(p)-.3,...r);i++}}};
+  // grass grows in patches: green where the land is lush, straw where it is dry
+  scatter('grass',2900,(p,b,j)=>{const g2=vn(p.x/120,p.y/120,s+21),dry=dryAt(p.x,p.y,b);if(b>2&&hsh(j,9,s)>[0,0,0,.42,.4,.62][b])return 0;if(g2<.3&&hsh(j,8,s)<.55)return 0;const old=hsh(j,7,s)<dry*.95+.1&&b!==4;return[.6+hsh(j,5,s)*.7,hsh(j,6,s)*6.3,old?DRY[j&3]:GRASS[b][j%3],old?.8:b===4?.7:1]});
+  scatter('shrub',235,(p,b,j)=>hsh(j,3,s)<[.3,.15,.5,1,.35,.7][b]?[.8+hsh(j,5,s)*.8,hsh(j,6,s)*6.3,[0x8a6a44,0x7a5a3a,0x8a5c34,0xa08058,0x7f7468,0x85705a][b]]:0);
+  scatter('bush',350,(p,b,j)=>b===3||hsh(j,3,s)>[.8,1,.7,0,.3,.5][b]?0:[.5+hsh(j,5,s)*.55,hsh(j,6,s)*6.3,hsh(j,4,s)<dryAt(p.x,p.y,b)*.8?0xa8914c:[0x6fa044,0x4a8038,0xc0702c,0,0xc6d6d6,0x7f8a52][b],.85]);
+  scatter('stone',470,(p,b,j)=>hsh(j,3,s)<[.35,.3,.35,.8,.7,1][b]?[.5+hsh(j,5,s)*1.1,hsh(j,6,s)*6.3,[0x9a988e,0x868a80,0x9a8a78,0xb89c78,0xc4d0d8,0x8f8c84][b]]:0);
+  scatter('bloom',330,(p,b,j)=>b>2||vn(p.x/90,p.y/90,s+33)<.5?0:[.7+hsh(j,5,s)*.5,hsh(j,6,s)*6.3,b===2?[0xe8923a,0xd8583a][j&1]:[0xffffff,0xf4d24a,0xe88ab0,0x9a8ae0][(vn(p.x/140,p.y/140,s+5)*7|0)&3]]);
+  // reeds stand in groups along the shore, and lily pads float in quiet corners
+  LAKES.forEach(([x,y,r],n)=>{const cold=biome({x,y})>2;for(let g2=0;g2<Math.max(3,r/22);g2++){const a0=hsh(n,g2,s+2)*6.283;for(let i=0;i<4;i++){const a=a0+(i-1.5)*.085*130/r,q=r*shoreAt(n,a)+hsh(i,g2,n)*7-4,p={x:x+Math.sin(a)*q,y:y+Math.cos(a)*q};if(LAKES.some((l,m)=>m!==n&&Math.hypot(p.x-l[0],p.y-l[1])<l[2]+4))continue;put('reed',p.x,p.y,1.6,.7+hsh(i,g2,5)*.5,hsh(i,g2,6)*6,cold?0xd8d0b0:0xffffff)}
+      if(!cold&&g2%2===0)for(let i=0;i<3;i++){const a=a0+.35+i*.13,q=r*(.84-hsh(i,g2,8)*.16),X=x+Math.sin(a)*q,Y=y+Math.cos(a)*q;put('pad',X,Y,4.7,.75+hsh(i,g2,9)*.6,hsh(i,g2,10)*6,0xffffff);if(i===1)put('lily',X,Y,4.9,1,0,0xffffff)}}});
+  roots=-1;
+}
+const dryAt=(x,y,b)=>Math.min(1,sm(.5,.74,vn(x/150,y/150,G.seed+11)*.7+vn(x/48,y/48,G.seed+12)*.3)+[0,-.25,.12,.5,0,.2][b]);
+let roots=-1,weedT=0;const eyeF=new T.Frustum(),eyeM=new T.Matrix4(),eyeS=new T.Sphere(new T.Vector3(),70);
+function showBits(){ // only the plants on the screen are drawn
+  cam.updateMatrixWorld();eyeF.setFromProjectionMatrix(eyeM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));for(const k in bits){const b=bits[k],M=b.I.instanceMatrix.array,C=b.I.instanceColor.array;let n=0;for(const p of b.spots){if(p.off)continue;eyeS.center.set(p.x,p.h,p.y);if(!eyeF.intersectsSphere(eyeS))continue;M.set(p.m.elements,n*16);C.set(p.c,n*3);n++}b.I.count=n;b.I.instanceMatrix.needsUpdate=b.I.instanceColor.needsUpdate=true}}
+function weed(){ // nothing grows up through the floor of a building
+  const l=E.filter(e=>e.s>=0&&K[e.k]&&!K[e.k].sp&&e.hp>0),n=l.reduce((a,e)=>a+e.x*3+e.y,l.length);if(n===roots)return;roots=n;
+  for(const k in bits){const b=bits[k];for(const p of b.spots){p.off=l.some(e=>{const r=(e.k==='farm'?24:K[e.k].r)+5;return Math.abs(p.x-e.x)<r&&Math.abs(p.y-e.y)<r})}}
+}
+// ---- lakes: a wavy shore, then bands of water that get darker toward the middle, cut in the same facets as the rocks and trees
+const waterT={value:0},waterMat=new T.MeshPhongMaterial({vertexColors:true,flatShading:true,specular:0x3a5a66,shininess:26}),shoreMat=new T.MeshLambertMaterial({vertexColors:true,flatShading:true}),foamMat=new T.MeshBasicMaterial({color:0xe6f5f8});
+waterMat.onBeforeCompile=q=>{q.uniforms.wt=waterT;q.vertexShader='uniform float wt;attribute float deep;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=deep*(1.15*sin(wt*1.1+position.x*.061+position.z*.034)+.85*sin(wt*.8-position.x*.037+position.z*.072));')};
+const shoreAt=(n,a)=>1+.034*Math.sin(a*3+n*2.1)+.026*Math.sin(a*5+n*4.7)+.012*Math.sin(a*11+n);
+function drawLakes(){
+  buildLand();for(const m of lakeG.children)m.geometry.dispose();lakeG.clear();const c=new T.Color(),c2=new T.Color(),SHORE=[0xd9c78e,0x9c8a5c,0xc9a868,0xe2cd94,0xe4ebee,0xb0a68c],deepOf=(x,y)=>Math.max(0,...LAKES.map(([a,b,r])=>1-Math.hypot(x-a,y-b)/r));
+  const BAND=[[0,0x8fdcd6],[.07,0x6cc7d6],[.2,0x4aa9cc],[.42,0x3a8fbd],[.7,0x2f7cab]];
+  LAKES.forEach(([x,y,r],n)=>{const b=biome({x,y}),disc=(R,rings,seg,h,color,mat2,jag)=>{const P=[],C=[],D=[],pt=(i,j)=>{if(!i)return[0,0];const f=rings[i],a=(j+(i%2)*.5+(i<rings.length-1?(hsh(j%seg,i,n)-.5)*jag:0))/seg*6.28318,q=R(a)*f*(i<rings.length-1?1+(hsh(i,j%seg,n+4)-.5)*.1:1);return[Math.sin(a)*q,Math.cos(a)*q]};
+      const tri=(...t)=>{const mx=(t[0][0]+t[1][0]+t[2][0])/3,my=(t[0][1]+t[1][1]+t[2][1])/3;color(x+mx,y+my);for(const p of t){const f=Math.hypot(p[0],p[1])/r;P.push(p[0],h+(mat2===waterMat?1.6*sm(1,.82,f):0),p[1]);D.push(sm(.99,.8,f));C.push(c.r,c.g,c.b)}};
+      for(let i=1;i<rings.length;i++)for(let j=0;j<seg;j++){const a=pt(i,j),d=pt(i,j+1);if(i===1){tri([0,0],a,d);continue}const e=pt(i-1,j),g2=pt(i-1,j+1);if(i%2){tri(e,a,g2);tri(a,d,g2)}else{tri(e,a,d);tri(e,d,g2)}}
+      const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(P,3));o.setAttribute('color',new T.Float32BufferAttribute(C,3));o.setAttribute('deep',new T.Float32BufferAttribute(D,1));o.computeVertexNormals();const m=new T.Mesh(o,mat2);m.position.set(x,0,y);lakeG.add(m);return m};
+    const seg=Math.round(r/5.2),S=a=>r*shoreAt(n,a);
+    disc(a=>S(a)+15+5*Math.sin(a*4+n)+3*Math.sin(a*9),[0,.8,.93,1],seg,1,(X,Y)=>c.setHex(SHORE[b]).multiplyScalar(.92+hsh(X|0,Y|0,n)*.14),shoreMat,.5);
+    disc(a=>S(a)+5+1.5*Math.sin(a*7+n),[0,.9,1],seg,1.5,(X,Y)=>c.setHex(SHORE[b]).multiplyScalar(.76+hsh(X|0,Y|0,n)*.08),shoreMat,.3);
+    disc(a=>S(a)+1.7,[0,1],seg*2,1.9,()=>c.setRGB(1,1,1),foamMat,0).userData.foam=n+1;
+    disc(S,[0,.16,.33,.5,.66,.8,.91,1],seg,2.3,(X,Y)=>{const q=deepOf(X,Y);let i=0;while(i<BAND.length-2&&q>BAND[i+1][0])i++;c.setHex(BAND[i][1]).lerp(c2.setHex(BAND[i+1][1]),Math.min(1,(q-BAND[i][0])/(BAND[i+1][0]-BAND[i][0]))).multiplyScalar(.94+hsh(X*3|0,Y*3|0,7)*.12);if(b===4)c.lerp(c2.setHex(0xcfe6f0),.35)},waterMat,.55);
+  });sprinkle();
+}
 function setLakes(l){LAKES.splice(0,LAKES.length,...l.map(a=>[...a]));drawLakes()}
 const TEAM=['#2d63b0','#b8392f','#222'],tex={};
 function caveman(k,s,age_){
@@ -2252,6 +2310,7 @@ function minimap(){
   g.restore();
 }
 function draw(){
+  waterT.value=clk;for(const m of lakeG.children)if(m.userData.foam)m.scale.setScalar(1+.006*Math.sin(clk*.9+m.userData.foam));if((weedT=(weedT+1)%30)===0)weed();if(weedT%3===1)showBits();
   look();if(shown!==age)relabel();
   g.setTransform(cv.width/VW,0,0,cv.height/VH,0,0);g.clearRect(0,0,VW,VH);
   if(intro||bat){seen.fill(1)}reveal();if(intro||bat)for(let i=0;i<seen.length;i++)vis.add(i);
@@ -2755,7 +2814,7 @@ function crowdTapes(){ // a football stadium, made once from white noise: a stea
 }
 let cheerN=0,tapeNow=null;
 function roar(D){ // starts the murmur, which swells when people cheer
-  if(!ac||!CFG.sfx)return;out();bus.gain.setTargetAtTime(CFG.music*MUSIC*.3,ac.currentTime,.5);
+  if(!ac||!CFG.sfx)return;out();bus.gain.setTargetAtTime(CFG.music*MUSIC*.3,ac.currentTime,.5);fxBus.gain.value=CFG.sfx*FX*1.5;
   crowdTapes().then(k=>{tapeNow=k;if(duel!==D||!ac)return;const s=ac.createBufferSource(),v=ac.createGain();s.buffer=k.hum;s.loop=true;s.loopStart=.8;s.loopEnd=8.8;v.gain.value=0;s.connect(v).connect(fxBus);s.start(0,.8);D.roar=v;D.src=s}).catch(()=>{tapes=null});
 }
 const between=(t,a,b)=>sm(a,b,t),mix3=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
@@ -2963,7 +3022,7 @@ const TALK=[
 let PACTS={};try{PACTS=JSON.parse(localStorage.getItem('dawn-rivals'))||{}}catch(err){}
 const keepRivals=()=>{try{localStorage.setItem('dawn-rivals',JSON.stringify(PACTS))}catch(err){}};
 function whoRules(){ // often the leader you met last time, never your own people
-  const l=[0,1,2,3,4].filter(i=>i!==people);return l.includes(PACTS.last)&&Math.random()<.5?PACTS.last:l[Math.random()*l.length|0];
+  const old=PACTS.met||(PACTS.last!==undefined?[PACTS.last]:[]),l=[0,1,2,3,4].filter(i=>i!==people&&!old.slice(0,2).includes(i));return l[Math.random()*l.length|0]; // never one of the last two you met
 }
 const past=c=>PACTS[c]||(PACTS[c]={n:0,beaten:0,victor:0}),temper=m=>m.s===1&&m.civ!==undefined?TRAIT[m.civ].every*(1+.2*(m.mood||0)):1;
 const moodWord=v=>v<-.5?'Furious':v<-.15?'Angry':v<.2?'Watchful':v<.55?'Friendly':'Trusts you',mmss=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
@@ -2987,7 +3046,7 @@ function askTruce(){
 function sendGift(){const n=50+25*age;if(!rival)return;if(R.gold<n)return say('A gift costs '+n+' gold.');R.gold-=n;rival.R.gold+=n;vex(.3);rival.askMe=0;play('coin');envoy('gift',LEADERS[rival.civ][0]+' received '+n+' gold.')}
 function statecraft(m){ // the rival leader speaks up: greetings, grudges and offers
   if(m.s!==1||m.civ===undefined)return;
-  if(!m.met&&time>5){m.met=1;const p=past(m.civ);envoy(p.liar?'liar':p.last==='beaten'?'beaten':p.last==='victor'?'victor':'hi');if(p.liar){vex(-.35);delete p.liar}else if(p.last==='beaten')vex(-.12);p.n++;PACTS.last=m.civ;keepRivals()}
+  if(!m.met&&time>5){m.met=1;const p=past(m.civ);envoy(p.liar?'liar':p.last==='beaten'?'beaten':p.last==='victor'?'victor':'hi');if(p.liar){vex(-.35);delete p.liar}else if(p.last==='beaten')vex(-.12);p.n++;PACTS.last=m.civ;PACTS.met=[m.civ,...(PACTS.met||[]).filter(i=>i!==m.civ)].slice(0,2);keepRivals()}
   if(m.truce&&time>=m.truce){m.truce=0;m.last=Math.max(m.last,time-60);say('The truce with '+LEADERS[m.civ][0]+' is over.');play('horn')}
   if(m.mood)m.mood*=.9992;
   if(time<(m.askAt||300)||PACT||envoyAsk||m.mode!=='home')return;m.askAt=time+170+Math.random()*130;
@@ -3206,7 +3265,7 @@ const TUNES=[[80,'triangle',220,[0,null,3,5,null,3,0,null,7,null,5,3,0,null,null
 let ac,beat=0;
 // ---- sound: two channels, so the music always sits underneath the effects
 let bus,fxBus,duck=0,noise;
-const MUSIC=.42,FX=.64;
+const MUSIC=.42,FX=.26;
 function out(){if(!bus){
   bus=ac.createGain();bus.connect(ac.destination);const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.37;fb.gain.value=.3;const pre=ac.createGain();pre.connect(bus);pre.connect(d);d.connect(fb);fb.connect(d);fb.connect(bus);bus.pre=pre;
   const c=ac.createDynamicsCompressor();c.threshold.value=-30;c.ratio.value=8;c.attack.value=.004;c.release.value=.18;fxBus=ac.createGain();fxBus.connect(c);c.connect(ac.destination);
@@ -3292,4 +3351,4 @@ $('fight').onclick=openCamp;$('home').onclick=()=>{$('after').hidden=true;$('qui
 $('cont').hidden=!had;saved();
 $('cont').onclick=enter;
 $('fresh').onclick=()=>{enter(false);save()};onpagehide=save;requestAnimationFrame(loop);
-</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=14;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>
+</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=15;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>

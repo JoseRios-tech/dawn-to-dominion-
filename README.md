@@ -72,6 +72,9 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **Richer land:** grass, dry patches, bushes, flowers, and lakes with waves, reeds and lily pads
+- **A different opponent** each time you start a new match
+- **Quieter sound effects,** in balance with the music
 - **Redesigned leaders,** each with their own face, outfit and build
 - **The Industrial Age**, between the Renaissance and the Modern Age: steam wagons, Gatling guns, bicycles and brick factories
 - **Different paths** for each civilization, 50 in all
