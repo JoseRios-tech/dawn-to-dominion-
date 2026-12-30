@@ -72,10 +72,12 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **All-new leaders:** natural faces, traditional armor, smooth builds and loose clothes with real folds
+- **Sunlight and shadows** on every leader, in the menu and in the arena
+- **No more scroll bar** at the bottom of the menu
 - **Richer land:** grass, dry patches, bushes, flowers, and lakes with waves, reeds and lily pads
 - **A different opponent** each time you start a new match
 - **Quieter sound effects,** in balance with the music
-- **Redesigned leaders,** each with their own face, outfit and build
 - **The Industrial Age**, between the Renaissance and the Modern Age: steam wagons, Gatling guns, bicycles and brick factories
 - **Different paths** for each civilization, 50 in all
 - **A new campaign battle,** Smoke and Steam
