@@ -34,7 +34,7 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 
 ## The game
 
-![A medieval village with its castle, farms and knights](docs/village.jpg)
+![A medieval village by a lake, with its castle, farms and knights](docs/village.jpg)
 
 - **Six ages.** Buildings, villagers and troops change from furs and clubs to steam engines, then tanks and rockets.
 - **Play as the captain.** Steer one troop in real time while the formation moves around it.
