@@ -40,11 +40,13 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 - **Play as the captain.** Steer one troop in real time while the formation moves around it.
 - **Veterans.** Troops that live to see a new age earn a name, a rank and a special power.
 - **A living economy.** Gatherers carry loads home, far camps send convoys, and raiders try to rob them.
-- **Five civilizations.** Egypt, Rome, Greece, Persia and China, each with its own strength.
+- **Five civilizations.** Egypt, Rome, Greece, Persia and China, each with its own leader and strength.
 - **A rival that thinks.** It scouts, picks weak spots and trains troops to counter yours.
 - **Ten campaign battles,** plus a free battle mode with any army you like.
 
 ![A captain leads swordsmen and archers into battle](docs/battle.jpg)
+
+![Choosing a civilization by its leader on the main menu](docs/leaders.jpg)
 
 New to strategy games? The main menu has a beginner page and a full strategy book.
 
@@ -66,6 +68,7 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **Civilization leaders** on the main menu: tap one to choose your people
 - **Pickaxes** now swing the right way and stop at the rock
 - **Gathering camps** and convoys, and forests that grow back
 - **Captains** and smarter formations, with melee in front and ranged behind
