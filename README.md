@@ -2,7 +2,7 @@
 
 *A Rivers Gaming game*
 
-**Lead one people from the Stone Age to the Modern Age.** Gather, build, raise an army and take the enemy town hall. Pick any troop, make it your captain and lead the battle yourself.
+**Lead a civilization from the Stone Age to the Modern Age.** Gather, build, raise an army and take the enemy town hall. Pick any troop, make it your captain and lead the battle yourself.
 
 ![Six ages, from a Stone Age hut to a modern town hall](docs/ages.jpg)
 
