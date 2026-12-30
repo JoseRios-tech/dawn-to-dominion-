@@ -20,7 +20,7 @@ Windows may say "unknown publisher", because the app is not signed.
 
 ### [⬇ Play in a browser: Windows, Mac or Linux](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion-Play.zip)
 
-The same game in a tiny file (0.3 MB). It opens in your browser and works without internet. Download it again to get a new version.
+The same game in a tiny file (0.3 MB). It opens in your browser and works without internet. When you are online, the main menu tells you when there is a new version to download.
 
 1. Download the zip.
 2. Right-click it and choose **Extract All**. On a Mac, double-click it.
@@ -40,13 +40,17 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 - **Play as the captain.** Steer one troop in real time while the formation moves around it.
 - **Veterans.** Troops that live to see a new age earn a name, a rank and a special power.
 - **A living economy.** Gatherers carry loads home, far camps send convoys, and raiders try to rob them.
-- **Five civilizations.** Egypt, Rome, Greece, Persia and China, each with its own leader and strength.
-- **A rival that thinks.** It scouts, picks weak spots and trains troops to counter yours.
+- **Five civilizations.** Egypt, Rome, Greece, Persia and China, each with its own leader, strength, special troop and masterwork.
+- **Two paths at every age.** Choose one bonus each time you advance. It lasts the whole match.
+- **A rival with a memory.** The enemy leader talks to you, trades truces for gold, holds grudges and remembers your last match.
+- **A world that remembers.** Ruins and old battlefields hide treasure for later ages.
 - **Ten campaign battles,** plus a free battle mode with any army you like.
 
 ![A captain leads swordsmen and archers into battle](docs/battle.jpg)
 
 ![Choosing a civilization by its leader on the main menu](docs/leaders.jpg)
+
+![The five masterworks: Sun Barge, Eagle Forge, Owl Spring, Lion Bazaar and Dragon Bell](docs/masterworks.jpg)
 
 New to strategy games? The main menu has a beginner page and a full strategy book.
 
@@ -68,6 +72,11 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
+- **Special troops and masterworks** for each civilization
+- **Two paths** to choose from at every age
+- **Rival leaders** with truces, gifts and grudges
+- **Mines** that never run out, and treasure in old ruins and battlefields
+- **Bug fixes** and lighter memory use in long sessions
 - **Civilization leaders** on the main menu: tap one to choose your people
 - **Pickaxes** now swing the right way and stop at the rock
 - **Gathering camps** and convoys, and forests that grow back
