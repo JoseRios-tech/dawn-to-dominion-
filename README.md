@@ -78,20 +78,19 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 23**
+**Version 24**
 
-- **Flanking:** hits from the side do 30% more damage, and hits from behind do 70% more
-- **Courage:** troops who are outnumbered, surrounded or lose their captain run for a few seconds, then come back
-- **Ambushes and spear walls:** hide troops among the trees for a stronger first hit, and stop horses with spears that hold their ground
-- **Four places to capture:** Gold Hill, Crossroads, Old Shrine and Lookout help whoever holds them
-- **Six simple orders:** Charge, Hold, Retreat, Flank, Surround and Hide
-- **Parties:** give the main, flanking, ambush, guard and raiding parties their own jobs and flags, then start the whole plan with one button
-- **Retreat to the flag:** troops line up behind it, facing the last attack
-- **Formations** have pictures and a bonus each, and the strategy book has four new chapters
-- **Fixes:** the Store stays where you scrolled it, its tabs are smaller, and the strategy book's drawings are full size on phones
+- **Fix:** troops you charge no longer back up or walk home in the middle of a fight
+- **Formations march:** send a formation somewhere else and it walks there in the same shape
+- **New troops fall in:** they join a formation near their flag or barracks by themselves, or with the Fall in button
+- **Add button on phones:** pick several kinds of troops by tapping cards, tapping troops or dragging across the map
+- **Clear gathering markers:** a bright ring, a sign and a trail show which resource a gatherer is after
 
 **Earlier**
 
+- **Flanking, courage, ambushes and spear walls,** with four places on the map to capture
+- **Six simple orders and five parties** with their own jobs and flags, and one button that starts the whole plan
+- **Retreat to the flag:** troops line up behind it, facing the last attack
 - **A new phone layout:** big buttons by your thumbs, a round map, and a Store that slides up from the bottom
 - **Smoother on every screen:** the game runs at your screen's own speed, such as 60, 120 or 144 Hz
 - **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
