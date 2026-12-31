@@ -15,7 +15,7 @@ The full app in its own window (146 MB). It tells you when a new version is read
 1. Download the zip.
 2. Right-click it and choose **Extract All**.
 3. Open **Dawn to Dominion.exe** inside the new folder. Keep all the files together.
-4. While you are online, wait a few seconds on the main menu and click **Update now**. That brings the game to version 19.
+4. While you are online, wait a few seconds on the main menu and click **Update now**. That brings the game to the newest version.
 
 Windows may say "unknown publisher", because the app is not signed.
 
@@ -78,7 +78,13 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 19**
+**Version 20**
+
+- **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
+- **Easy is a little gentler** too. Hard is as tough as ever
+- **Fix:** the screen no longer flashes black when the game adjusts its picture quality
+
+**Earlier**
 
 - **Building upgrades:** upgrade each barracks and watchtower yourself. New troops unlock at the town hall first, then in the barracks
 - **Every barracks trains on its own,** so more barracks means a bigger army sooner
@@ -89,8 +95,6 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 - **See what your gatherers are doing** from a small symbol on their cards
 - **Short descriptions** for every troop, melee or ranged
 - **Better duels:** natural arms and hands, real spear thrusts, and soft clothes that move with the legs
-
-**Earlier**
 
 - **Runs much faster:** big matches need about a third of the work they did before, and sending a whole army no longer freezes the game
 - **A map twice the size,** with great plains and wastelands made for big battles
