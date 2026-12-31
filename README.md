@@ -6,6 +6,8 @@
 
 ![Six ages, from a Stone Age hut to a modern town hall](docs/ages.jpg)
 
+> **The game has a new home:** [dawn-to-dominion-game](https://github.com/JoseRios-tech/dawn-to-dominion-game). New versions will come out there.
+
 ## Download
 
 ### [⬇ Windows app](https://github.com/JoseRios-tech/dawn-to-dominion-/releases/latest/download/Dawn-to-Dominion-Windows.zip)
@@ -20,7 +22,7 @@ Windows may say "unknown publisher", because the app is not signed.
 
 ### [⬇ Play in a browser: Windows, Mac or Linux](https://github.com/JoseRios-tech/dawn-to-dominion-/raw/main/downloads/Dawn-to-Dominion-Play.zip)
 
-The same game in a tiny file (0.3 MB). It opens in your browser and works without internet. When you are online, the main menu tells you when there is a new version to download.
+The same game in a tiny file (0.4 MB). It opens in your browser and works without internet. When you are online, the main menu tells you when there is a new version to download.
 
 1. Download the zip.
 2. Right-click it and choose **Extract All**. On a Mac, double-click it.
@@ -75,7 +77,19 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 18**
+**Version 19**
+
+- **Building upgrades:** upgrade each barracks and watchtower yourself. New troops unlock at the town hall first, then in the barracks
+- **Every barracks trains on its own,** so more barracks means a bigger army sooner
+- **Keep placing** the same building until you run out, and move the screen with W, A, S and D while you do
+- **The Store slides out from the right,** with one tab for each page
+- **Smarter troops:** after a win they go for the next enemy instead of walking back to formation
+- **Better balance:** archers, gunmen and war machines fire more slowly, and cannons no longer beat everything
+- **See what your gatherers are doing** from a small symbol on their cards
+- **Short descriptions** for every troop, melee or ranged
+- **Better duels:** natural arms and hands, real spear thrusts, and soft clothes that move with the legs
+
+**Earlier**
 
 - **Runs much faster:** big matches need about a third of the work they did before, and sending a whole army no longer freezes the game
 - **A map twice the size,** with great plains and wastelands made for big battles
@@ -89,8 +103,6 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 - **The Colosseum rival fights back** on every difficulty
 - **Upgrade from your town hall,** so nothing covers your resources
 - **Fixes:** stuck carts, gatherers walking in circles, buildings sinking into hills, and more
-
-**Earlier**
 
 - **All-new leaders:** natural faces and proportions, traditional armor, and loose clothes with real folds
 - **Sunlight and shadows** on every leader, in the menu and in the arena
