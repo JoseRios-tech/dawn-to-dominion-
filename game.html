@@ -2663,7 +2663,15 @@ function sunFor(r,sc,k,size){ // a light that only throws shadows, aimed at poin
 const castAll=o=>o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});
 function pieces(g0){g0.updateMatrixWorld(true);const l=[[],[],[]];g0.traverse(m=>{if(m.isMesh){const h=m.material.color.getHex();l[SHINY.has(h)?1:SKINS.has(h)?2:0].push(m)}});return l.map(q=>bake({updateMatrixWorld(){},traverse(f){q.forEach(f)}}))}
 function joinUp(l){const o=new T.BufferGeometry();for(const k of ['position','normal','color']){const n=l.reduce((a,g2)=>a+g2.attributes[k].array.length,0),A=new Float32Array(n);let at=0;for(const g2 of l){A.set(g2.attributes[k].array,at);at+=g2.attributes[k].array.length}o.setAttribute(k,new T.BufferAttribute(A,3))}let at=0;l.forEach((g2,i)=>{const n=g2.attributes.position.count;if(n)o.addGroup(at,n,i);at+=n});return o}
-const leadGeo=i=>{const b=new T.Group();LEAD[i](b);return joinUp(pieces(b))};
+// proportions: the upper body is drawn at UP of its modelled size and the legs are stretched, hips now at HIP
+const UP=.85,HIP=22.5,gyOf=y=>y<3?y:y<9?3+(y-3)*8.3/6:y<17.5?11.3+(y-9)*11.2/8.5:HIP+(y-17.5)*UP,syOf=y=>y<3?1:y<9?8.3/6:y<17.5?11.2/8.5:UP,wxOf=y=>UP+.07*Math.max(0,Math.min(1,1-y/17.5));
+const WB=HIP-1.5*UP,clOf=(y,sh)=>y>=16?HIP+(y-17.5)*UP:sh?WB-(16-y)*.95:y<3?y:3+(y-3)*(WB-3)/13; // cloth: long robes reach the floor, short skirts stop at the knee
+function warp(g0,oy,o2,f,sh){const p=g0.attributes.position,n=g0.attributes.normal,v=new T.Vector3();for(let i=0;i<p.count;i++){const y=p.getY(i)+oy,cl=sh!==undefined,k=f||(cl&&!sh?UP+.13*Math.max(0,Math.min(1,1-y/16)):wxOf(y)),q=cl?y>=16?UP:sh?.95:y<3?1:(WB-3)/13:syOf(y);p.setXYZ(i,p.getX(i)*k,(cl?clOf(y,sh):gyOf(y))-o2,p.getZ(i)*k);v.set(n.getX(i)/k,n.getY(i)/q,n.getZ(i)/k).normalize();n.setXYZ(i,v.x,v.y,v.z)}return g0}
+const leadGeo=i=>{const b=new T.Group();LEAD[i](b);b.updateMatrixWorld(true);const out=new T.Group(),h=[[10.6,26.4,8.4],[10.2,18.6,5.6],[11.2,27.6,8],[11,24.6,8.2],[11.2,24.4,8]][i],bb=new T.Box3(),c=new T.Vector3();
+  for(const m of b.children){const j=m.userData.j;let how='body';if(j==='wep')how='wep';else if(j&&/^[uf]\d/.test(j))how='up';else if(!j&&i===2&&!m.isMesh){bb.setFromObject(m);bb.getCenter(c);if(c.x<-5&&c.y<30)how='up'}
+    let sh;if(!j&&how==='body'){bb.setFromObject(m);bb.getCenter(c);sh=(i===1||i===2)&&!(c.z<-1.2&&bb.max.y-bb.min.y>22)}
+    m.traverse(q=>{if(!q.isMesh)return;const g2=q.geometry.clone().applyMatrix4(q.matrixWorld);if(how==='body')warp(g2,0,0,0,sh);else if(how==='up')g2.applyMatrix4(new T.Matrix4().makeScale(UP,UP,UP).setPosition(0,HIP-17.5*UP,0));else g2.translate(h[0]*(UP-1),i===1||i===2&&q.material.color.getHex()===0x2d63b0?gyOf(h[1])-h[1]:0,h[2]*(UP-1));const r=new T.Mesh(g2,q.material);r.userData=q.userData;out.add(r)})}
+  return joinUp(pieces(out))};
 const leadPic=[];
 function leader(i,w=420,h=640){ // a portrait with a see-through background, drawn once
   if(leadPic[i])return leadPic[i];icon('vil',1);const key='leader'+i;if(!baked[key])baked[key]=leadGeo(i);
@@ -2699,15 +2707,15 @@ function champion(i){ // a leader cut into joints, so the statue from the menu c
     const grip=[[10.6,26.4,8.4],[10.2,18.4,5.6],[11.2,27.6,8],[11,24.6,8.2],[11.2,24.4,8]][i],at={torso:[0,17,0],cape:[0,31,0],wep:grip,shield:o.L[1],hip0:[-2.9,17.5,0],hip1:[2.9,17.5,0],kn0:[-2.95,9,0],kn1:[2.95,9,0],u0:[-6.3,30,0],f0:o.L[0],u1:[6.3,30,0],f1:o.R[0]},g={};
     for(const k in J0){const P=new T.Group(),Q=new T.Group();Q.position.set(-at[k][0],-at[k][1],-at[k][2]);P.add(Q);for(const m of J0[k])Q.add(m);g[k]=pieces(P)}
     const cut=(q0,keep)=>{const a=q0.attributes,o2=new T.BufferGeometry(),out={position:[],normal:[],color:[]};for(let i=0;i<a.position.count;i+=3){const y=(a.position.getY(i)+a.position.getY(i+1)+a.position.getY(i+2))/3+17;if(keep(y))for(const n2 in out)for(let j=i*3;j<i*3+9;j++)out[n2].push(a[n2].array[j])}for(const n2 in out)o2.setAttribute(n2,new T.Float32BufferAttribute(out[n2],3));return o2};
-    g.skirt=g.torso.map(q=>cut(q,y=>y<18.7));g.torso=g.torso.map(q=>cut(q,y=>y>16.2));for(const k in g)g[k]=joinUp(g[k]);
+    g.skirt=g.torso.map(q=>cut(q,y=>y<18.7));g.torso=g.torso.map(q=>cut(q,y=>y>16.2));for(const q of g.skirt)warp(q,17,22,0,i===1||i===2);for(const d of [0,1]){for(const q of g['hip'+d])warp(q,17.5,HIP,.9);for(const q of g['kn'+d])warp(q,9,11.3,.9)}for(const q of g.cape){const p=q.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)<0)p.setY(i,p.getY(i)*1.28)}for(const k in g)g[k]=joinUp(g[k]);
     baked[key]={g,at,arms};
   }
   const {g,at,arms}=baked[key],root=new T.Group(),body=new T.Group(),mk=(k,p,x,y,z)=>{const q=new T.Group();q.position.set(x,y,z);if(g[k].attributes.position.count)q.add(new T.Mesh(g[k],LD));p.add(q);return q};root.add(body);
   const hips=mk('skirt',body,0,17,0),torso=mk('torso',hips,0,0,0),o={root,body,hips,torso,cape:mk('cape',torso,0,14,0),i};
-  o.legs=[0,1].map(d=>{const h=mk('hip'+d,hips,d?2.9:-2.9,.5,0);h.rotation.order='ZXY';if(i===0||i>2)h.children.forEach(q=>q.visible=false);h.kn=mk('kn'+d,h,d?.05:-.05,-8.5,0);return h});
+  o.legs=[0,1].map(d=>{const h=mk('hip'+d,hips,d?2.6:-2.6,.5,0);h.rotation.order='ZXY';if(i===0||i>2)h.children.forEach(q=>q.visible=false);h.kn=mk('kn'+d,h,d?.05:-.05,-11.2,0);return h});torso.scale.setScalar(UP);
   o.arms=[0,1].map(d=>{const A=arms[d],u=mk('u'+d,torso,A.s.x,13,0),e=A.e.clone().sub(A.s),h=A.h.clone().sub(A.e),f=mk('f'+d,u,e.x,e.y,e.z);return{u,f,s:new V(A.s.x,13,0),a:e.length(),b:h.length(),u0:e.clone().normalize(),f0:h.clone().normalize(),side:d?1:-1,q:new T.Quaternion()}});
   const hd=d=>arms[d].h.clone().sub(arms[d].e);{const h=hd(1);o.wep=mk('wep',o.arms[1].f,h.x,h.y,h.z)}{const h=hd(0);o.sh=mk('shield',o.arms[0].f,h.x,h.y,h.z)}
-  o.up=new V(0,i===1?-1:1,0);o.tip=[16,18.5,29,22.5,33][i];o.tail=[25,3.5,26.5,23.5,23][i];o.wide=[[7.9,5.8],[6.7,6.9],[7,6.6],[8.9,6.8],[8.5,7]][i];o.one=i===1||i===2;o.p=null;return o;
+  o.up=new V(0,i===1?-1:1,0);o.tip=[16,18.5,29,22.5,33][i];o.tail=[25,3.5,26.5,23.5,23][i];o.tip/=UP;o.tail/=UP;o.wep.scale.y=1/UP;o.wide=[[7.9,5.8],[6.7,6.9],[7,6.6],[8.9,6.8],[8.5,7]][i];o.one=i===1||i===2;o.p=null;return o;
 }
 const dA=new T.Vector3(),dB=new T.Vector3(),dC=new T.Vector3(),dD=new T.Vector3(),dQ=new T.Quaternion(),dR=new T.Quaternion();
 function reach(A,x,y,z){ // bends one arm so its hand is at a point beside the body
@@ -2738,7 +2746,7 @@ function track(keys,t,c){ // a smooth curve through the key poses, for one numbe
 }
 const hV=new T.Vector3(),wV=new T.Vector3(),sV=new T.Vector3(),cQ=new T.Quaternion(),iQ=new T.Quaternion();
 function clearOf(o,h,d,slide){ // keeps the weapon outside its owner: bends it and moves the hand until every point along it is free
-  for(let k=0;k<7;k++){let worst=.02,at=0,nx=0,nz=1;for(let q=0;q<=14;q++){const s=-o.tail+slide+(o.tail+o.tip)*q/14,x=h.x+d.x*s,y=h.y+d.y*s,z=h.z+d.z*s;if(y<1||y>51)continue;const R0=(y<19?o.wide[0]+(o.wide[1]-o.wide[0])*y/19:y<33?o.wide[1]:y<35?3.4:y<46?6.3:o.i===3?6.6:5)+1.1,e=Math.hypot(x,z/.86);if(R0-e>worst){worst=R0-e;at=s;const l=Math.hypot(x,z);if(l>.4){nx=x/l;nz=z/l}else{nx=.6;nz=.8}}}
+  for(let k=0;k<7;k++){let worst=.02,at=0,nx=0,nz=1;for(let q=0;q<=14;q++){const s=-o.tail+slide+(o.tail+o.tip)*q/14,x=h.x+d.x*s,yy=h.y+d.y*s,y=yy<17?17+(yy-17)*.66:yy,z=h.z+d.z*s;if(y<1||y>51)continue;const R0=(y<19?o.wide[0]+(o.wide[1]-o.wide[0])*y/19:y<33?o.wide[1]:y<35?3.4:y<46?6.3:o.i===3?6.6:5)+1.1,e=Math.hypot(x,z/.86);if(R0-e>worst){worst=R0-e;at=s;const l=Math.hypot(x,z);if(l>.4){nx=x/l;nz=z/l}else{nx=.6;nz=.8}}}
     if(worst<=.02)break;const f=Math.abs(at);if(f>5){d.x+=nx*worst/at*.62;d.z+=nz*worst/at*.62;d.normalize();h.x+=nx*worst*.3;h.z+=nz*worst*.3}else{h.x+=nx*worst*.8;h.z+=nz*worst*.8}}
 }
 function poseLead(o,name,dt,m={}){ // m: act, at, w (how much it walks), ph (steps), t, mx/mz (which way it steps, seen from itself), foe:{x,z,r}
@@ -2752,24 +2760,24 @@ function poseLead(o,name,dt,m={}){ // m: act, at, w (how much it walks), ph (ste
   const v=p.v,s1=Math.sin(ph),br=Math.sin(t*2+o.i*1.3),sway=Math.sin(t*1.05+o.i)*(1-w),robe=o.i===0||o.i===3,calm=act?.25:1;
   // hips swing with the legs, the chest turns against them, and the free arm swings twice as far as the chest
   const hy=v[11]+s1*.15*w+sway*.035*calm+p.jy*.35,cy2=v[10]-s1*.24*w-sway*.02*calm+p.jy,dip=v[12]+Math.abs(Math.cos(ph))*w*.55+(br*.14+.14)*calm;
-  o.hips.position.set(v[14]+sway*.45*calm+Math.cos(ph)*.35*w,17-dip,v[13]*.42);o.hips.rotation.set(v[9]*.22,hy,Math.cos(ph)*.035*w-v[14]*.03,'YXZ');
+  o.hips.position.set(v[14]+sway*.45*calm+Math.cos(ph)*.35*w,22-dip,v[13]*.42);o.hips.rotation.set(v[9]*.22,hy,Math.cos(ph)*.035*w-v[14]*.03,'YXZ');
   o.torso.rotation.set(v[9]*.86+w*.05+br*.012+p.jl,cy2,-Math.cos(ph)*.03*w+v[14]*.025,'YXZ');o.cape.rotation.x=.07+w*.26+Math.min(.3,Math.max(0,p.u[13])*.006)+Math.sin(t*1.7+o.i)*.025+Math.abs(s1)*w*.05;o.cape.rotation.y=-Math.max(-.25,Math.min(.25,p.u[10]*.02));
   // weapon hand, then keep the weapon clear of its owner, the enemy and the ground
   const h=hV.set(v[0]+s1*.5*w,v[1]+br*.22*calm+Math.abs(s1)*.3*w,v[2]-s1*1.3*w),d=wV.set(v[3],v[4],v[5]).normalize();clearOf(o,h,d,p.sl);
   let want=0;cQ.copy(o.hips.quaternion).multiply(o.torso.quaternion);if(m.foe&&name!=='fall'&&name!=='win'){ // slide the shaft back through the hand where it would run into the enemy
-    const D0=Math.hypot(m.foe.x,m.foe.z),ux=m.foe.x/D0,uz=m.foe.z/D0;for(let q=0;q<=10;q++){const s=o.tip*q/10;sV.set(h.x+d.x*s,h.y-17+d.y*s,h.z+d.z*s).applyQuaternion(cQ).add(o.hips.position);const f=sV.x*ux+sV.z*uz,l=Math.abs(sV.x*uz-sV.z*ux);if(l<m.foe.r){const over=f-(D0-Math.sqrt(m.foe.r*m.foe.r-l*l));sV.copy(d).applyQuaternion(cQ);const g=sV.x*ux+sV.z*uz;if(over>0&&g>.25)want=Math.min(want,-Math.min(over/g,o.i===1?5:25));else if(over>0)h.z-=over*.35}}
+    const D0=Math.hypot(m.foe.x,m.foe.z),ux=m.foe.x/D0,uz=m.foe.z/D0;for(let q=0;q<=10;q++){const s=o.tip*q/10;sV.set(h.x+d.x*s,h.y-17+d.y*s,h.z+d.z*s).multiplyScalar(UP).applyQuaternion(cQ).add(o.hips.position);const f=sV.x*ux+sV.z*uz,l=Math.abs(sV.x*uz-sV.z*ux);if(l<m.foe.r){const over=f-(D0-Math.sqrt(m.foe.r*m.foe.r-l*l));sV.copy(d).applyQuaternion(cQ);const g=sV.x*ux+sV.z*uz;if(over>0&&g>.25)want=Math.min(want,-Math.min(over/g,o.i===1?5:25));else if(over>0)h.z-=over*.35}}
     if(o.i===1&&want<0){h.z+=want*.9;want=0}}
-  sV.copy(d).applyQuaternion(cQ);{const low=o.hips.position.y+(h.y-17)-sV.y*(o.tail-want);if(sV.y>.2&&low<.6)want+=Math.min(9,(.6-low)/sV.y)}p.sl+=(want-p.sl)*Math.min(1,dt*(want<p.sl?55:14));
+  sV.copy(d).applyQuaternion(cQ);{const low=o.hips.position.y+((h.y-17)-sV.y*(o.tail-want))*UP;if(sV.y>.2&&low<.6)want+=Math.min(9,(.6-low)/sV.y)}p.sl+=(want-p.sl)*Math.min(1,dt*(want<p.sl?55:14));
   const a5=1-Math.exp(-dt*60);if(!p.h)p.h=[h.clone(),d.clone()];p.h[0].lerp(h,a5);p.h[1].lerp(d,a5).normalize();h.copy(p.h[0]);d.copy(p.h[1]);
-  reach(o.arms[1],h.x,h.y,h.z);dQ.setFromUnitVectors(o.up,d);o.wep.quaternion.copy(dR.copy(o.arms[1].q).conjugate()).multiply(dQ);if(o.wep.children[0])o.wep.children[0].position.copy(o.up).multiplyScalar(p.sl);
+  reach(o.arms[1],h.x,h.y,h.z);dQ.setFromUnitVectors(o.up,d);o.wep.quaternion.copy(dR.copy(o.arms[1].q).conjugate()).multiply(dQ);if(o.wep.children[0])o.wep.children[0].position.copy(o.up).multiplyScalar(p.sl*UP);
   // the other hand: on the shaft where it is comfortable, or free and swinging
   const free=o.one||['walk','win','stun','fall'].includes(name)?1:0;p.free+=(free-p.free)*Math.min(1,dt*9);const q0=(-1.5-h.x)*d.x+(24-h.y)*d.y+(8-h.z)*d.z,g0=q0>0?Math.max(4.6,Math.min(9,q0)):Math.min(-4.6,Math.max(-10,q0));p.g+=(g0-p.g)*Math.min(1,dt*10);
   const lx=v[6],ly=v[7]+br*.2*calm+Math.abs(s1)*.4*w,lz=v[8]+s1*3.2*w,f0=p.free*p.free*(3-2*p.free),fr=Math.max(f0,sm(12.6,15.5,Math.hypot(h.x+d.x*p.g+6.3,h.y+d.y*p.g-30,h.z+d.z*p.g)));reach(o.arms[0],lx*fr+(h.x+d.x*p.g)*(1-fr),ly*fr+(h.y+d.y*p.g)*(1-fr),lz*fr+(h.z+d.z*p.g)*(1-fr));o.sh.quaternion.copy(dR.copy(o.arms[0].q).conjugate());
   // legs: each foot has a place on the ground, and the knee bends to reach it
-  const A=robe?2.6:o.i===4?3.2:6,mx=m.mx||0,mz=m.mz===undefined?1:m.mz,sc2=robe?.35:o.i===4?.35:1,hp=o.hips.position;
+  const A=robe?2.6:o.i===4?2.4:7,mx=m.mx||0,mz=m.mz===undefined?1:m.mz,sc2=robe?.3:o.i===4?.15:1,hp=o.hips.position;
   o.legs.forEach((g2,k)=>{const f=ph+k*Math.PI,cs=Math.cos(f),sn=Math.sin(f),side=k?1:-1,sz=(k?-2.4:2.4+v[13]*1.25)*sc2,sx=side*(3.5+dip*.25),x=sx*(1-w)+(side*2.9+A*mx*cs*.8)*w,z=sz*(1-w)+A*mz*cs*w,lift=Math.max(0,-sn)*2.7*w*(robe?.5:1)+(act&&!k?Math.max(0,Math.min(1.6,p.u[13]*.035)):0);
-    const c=Math.cos(-hy),s=Math.sin(-hy),ax=x-hp.x,az=z-hp.z,vx=ax*c+az*s-side*2.9,vz=-ax*s+az*c,vy=lift-hp.y-.5,D1=Math.max(4,Math.min(17.44,Math.hypot(vx,vy,vz))),off=Math.acos(Math.max(-1,Math.min(1,(8.5*8.5+D1*D1-81)/(17*D1)))),kn=Math.PI-Math.acos(Math.max(-1,Math.min(1,(8.5*8.5+81-D1*D1)/(153))));
-    if(robe||o.i===4){g2.position.y=.5+Math.max(0,17.44-Math.hypot(vx,vy,vz));g2.rotation.set(-Math.atan2(vz,-vy)-v[9]*.22,0,Math.atan2(vx,-vy));g2.kn.rotation.x=0;return} // under a long robe the legs stay straight, so no knee pokes out
+    const c=Math.cos(-hy),s=Math.sin(-hy),ax=x-hp.x,az=z-hp.z,vx=ax*c+az*s-side*2.6,vz=-ax*s+az*c,vy=lift-hp.y-.5,D1=Math.max(4,Math.min(22.44,Math.hypot(vx,vy,vz))),off=Math.acos(Math.max(-1,Math.min(1,(125.44+D1*D1-127.69)/(22.4*D1)))),kn=Math.PI-Math.acos(Math.max(-1,Math.min(1,(253.13-D1*D1)/253.12)));
+    if(robe||o.i===4){g2.position.y=.5+Math.max(0,22.44-Math.hypot(vx,vy,vz));g2.rotation.set(-Math.atan2(vz,-vy)-v[9]*.22,0,Math.atan2(vx,-vy));g2.kn.rotation.x=0;return} // under a long robe the legs stay straight, so no knee pokes out
     g2.rotation.z=Math.atan2(vx,-vy);g2.rotation.x=-(Math.atan2(vz,Math.hypot(vx,vy))+off)-v[9]*.22;g2.kn.rotation.x=kn});
 }
 const mix1=(a,b,k)=>a+(b-a)*k;
@@ -3401,4 +3409,4 @@ $('fight').onclick=openCamp;$('home').onclick=()=>{$('after').hidden=true;$('qui
 $('cont').hidden=!had;saved();
 $('cont').onclick=enter;
 $('fresh').onclick=()=>{enter(false);save()};onpagehide=save;requestAnimationFrame(loop);
-</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=16;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>
+</script><div id="newv" role="status">A new version is ready <button>Update now</button></div><script>window.BUILD=17;window.updateReady=n=>document.getElementById("newv").classList.add("on");document.querySelector("#newv button").onclick=()=>{location.href="dawn:update"};{const s=document.createElement("small");s.id="ver";s.textContent="Version "+BUILD;document.getElementById("cfg").append(s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{window.gameRuns=typeof E!=="undefined"&&E.length>0&&!!document.getElementById("start")}))</script></body></html>

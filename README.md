@@ -72,7 +72,7 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 
 ## What's new
 
-- **All-new leaders:** natural faces, traditional armor, smooth builds and loose clothes with real folds
+- **All-new leaders:** natural faces and proportions, traditional armor, and loose clothes with real folds
 - **Sunlight and shadows** on every leader, in the menu and in the arena
 - **No more scroll bar** at the bottom of the menu
 - **Richer land:** grass, dry patches, bushes, flowers, and lakes with waves, reeds and lily pads
