@@ -15,6 +15,7 @@ The full app in its own window (146 MB). It tells you when a new version is read
 1. Download the zip.
 2. Right-click it and choose **Extract All**.
 3. Open **Dawn to Dominion.exe** inside the new folder. Keep all the files together.
+4. While you are online, wait a few seconds on the main menu and click **Update now**. That brings the game to version 19.
 
 Windows may say "unknown publisher", because the app is not signed.
 
