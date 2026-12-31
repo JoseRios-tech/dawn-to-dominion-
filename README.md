@@ -78,10 +78,10 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 20**
+**Version 21**
 
 - **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
-- **Easy is a little gentler** too. Hard is as tough as ever
+- **Easy and Hard** play the way they always have
 - **Fix:** the screen no longer flashes black when the game adjusts its picture quality
 
 **Earlier**
