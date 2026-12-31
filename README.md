@@ -47,6 +47,8 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 - **A world that remembers.** Ruins and old battlefields hide treasure for later ages.
 - **Eleven campaign battles,** plus a free battle mode with any army you like.
 
+![Upgrading barracks and watchtowers from the Store, which slides out from the right](docs/store.jpg)
+
 ![A captain leads swordsmen and archers into battle](docs/battle.jpg)
 
 ![Choosing a civilization by its leader on the main menu](docs/leaders.jpg)
