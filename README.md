@@ -6,8 +6,6 @@
 
 ![Six ages, from a Stone Age hut to a modern town hall](docs/ages.jpg)
 
-> **The game has a new home:** [dawn-to-dominion-game](https://github.com/JoseRios-tech/dawn-to-dominion-game). New versions will come out there.
-
 ## Download
 
 ### [⬇ Windows app](https://github.com/JoseRios-tech/dawn-to-dominion-/releases/latest/download/Dawn-to-Dominion-Windows.zip)
