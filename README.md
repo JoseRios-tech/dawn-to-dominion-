@@ -78,14 +78,18 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 21**
+**Version 22**
 
-- **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
-- **Easy and Hard** play the way they always have
-- **Fix:** the screen no longer flashes black when the game adjusts its picture quality
+- **A new phone layout:** big buttons by your thumbs, a round map, and a Store that slides up from the bottom. Turn the phone sideways and the buttons curve around your right thumb
+- **One tap for the whole army,** then Charge, Hold, Retreat or Formation from the same bar
+- **Idle button on phones:** finds every gatherer with nothing to do
+- **Smoother on every screen:** the game now runs at your screen's own speed, such as 60, 120 or 144 Hz
+- **Fix:** the deselect button works again on phones after you tap a troop card
 
 **Earlier**
 
+- **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
+- **Fix:** the screen no longer flashes black when the game adjusts its picture quality
 - **Building upgrades:** upgrade each barracks and watchtower yourself. New troops unlock at the town hall first, then in the barracks
 - **Every barracks trains on its own,** so more barracks means a bigger army sooner
 - **Keep placing** the same building until you run out, and move the screen with W, A, S and D while you do

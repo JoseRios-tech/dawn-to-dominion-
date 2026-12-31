@@ -7,6 +7,7 @@ if(!app.requestSingleInstanceLock())app.quit();
 else{
   app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
   app.commandLine.appendSwitch('ignore-gpu-blocklist');
+  app.commandLine.appendSwitch('force_high_performance_gpu'); // laptops with two graphics cards use the strong one
   app.whenReady().then(()=>{
     up=require('./updater.js')({dir:path.join(app.getPath('userData'),'update'),url:process.env.DAWN_TEST_URL&&!app.isPackaged?process.env.DAWN_TEST_URL:cfg.url,pub:cfg.pub,bundled:cfg.version,get});
     Menu.setApplicationMenu(null);
