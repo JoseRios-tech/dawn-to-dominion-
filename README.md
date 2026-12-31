@@ -78,16 +78,22 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 22**
+**Version 23**
 
-- **A new phone layout:** big buttons by your thumbs, a round map, and a Store that slides up from the bottom. Turn the phone sideways and the buttons curve around your right thumb
-- **One tap for the whole army,** then Charge, Hold, Retreat or Formation from the same bar
-- **Idle button on phones:** finds every gatherer with nothing to do
-- **Smoother on every screen:** the game now runs at your screen's own speed, such as 60, 120 or 144 Hz
-- **Fix:** the deselect button works again on phones after you tap a troop card
+- **Flanking:** hits from the side do 30% more damage, and hits from behind do 70% more
+- **Courage:** troops who are outnumbered, surrounded or lose their captain run for a few seconds, then come back
+- **Ambushes and spear walls:** hide troops among the trees for a stronger first hit, and stop horses with spears that hold their ground
+- **Four places to capture:** Gold Hill, Crossroads, Old Shrine and Lookout help whoever holds them
+- **Six simple orders:** Charge, Hold, Retreat, Flank, Surround and Hide
+- **Parties:** give the main, flanking, ambush, guard and raiding parties their own jobs and flags, then start the whole plan with one button
+- **Retreat to the flag:** troops line up behind it, facing the last attack
+- **Formations** have pictures and a bonus each, and the strategy book has four new chapters
+- **Fixes:** the Store stays where you scrolled it, its tabs are smaller, and the strategy book's drawings are full size on phones
 
 **Earlier**
 
+- **A new phone layout:** big buttons by your thumbs, a round map, and a Store that slides up from the bottom
+- **Smoother on every screen:** the game runs at your screen's own speed, such as 60, 120 or 144 Hz
 - **A fairer opponent on Normal:** it attacks later and less often, never gets an age ahead of you, and never sends many more troops than you have
 - **Fix:** the screen no longer flashes black when the game adjusts its picture quality
 - **Building upgrades:** upgrade each barracks and watchtower yourself. New troops unlock at the town hall first, then in the barracks
