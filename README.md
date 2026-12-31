@@ -52,7 +52,9 @@ Needs Android 7 or newer. Open the file on your phone and allow installing from 
 
 ![The five masterworks: Sun Barge, Eagle Forge, Owl Spring, Lion Bazaar and Dragon Bell](docs/masterworks.jpg)
 
-New to strategy games? The main menu has a beginner page and a full strategy book.
+![Every civilization's special troop in five ages](docs/special-troops.jpg)
+
+New to strategy games? A short tutorial starts with your first match, and the main menu has a full strategy book.
 
 ![The strategy book, open at the chapter about veterans](docs/book.jpg)
 
@@ -63,7 +65,8 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 | Move the screen | Drag, or the arrow keys | Drag |
 | Zoom | Mouse wheel | Pinch |
 | Select a troop | Click it | Tap it |
-| Select a group | Shift + drag | Tap a troop card at the bottom |
+| Select a group | Shift + drag, or click a troop card | Tap a troop card at the bottom |
+| Add to your selection | Shift + click | Press and hold a troop card |
 | Send troops | Click the map | Tap the map |
 | Steer troops yourself | W, A, S, D | |
 | Attack | Space | Tap an enemy |
@@ -71,6 +74,23 @@ New to strategy games? The main menu has a beginner page and a full strategy boo
 | Retreat | R | Battle tab |
 
 ## What's new
+
+**Version 18**
+
+- **Runs much faster:** big matches need about a third of the work they did before, and sending a whole army no longer freezes the game
+- **A map twice the size,** with great plains and wastelands made for big battles
+- **A tutorial** for new players, led by your own leader, and a much shorter How to play page
+- **Special troops for every age:** each civilization's special troop gets a new outfit and name in every age
+- **Factories:** the lumber yard, stonery and clay factory open in the Industrial Age
+- **Armies that march:** troops in formation walk in straight lines, go around trees, and chase deer away
+- **See a formation before you place it,** and turn it to face any way you like
+- **Easier to see who is selected:** green rings and arrows, tabs for each age, and a list of names for each kind of troop
+- **Point at any building** to see what it is
+- **The Colosseum rival fights back** on every difficulty
+- **Upgrade from your town hall,** so nothing covers your resources
+- **Fixes:** stuck carts, gatherers walking in circles, buildings sinking into hills, and more
+
+**Earlier**
 
 - **All-new leaders:** natural faces and proportions, traditional armor, and loose clothes with real folds
 - **Sunlight and shadows** on every leader, in the menu and in the arena
