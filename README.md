@@ -78,16 +78,20 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 26**
+**Version 27**
+
+- **Opens faster:** the map is built once instead of three times, and the leaders are remembered for next time
+- **A new opening logo** that stays until everything is ready, then dissolves into the menu
+- **Press a resource at the top of the screen to put it first.** It gets a star, and more than half of your gatherers go to it. Press again to remove the star
+- **The tutorial and How to play** explain the stars
+
+**Earlier**
 
 - **The tutorial teaches the Battle tab:** flags, parties, captains, truces and gifts, and you try most of it yourself
 - **Everything the tutorial asks for lights up,** and its cards no longer cover what they point at
 - **Gatherers in order:** every job has its own place, and a Priority button sends more than half of your gatherers to the resources you star
 - **Troops no longer get scared.** They fight until you press Retreat
 - **Fix:** Start battle no longer covers the Battle button in campaign battles
-
-**Earlier**
-
 - **A tutorial made for phones:** a moving finger shows every tap, in four short parts: your village, your army, fighting and growing
 - **How to play explains every button** on phones, with its picture and what it does
 - **Fix:** the Done button is no longer cut off on small phones when you place a building
