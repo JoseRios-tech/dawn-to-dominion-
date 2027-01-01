@@ -78,16 +78,17 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 24**
+**Version 25**
 
-- **Fix:** troops you charge no longer back up or walk home in the middle of a fight
-- **Formations march:** send a formation somewhere else and it walks there in the same shape
-- **New troops fall in:** they join a formation near their flag or barracks by themselves, or with the Fall in button
-- **Add button on phones:** pick several kinds of troops by tapping cards, tapping troops or dragging across the map
-- **Clear gathering markers:** a bright ring, a sign and a trail show which resource a gatherer is after
+- **A tutorial made for phones:** a moving finger shows every tap, in four short parts: your village, your army, fighting and growing
+- **How to play explains every button** on phones, with its picture and what it does
+- **Fix:** the Done button is no longer cut off on small phones when you place a building
 
 **Earlier**
 
+- **Steady charges:** troops you charge no longer back up or walk home in the middle of a fight
+- **Formations march** in the same shape, and new troops fall in by themselves or with the Fall in button
+- **Add button on phones** for picking several kinds of troops, and clear markers on the resource a gatherer is after
 - **Flanking, courage, ambushes and spear walls,** with four places on the map to capture
 - **Six simple orders and five parties** with their own jobs and flags, and one button that starts the whole plan
 - **Retreat to the flag:** troops line up behind it, facing the last attack
