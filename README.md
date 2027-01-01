@@ -78,18 +78,23 @@ New to strategy games? A short tutorial starts with your first match, and the ma
 
 ## What's new
 
-**Version 25**
+**Version 26**
+
+- **The tutorial teaches the Battle tab:** flags, parties, captains, truces and gifts, and you try most of it yourself
+- **Everything the tutorial asks for lights up,** and its cards no longer cover what they point at
+- **Gatherers in order:** every job has its own place, and a Priority button sends more than half of your gatherers to the resources you star
+- **Troops no longer get scared.** They fight until you press Retreat
+- **Fix:** Start battle no longer covers the Battle button in campaign battles
+
+**Earlier**
 
 - **A tutorial made for phones:** a moving finger shows every tap, in four short parts: your village, your army, fighting and growing
 - **How to play explains every button** on phones, with its picture and what it does
 - **Fix:** the Done button is no longer cut off on small phones when you place a building
-
-**Earlier**
-
 - **Steady charges:** troops you charge no longer back up or walk home in the middle of a fight
 - **Formations march** in the same shape, and new troops fall in by themselves or with the Fall in button
 - **Add button on phones** for picking several kinds of troops, and clear markers on the resource a gatherer is after
-- **Flanking, courage, ambushes and spear walls,** with four places on the map to capture
+- **Flanking, ambushes and spear walls,** with four places on the map to capture
 - **Six simple orders and five parties** with their own jobs and flags, and one button that starts the whole plan
 - **Retreat to the flag:** troops line up behind it, facing the last attack
 - **A new phone layout:** big buttons by your thumbs, a round map, and a Store that slides up from the bottom
